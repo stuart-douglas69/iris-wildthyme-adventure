@@ -218,7 +218,7 @@ function remove(item) {
   inventory = inventory.filter(x => x !== item);
   update();
 }
-  javascript
+  
 const descriptions = {
 
 bus: () => `
@@ -524,7 +524,7 @@ Exits: SOUTH.
 function look() {
   say(descriptions[room]());
 }
-javascript
+
 /* MOVEMENT AND SPACE-TIME TRAVEL */
 
 function drive(destination) {
@@ -1094,7 +1094,7 @@ MOVES: ${moves}
 THE END.
 `);
 }
-javascript
+
 /* SECTION 4: COMMAND INTERPRETER */
 
 /* Corrected movement, including entrance to final chamber */
