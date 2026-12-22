@@ -1,18 +1,20 @@
-HTML
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Iris Wildthyme: The Paradox of the Missing Afternoon</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iris Wildthyme: The Missing Afternoon</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   padding: 20px;
-  background: #111820;
-  color: #e4e0d5;
+  background: #101820;
+  color: #e6e1d6;
   font-family: "Courier New", monospace;
 }
 
@@ -21,136 +23,194 @@ body {
   margin: auto;
 }
 
-h1 {
+header {
   text-align: center;
-  color: #e9bd79;
-  font-size: 27px;
+  padding: 25px 10px;
+}
+
+h1 {
+  color: #e6bd7b;
+  letter-spacing: 3px;
 }
 
 .subtitle {
-  text-align: center;
-  color: #9ebba8;
-  margin-bottom: 25px;
-  letter-spacing: 2px;
+  color: #9db9a5;
+  letter-spacing: 3px;
 }
 
 .panel {
-  background: #080e12;
-  border: 1px solid #647a6b;
-  padding: 18px;
+  background: #080e13;
+  border: 1px solid #536d60;
+  padding: 20px;
   margin: 15px 0;
-  line-height: 1.6;
+}
+
+h2 {
+  color: #e6bd7b;
 }
 
 #story {
-  min-height: 350px;
-  max-height: 520px;
+  min-height: 300px;
+  max-height: 480px;
   overflow-y: auto;
   white-space: pre-wrap;
+  line-height: 1.65;
+  font-size: 14px;
 }
 
 #location {
-  color: #e9bd79;
+  color: #e6bd7b;
   font-weight: bold;
+  border-bottom: 1px solid #536d60;
+  padding-bottom: 12px;
   margin-bottom: 15px;
 }
 
 input {
-  background: #18252c;
+  background: #182630;
+  border: 1px solid #9db9a5;
   color: white;
-  border: 1px solid #9ebba8;
   padding: 12px;
-  font: 16px "Courier New", monospace;
+  font-family: inherit;
+  font-size: 14px;
 }
 
 #command {
-  width: 75%;
+  width: 70%;
 }
 
 button {
-  background: #bd8750;
+  background: #bd8954;
   color: #101820;
   border: none;
-  padding: 12px;
+  padding: 12px 16px;
   margin: 4px;
+  font-family: inherit;
   font-weight: bold;
   cursor: pointer;
-  font-family: inherit;
 }
 
 button:hover {
-  background: #e9bd79;
+  background: #e6bd7b;
 }
 
 #status {
-  color: #e9bd79;
-  margin-top: 15px;
+  color: #e6bd7b;
+  margin: 15px 0;
 }
 
 .small {
-  color: #9ebba8;
-  font-size: 12px;
+  color: #9db9a5;
+  font-size: 11px;
 }
 
 .hidden {
   display: none !important;
 }
+
+footer {
+  text-align: center;
+  color: #788d83;
+  padding: 20px;
+}
+
+@media(max-width:600px) {
+  body {
+    padding: 8px;
+  }
+
+  #command {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+}
 </style>
 </head>
 
 <body>
+
 <div id="game">
 
+<header>
 <h1>IRIS WILDTHYME</h1>
-<div class="subtitle">
-THE PARADOX OF THE MISSING AFTERNOON
-</div>
+<div class="subtitle">THE PARADOX OF THE MISSING AFTERNOON</div>
+<p class="small">A TEMPORAL ADVENTURE</p>
+</header>
 
 <div id="entry" class="panel">
+
 <h2>AN INTERACTIVE ADVENTURE</h2>
+
 <p>Welcome, traveller.</p>
+
 <p>What shall we call you?</p>
-<input id="playerName" maxlength="24"
-placeholder="Enter your name">
-<p><button id="startButton">BEGIN ADVENTURE</button></p>
+
+<input
+  id="playerName"
+  maxlength="24"
+  placeholder="Enter your name"
+>
+
+<p>
+<button id="startButton">BEGIN ADVENTURE</button>
+</p>
+
+<p class="small">
+Your journey awaits aboard the Number 22.
+</p>
+
 </div>
 
 <div id="play" class="hidden">
 
 <div class="panel">
+
 <div id="location"></div>
+
 <div id="story" aria-live="polite"></div>
+
 </div>
 
 <div class="panel">
 
-<input id="command"
-placeholder="What do you want to do?"
-autocomplete="off">
+<input
+  id="command"
+  placeholder="What do you want to do?"
+>
 
 <button id="enterButton">ENTER</button>
 
 <div id="status">INVENTORY: EMPTY</div>
 
 <p class="small">
-LOOK · EXAMINE · TAKE · TALK TO · USE · GO · DRIVE TO · INVENTORY · HELP
+LOOK · EXAMINE · TAKE · TALK TO · USE · GO · DRIVE TO · HELP
 </p>
 
 <button id="lookButton">LOOK</button>
 <button id="inventoryButton">INVENTORY</button>
+<button id="helpButton">HELP</button>
 <button id="saveButton">SAVE GAME</button>
 <button id="restoreButton">RESTORE GAME</button>
 
 </div>
-</div>
+
 </div>
 
-<script>
+<footer>
+An adventure with Iris Wildthyme and Panda
+</footer>
+
+</div>
+
+<!-- GAME JAVASCRIPT FOLLOWS IN THE NEXT BLOCK -->
+
+  <script>
 "use strict";
 
-/* THE PARADOX OF THE MISSING AFTERNOON
-   Complete browser text adventure.
-*/
+// ==========================================
+// IRIS WILDTHYME: THE MISSING AFTERNOON
+// GAME ENGINE - BLOCK 2
+// ==========================================
 
 const $ = id => document.getElementById(id);
 
@@ -158,22 +218,22 @@ let player = "";
 let room = "bus";
 let inventory = [];
 let moves = 0;
+let finished = false;
 
 let flags = {
-  metIris: false,
-  metPanda: false,
-  gotSardines: false,
-  distractedGuard: false,
-  gotChart: false,
-  gotJar: false,
-  gotToken: false,
-  palaceOpen: false,
-  metPaul: false,
-  metStuart: false,
-  gotShears: false,
-  gotThread: false,
-  finished: false
+  distracted: false,
+  seal: false,
+  token: false,
+  observatory: false,
+  chart: false,
+  jar: false,
+  shears: false,
+  thread: false
 };
+
+// ==========================================
+// LOCATIONS
+// ==========================================
 
 const locations = {
   bus: "THE NUMBER 22 BUS",
@@ -190,14 +250,20 @@ const locations = {
   finale: "THE FINAL CHAMBER"
 };
 
+// ==========================================
+// OUTPUT AND DISPLAY
+// ==========================================
+
 function say(text) {
   const story = $("story");
+
   story.textContent += "\n\n" + text;
   story.scrollTop = story.scrollHeight;
 }
 
 function update() {
   $("location").textContent = locations[room];
+
   $("status").textContent =
     "INVENTORY: " +
     (inventory.length ? inventory.join(", ") : "EMPTY");
@@ -209,65 +275,148 @@ function has(item) {
 
 function add(item) {
   if (has(item)) return;
+
   inventory.push(item);
+
   say("Taken: " + item + ".");
+
   update();
 }
 
-function remove(item) {
-  inventory = inventory.filter(x => x !== item);
-  update();
-}
-  
-const descriptions = {
+// ==========================================
+// OPENING GAME
+// ==========================================
 
-bus: () => `
+function start() {
+
+  const name = $("playerName").value.trim();
+
+  if (!name) {
+    alert("Please enter your name.");
+    $("playerName").focus();
+    return;
+  }
+
+  player = name;
+  room = "bus";
+  inventory = [];
+  moves = 0;
+  finished = false;
+
+  flags = {
+    distracted: false,
+    seal: false,
+    token: false,
+    observatory: false,
+    chart: false,
+    jar: false,
+    shears: false,
+    thread: false
+  };
+
+  $("entry").classList.add("hidden");
+  $("play").classList.remove("hidden");
+
+  $("story").textContent = "";
+
+  say(`
+IRIS WILDTHYME
+THE PARADOX OF THE MISSING AFTERNOON
+
+You are ${player}, travelling companion of
+Iris Wildthyme and Panda.
+
+You have been aboard the Number 22 bus for
+approximately twenty minutes.
+
+You cannot remember boarding it.
+
+The bus has stopped.
+
+IRIS: "Ah, ${player}, darling. There you are.
+I was beginning to think you'd disappeared."
+
+PANDA: "I think something's happened to the clock."
+
+IRIS: "Yes, Panda. I can see that."
+
+PANDA: "No, I mean something's REALLY happened
+to the clock."
+
+You look at the clock above the driver's cab.
+
+It reads 3:17.
+
+IRIS: "Well, ${player}, what do you think?
+Shall we investigate?"
+
+The Number 22 is waiting to take you anywhere
+in space and time.
+
+Type HELP for instructions.
+`);
+
+  update();
+  look();
+
+  $("command").focus();
+}
+
+// ==========================================
+// LOOK COMMAND
+// ==========================================
+
+function look() {
+
+  const descriptions = {
+
+    bus: `
 You are aboard the Number 22 bus.
 
 The seats are upholstered in faded red velvet.
-The windows look out upon a London street, although
-the sky outside appears to contain several unfamiliar
+
+The windows look out upon a London street,
+although the sky contains several unfamiliar
 constellations.
 
-Iris Wildthyme occupies two seats. One contains her handbag.
+Iris Wildthyme occupies two seats.
 
 Panda is studying the clock above the driver's cab.
 
 It reads 3:17.
 
-IRIS: "Well, ${player}, darling. Here we are again."
+IRIS: "Well, ${player}, here we are again."
 
 PANDA: "Where exactly?"
 
-IRIS: "Somewhere. That's usually the first requirement
-for an adventure."
+IRIS: "Somewhere. That's usually the first
+requirement for an adventure."
+
+A faded bus ticket lies on the seat beside you.
 
 The destination indicator flickers:
 
-LONDON.
 PUSSYWORLD.
 HYSPERO.
+LEVENSHULME.
 EDINBURGH.
-SOMEWHERE ELSE.
+THE BOULEVARD.
 
-The Number 22 is capable of travelling through space
-and time. Its driving arrangements are best not questioned.
+There is a faint smell of petrol and old upholstery.
 
-Exits: None. Use DRIVE TO to choose a destination.
+The Number 22's engine is running.
 `,
 
-pussy: () => `
+    pussy: `
 You are standing in the central square of Pussyworld.
 
-This is a planet inhabited by intelligent, thoroughly
-unpleasant cats.
+This planet is inhabited by intelligent,
+thoroughly unpleasant cats.
 
-Black towers rise above the streets. Bridges connect
-the buildings, and feline citizens hurry about their
-business with expressions of considerable superiority.
+Black towers rise above the streets.
 
-A large black cat in a silver uniform guards the
-western entrance to the Feline Palace.
+A large black cat in a silver uniform guards
+the western entrance to the Feline Palace.
 
 To the east lies a bustling bazaar.
 
@@ -275,43 +424,40 @@ To the north stands the Ministry of Temporal Affairs.
 
 PANDA: "I don't think they like us."
 
-IRIS: "Cats like everybody, darling. They simply
-don't approve of them."
+IRIS: "Cats like everybody, darling.
+They simply don't approve of them."
 
 Exits: EAST, NORTH, WEST.
 `,
 
-bazaar: () => `
+    bazaar: `
 The Bazaar of Unfortunate Purchases is crowded.
 
-A merchant sells watches which run backwards.
-Another offers second-hand memories.
+Merchants sell watches which run backwards
+and second-hand memories.
 
-A fishmonger sits behind a counter piled with tins
-of sardines.
+A fishmonger sits behind a counter piled with sardines.
 
-A small silver bell hangs beside the counter.
+A small silver bell hangs beside the fishmonger's stall.
 
-PANDA: "I wonder if those sardines are fresh?"
+A Mexican wrestler examines an extraordinary jukebox.
 
-IRIS: "They're probably older than the universe, Panda."
+SEÑOR 105: "Ah! A familiar face!"
 
-Exits: WEST.
+Exit: WEST.
 `,
 
-ministry: () => `
+    ministry: `
 You enter the Ministry of Temporal Affairs.
 
 Rows of feline clerks sit behind enormous desks.
-Papers are piled everywhere.
 
 A notice reads:
 
 ALL TEMPORAL DISCREPANCIES MUST BE REGISTERED
 IN TRIPLICATE.
 
-A grey cat wearing spectacles sits behind a glass
-partition.
+A grey cat wearing spectacles sits behind a partition.
 
 CLERK: "Have you an appointment?"
 
@@ -320,10 +466,10 @@ IRIS: "We've never needed an appointment before."
 CLERK: "Then you have clearly never visited
 the Ministry."
 
-Exits: SOUTH.
+Exit: SOUTH.
 `,
 
-palace: () => `
+    palace: `
 You stand before the Palace of the Feline Directorate.
 
 Black marble steps lead towards enormous bronze doors.
@@ -332,18 +478,12 @@ An inscription reads:
 
 THE AFTERNOON BELONGS TO THE STATE.
 
-Iris examines the inscription.
-
 IRIS: "How very presumptuous."
-
-PANDA: "Can we go in?"
-
-IRIS: "I think we rather must."
 
 Exits: EAST, NORTH.
 `,
 
-observatory: () => `
+    observatory: `
 You have entered the Royal Observatory.
 
 A gigantic telescope points towards the outer darkness.
@@ -352,34 +492,28 @@ An enormous celestial chart covers the wall.
 
 One region is marked in red:
 
-HYSPERO
+HYSPERO.
 
-Below it is a smaller inscription:
+Below it is an inscription:
 
 THE EMPRESSES HAVE KEPT WHAT TIME HAS LOST.
 
-IRIS: "Ah. The Scarlet Empresses. I've met some
-of them. Not a particularly cheerful family."
+IRIS: "Ah. The Scarlet Empresses.
+I've met some of them. Not a particularly cheerful family."
 
-PANDA: "What have they kept?"
-
-IRIS: "That's what we're going to find out."
-
-Exits: SOUTH.
+Exit: SOUTH.
 `,
 
-hyspero: () => `
+    hyspero: `
 You stand at the very edge of the universe.
 
-This is Hyspero, in the Penumbra of the Galaxy's
-Ultimate Portion.
+This is Hyspero, in the Penumbra of the
+Galaxy's Ultimate Portion.
 
 The sky is an extraordinary shade of crimson.
 
-In the distance stands the palace of the Scarlet
-Empresses.
-
-The palace appears deserted.
+In the distance stands the palace of the
+Scarlet Empresses.
 
 A glass jar rests upon a pedestal.
 
@@ -388,76 +522,48 @@ It bears an inscription:
 TIME IS NOT LOST. IT IS MERELY KEPT.
 
 IRIS: "Oh, dear. I was afraid of that."
-
-PANDA: "What does it mean?"
-
-IRIS: "It means somebody has been collecting afternoons."
-
-Exits: None.
 `,
 
-leven: () => `
+    leven: `
 You are in Levenshulme, Manchester.
-
-A familiar drizzle hangs over the terraced houses.
 
 Outside a small bookshop stands Paul Magrs.
 
-He waves when he sees Iris.
-
 PAUL: "I thought you might turn up eventually."
 
-IRIS: "Paul, darling! How extraordinary.
-Have you been behaving yourself?"
+IRIS: "Paul, darling! Have you been behaving yourself?"
 
 PAUL: "Not particularly."
 
-PANDA: "Do you know anything about the missing afternoon?"
-
-PAUL: "I know something about the Scarlet Empresses.
-And I suspect you'll need help from Stuart in Edinburgh."
-
-Exits: None.
+He tells you that Stuart Douglas in Edinburgh
+may have something useful.
 `,
 
-edinburgh: () => `
+    edinburgh: `
 You are in Edinburgh's Old Town.
-
-The narrow streets climb towards the castle.
-
-A cold wind blows through the closes.
 
 Stuart Douglas stands beside a doorway.
 
 STUART: "I wondered when you'd arrive."
 
-IRIS: "Stuart, darling! We need something
-rather unusual."
+IRIS: "We need something rather unusual."
 
 STUART: "Noël's shears?"
 
-IRIS: "Precisely."
-
-STUART: "I thought you might."
-
-Exits: None.
+IRIS: "Precisely, darling."
 `,
 
-boulevard: () => `
+    boulevard: `
 You stand upon the Boulevard.
 
 It is a street which should not exist.
 
-The roadway consists of a million fragments of other
-roads, joined together at impossible angles.
+The roadway consists of a million fragments
+of other roads, joined together at impossible angles.
 
-Some are cobbled. Some are tarmac. Some still bear
-the white lines of roads whose destruction has yet
-to happen.
-
-This is a gap in reality where Faction Paradox kept
-countless individuals imprisoned in small realities
-designed to punish them for their crimes.
+This is a gap in reality where Faction Paradox
+kept countless individuals imprisoned in small
+realities designed to punish them for their crimes.
 
 A little doorway leads into one of these realities.
 
@@ -465,17 +571,15 @@ PANDA: "I don't think this place is very safe."
 
 IRIS: "No, darling. It isn't supposed to be."
 
-Exits: NORTH.
+Exit: NORTH.
 `,
 
-prison: () => `
+    prison: `
 You are inside a small artificial reality.
 
 It resembles an ordinary suburban sitting room,
-except that the wallpaper consists entirely of
-railway tickets.
-
-A door leads nowhere.
+except that the wallpaper consists entirely
+of railway tickets.
 
 A clock on the mantelpiece ticks backwards.
 
@@ -483,168 +587,285 @@ Somebody has scratched a message into the wall:
 
 THE WAY OUT IS NOT A DOOR.
 
-Iris examines the wall.
+A section of wall shimmers.
 
-IRIS: "How very theatrical."
-
-PANDA: "Can we go home now?"
-
-A section of the wall shimmers.
-
-Exits: SOUTH.
+Exits: SOUTH, NORTH.
 `,
 
-finale: () => `
+    finale: `
 You have reached the final chamber.
 
-At its centre is an extraordinary clock suspended
-in the air.
+At its centre is an extraordinary clock
+suspended in the air.
 
 Its hands are motionless.
 
-A voice speaks from somewhere in the darkness.
+A voice speaks from the darkness.
 
-VOICE: "You have come a long way to recover something
-that was never yours."
+VOICE: "You have come a long way to recover
+something that was never yours."
 
-IRIS: "Oh, don't be so dramatic. We only want
-our afternoon back."
-
-PANDA: "How do we start it?"
+IRIS: "Oh, don't be so dramatic.
+We only want our afternoon back."
 
 The clock has three empty spaces in its mechanism.
 
-Perhaps the objects you have collected will be useful.
-
-Exits: SOUTH.
+Exit: SOUTH.
 `
+  };
 
-};
-
-function look() {
-  say(descriptions[room]());
+  say(descriptions[room] || "There is nothing to see.");
 }
 
-/* MOVEMENT AND SPACE-TIME TRAVEL */
+// ==========================================
+// EXAMINE COMMAND
+// ==========================================
+
+function examine(object) {
+
+  object = object.toLowerCase();
+
+  const descriptions = {
+
+    iris:
+      "Iris Wildthyme. Time traveller, adventurer and occasional troublemaker. She looks rather pleased with herself.",
+
+    panda:
+      "Panda is Iris's companion. Observant, loyal and occasionally more sensible than Iris.",
+
+    ticket:
+      "A faded bus ticket. The destination is marked ELSEWHERE.",
+
+    clock:
+      "The clock reads 3:17. Its hands have stopped.",
+
+    bus:
+      "The Number 22. A rather extraordinary London bus capable of travelling through space and time.",
+
+    sardines:
+      "A tin of particularly pungent sardines.",
+
+    bell:
+      "A small silver bell bearing the crest of the Feline Directorate.",
+
+    guard:
+      "A large black cat wearing a silver uniform.",
+
+    chart:
+      "A celestial chart showing the very edge of the universe.",
+
+    jar:
+      "An ornate glass jar. Something appears to be preserved inside it.",
+
+    wall:
+      "The wall shimmers slightly. It does not look entirely real.",
+
+    shears:
+      "A pair of pinking shears belonging to Noël Coward. They can cut through time and space."
+  };
+
+  for (const key in descriptions) {
+
+    if (object.includes(key)) {
+      say(descriptions[key]);
+      return;
+    }
+
+  }
+
+  if (object.includes("paul")) {
+
+    say("Paul Magrs, Manchester author and friend of Iris.");
+
+  } else if (object.includes("stuart")) {
+
+    say("Stuart Douglas, Edinburgh author and friend of Iris.");
+
+  } else if (object.includes("senor") || object.includes("105")) {
+
+    say("Señor 105 is a famous Mexican luchador. He has a mask for every element in the periodic table and travels through space and time using his seemingly magical jukebox.");
+
+  } else {
+
+    say("You examine it carefully, but discover nothing remarkable.");
+
+  }
+}
+
+// ==========================================
+// TAKE COMMAND
+// ==========================================
+
+function take(object) {
+
+  object = object.replace(/^the /, "").trim();
+
+  if (room === "bus" && object.includes("ticket")) {
+
+    add("bus ticket");
+    return;
+
+  }
+
+  if (room === "bazaar" && object.includes("sardine")) {
+
+    add("sardines");
+    return;
+
+  }
+
+  if (room === "bazaar" && object.includes("bell")) {
+
+    add("silver bell");
+    return;
+
+  }
+
+  if (room === "observatory" && object.includes("chart")) {
+
+    if (!flags.chart) {
+      flags.chart = true;
+      add("celestial chart");
+    } else {
+      say("You already have the chart.");
+    }
+
+    return;
+
+  }
+
+  if (room === "hyspero" && object.includes("jar")) {
+
+    if (!flags.jar) {
+      flags.jar = true;
+      add("Scarlet jar");
+    } else {
+      say("You already have the jar.");
+    }
+
+    return;
+
+  }
+
+  say("You cannot see anything of that description which you can take.");
+}
+
+</script>
+<script>
+
+// ==========================================
+// TRAVEL ABOARD THE NUMBER 22
+// ==========================================
 
 function drive(destination) {
+
   if (room !== "bus") {
     say("You must be aboard the Number 22 first.");
     return;
   }
 
-  destination = destination.toLowerCase()
-    .replace(/^the /, "").trim();
+  destination = destination.toLowerCase().trim();
+  destination = destination.replace(/^the /, "");
 
   const aliases = {
-    "pussyworld": "pussy",
-    "pussy": "pussy",
-    "hyspero": "hyspero",
-    "the boulevard": "boulevard",
-    "boulevard": "boulevard",
-    "levenshulme": "leven",
-    "manchester": "leven",
-    "edinburgh": "edinburgh"
+    pussyworld: "pussy",
+    pussy: "pussy",
+    hyspero: "hyspero",
+    boulevard: "boulevard",
+    levenshulme: "leven",
+    manchester: "leven",
+    edinburgh: "edinburgh"
   };
 
   destination = aliases[destination] || destination;
 
-  if (!locations[destination]) {
+  if (!locations[destination] || destination === "bus") {
     say("The destination indicator does not recognise that place.");
     return;
   }
 
-  if (destination === "hyspero" && !flags.gotChart) {
-    say("The bus requires the coordinates of Hyspero. You need to find a celestial chart.");
+  if (destination === "hyspero" && !flags.chart) {
+    say("The Number 22 cannot locate Hyspero without a celestial chart. Iris suggests visiting the Royal Observatory first.");
     return;
   }
 
-  if (destination === "boulevard" && !flags.gotShears) {
-    say("Iris advises that you obtain Noël Coward's pinking shears before attempting the Boulevard.");
+  if (destination === "boulevard" && !flags.shears) {
+    say("Iris shakes her head. 'Not yet, darling. We need something capable of cutting through reality. Noël Coward may be able to help.'");
     return;
   }
 
-  say(`
-You take your seat.
-
-IRIS: "Everybody comfortable?"
-
-PANDA: "No."
-
-IRIS: "Excellent."
-
-The engine gives a low, musical growl.
-
-The Number 22 accelerates.
-
-The world outside the windows becomes a confusion
-of stars, railway stations, passing centuries and
-the occasional startled cow.
-
-After a journey of uncertain duration, the bus stops.
-
-You have arrived at ${locations[destination]}.
-`);
+  say("The Number 22 accelerates. Stars, centuries and several rather alarming traffic lights flash past the windows.");
 
   room = destination;
   moves++;
+
   update();
   look();
 }
 
+// ==========================================
+// RETURN TO THE BUS
+// ==========================================
+
 function boardBus() {
+
   if (room === "bus") {
     say("You are already aboard the Number 22.");
     return;
   }
 
-  say(`
-You return to the Number 22.
-
-The bus is waiting patiently.
-
-Iris is sitting behind the wheel.
-
-IRIS: "Ready for the next stop, ${player}, darling?"
-
-PANDA: "Can we go somewhere with fewer cats?"
-
-IRIS: "We'll see."
-`);
+  say("You return to the Number 22. Iris is waiting behind the wheel.");
 
   room = "bus";
+
   update();
+  look();
 }
 
+// ==========================================
+// MOVEMENT AROUND LOCATIONS
+// ==========================================
+
 function move(direction) {
+
   const exits = {
+
     pussy: {
       east: "bazaar",
       north: "ministry",
       west: "palace"
     },
+
     bazaar: {
       west: "pussy"
     },
+
     ministry: {
       south: "pussy"
     },
+
     palace: {
       east: "pussy",
       north: "observatory"
     },
+
     observatory: {
       south: "palace"
     },
+
     boulevard: {
       north: "prison"
     },
+
     prison: {
-      south: "boulevard"
+      south: "boulevard",
+      north: "finale"
     },
+
     finale: {
-      south: "boulevard"
+      south: "prison"
     }
+
   };
 
   const destination = exits[room]?.[direction];
@@ -654,257 +875,179 @@ function move(direction) {
     return;
   }
 
-  if (destination === "palace" && !flags.distractedGuard) {
+  if (destination === "palace" && !flags.distracted) {
+
     say("The guards refuse to let you pass. One looks particularly hungry.");
+
     return;
   }
 
-  if (destination === "observatory" && !flags.palaceOpen) {
+  if (destination === "observatory" && !flags.observatory) {
+
     say("The observatory doors are locked. You need an appointment token.");
+
     return;
   }
 
-  if (destination === "prison" && !flags.boulevardFound) {
-    say("You have not yet reached the Boulevard.");
-    return;
-  }
+  if (destination === "finale" && !flags.thread) {
 
-  if (destination === "finale" && !flags.gotThread) {
-    say("You have not yet discovered the way into the final chamber.");
+    say("The wall is still intact. You need to cut through reality first.");
+
     return;
   }
 
   room = destination;
+
   moves++;
+
   update();
   look();
 }
 
-/* OBJECTS */
-
-const objectDescriptions = {
-  clock: "The clock reads 3:17. Its hands have stopped.",
-  ticket: "A faded bus ticket. The destination is marked ELSEWHERE.",
-  bus: "The Number 22, capable of travelling through space and time.",
-  jukebox: "A Mexican jukebox decorated with wrestling masks. It belongs to Señor 105.",
-  sardines: "A tin of particularly pungent sardines.",
-  bell: "A small silver bell bearing the crest of the Feline Directorate.",
-  guard: "A large black cat wearing a silver uniform.",
-  chart: "A celestial chart showing the very edge of the universe.",
-  jar: "An ornate glass jar. Something appears to be preserved inside it.",
-  wall: "The wall shimmers slightly. It does not look entirely real.",
-  shears: "A pair of pinking shears belonging to Noël Coward.",
-  telescope: "A gigantic telescope pointing beyond the known universe."
-};
-
-function take(object) {
-  object = object.replace(/^the /, "");
-
-  if (room === "bus" && object.includes("ticket")) {
-    add("bus ticket");
-    return;
-  }
-
-  if (room === "bazaar" && object.includes("sardine")) {
-    add("tin of sardines");
-    return;
-  }
-
-  if (room === "bazaar" && object.includes("bell")) {
-    add("silver bell");
-    return;
-  }
-
-  if (room === "observatory" && object.includes("chart")) {
-    if (!flags.gotChart) {
-      flags.gotChart = true;
-      add("celestial chart");
-      say("You copy the coordinates of Hyspero. The Number 22 can now find it.");
-    } else {
-      say("You already have the chart.");
-    }
-    return;
-  }
-
-  if (room === "hyspero" &&
-      (object.includes("jar") || object.includes("glass"))) {
-    if (!flags.gotJar) {
-      flags.gotJar = true;
-      add("Scarlet jar");
-      say("The jar is surprisingly light. Something glimmers inside it.");
-    } else {
-      say("You already have the jar.");
-    }
-    return;
-  }
-
-  say("You cannot see anything of that description which you can take.");
-}
-
-function examine(object) {
-  object = object.replace(/^the /, "").replace(/^at /, "");
-
-  if (object.includes("iris")) {
-    say("Iris Wildthyme. Time traveller, adventurer, occasional troublemaker and owner of a remarkable red dress.");
-    return;
-  }
-
-  if (object.includes("panda")) {
-    say("Panda is Iris's companion. He is observant, loyal and occasionally more sensible than Iris.");
-    return;
-  }
-
-  if (object.includes("paul")) {
-    say("Paul Magrs, Manchester author and friend of Iris. He appears to know something about the missing afternoon.");
-    return;
-  }
-
-  if (object.includes("stuart")) {
-    say("Stuart Douglas, Edinburgh author and friend of Iris.");
-    return;
-  }
-
-  if (object.includes("senor") || object.includes("105")) {
-    say("Señor 105 is a famous Mexican luchador. He owns a seemingly magical jukebox and has a mask for every element in the periodic table.");
-    return;
-  }
-
-  for (const key in objectDescriptions) {
-    if (object.includes(key)) {
-      say(objectDescriptions[key]);
-      return;
-    }
-  }
-
-  say("You examine it carefully, but discover nothing remarkable.");
-}
-
-/* CHARACTERS */
+// ==========================================
+// CHARACTER CONVERSATIONS
+// ==========================================
 
 function talk(person) {
-  person = person.replace(/^to /, "").replace(/^the /, "");
+
+  person = person.replace(/^to /, "").trim();
+
+  // IRIS
 
   if (person.includes("iris")) {
-    flags.metIris = true;
-    say(`
-IRIS: "Oh, do stop looking so worried, ${player}, darling.
-The universe has been ending for centuries.
-It always seems to sort itself out."
 
-IRIS: "Try looking for something that doesn't belong.
-That's usually where the fun starts."
-`);
+    say(`IRIS: "Oh, do stop looking so worried, ${player}, darling. The universe has been ending for centuries. It always seems to sort itself out."
+
+IRIS: "Try looking for something that doesn't belong. That's usually where the fun starts."
+
+PANDA: "I think we should concentrate on the clock."
+
+IRIS: "Yes, Panda. But one mustn't allow a clock to dictate one's entire afternoon."`);
+
     return;
   }
+
+  // PANDA
 
   if (person.includes("panda")) {
-    flags.metPanda = true;
-    say(`
-PANDA: "I think the clock is important.
-It stopped at exactly 3:17.
 
-Perhaps the missing afternoon has something
-to do with it?"
-`);
+    say(`PANDA: "I think the clock is important. It stopped at exactly 3:17."
+
+PANDA: "And I don't think that's a coincidence."
+
+IRIS: "Panda has a point, ${player}. Rather annoying when that happens."
+
+PANDA: "I heard that."`);
+
     return;
   }
 
+  // SEÑOR 105
+
   if (person.includes("senor") || person.includes("105")) {
-    say(`
-SEÑOR 105: "Ah! Iris! My old friend!"
+
+    say(`SEÑOR 105: "Ah! Iris! My old friend!"
 
 IRIS: "Señor! Still adding numbers to your name?"
 
 SEÑOR 105: "Of course! There are always new elements!"
 
-PANDA: "What about the jukebox?"
+PANDA: "What about your jukebox?"
 
-SEÑOR 105: "A magnificent machine. But I hear your
-Number 22 is much more comfortable."
+SEÑOR 105: "A magnificent machine. It can travel anywhere in space and time!"
 
-IRIS: "Naturally, darling. It has upholstery."
+IRIS: "Naturally, darling. But have you tried the Number 22? Much better upholstery."
 
-SEÑOR 105: "If you ever need another way home,
-you know where to find me."
-`);
+SEÑOR 105: "Perhaps I should consider a bus!"`);
+
     return;
   }
+
+  // PAUL MAGRS
 
   if (person.includes("paul") && room === "leven") {
-    flags.metPaul = true;
-    say(`
-PAUL: "Ah, ${player}! Iris has told me about your predicament.
 
-There is a connection with the Scarlet Empresses
-of Hyspero.
+    say(`PAUL: "The Scarlet Empresses have kept something that should never have been preserved."
 
-Something was preserved there. Something that
-shouldn't have been.
+IRIS: "They always were a rather peculiar family."
 
-You'll need to visit Stuart in Edinburgh.
-He has something that may help you on the Boulevard."
-`);
+PAUL: "You need to get to Hyspero. But first you must find a way of locating it."
+
+PAUL: "Stuart in Edinburgh may have something useful."`);
+
     return;
   }
+
+  // STUART DOUGLAS
 
   if (person.includes("stuart") && room === "edinburgh") {
-    flags.metStuart = true;
 
-    if (!flags.gotShears) {
-      flags.gotShears = true;
+    if (!flags.shears) {
+
+      flags.shears = true;
+
       add("Noel Coward's pinking shears");
 
-      say(`
-STUART: "These belonged to Noël Coward.
+      say(`STUART: "These belonged to Noël Coward."
 
-He used them to cut his way through time and space.
+STUART: "He used them to cut his way through time and space."
 
-Iris thought you might need them."
-`);
+IRIS: "Marvellous! I always did admire Noël's practical approach to the impossible."
+
+STUART: "Take good care of them, ${player}."`);
+
     } else {
+
       say("STUART: \"Good luck. I hope the shears prove useful.\"");
+
     }
+
     return;
   }
 
-  if (person.includes("noel")) {
-    say("Noël Coward is not here, but his famous pinking shears are in Stuart Douglas's possession.");
-    return;
-  }
+  // PALACE GUARD
 
   if (person.includes("guard") && room === "pussy") {
-    say(flags.distractedGuard
-      ? "GUARD: \"You may pass. But I shall be watching you.\""
-      : "GUARD: \"No unauthorised visitors. State your business.\"");
-    return;
-  }
 
-  if (person.includes("clerk") && room === "ministry") {
-    say(flags.gotToken
-      ? "CLERK: \"Your registration is complete. The observatory is expecting you.\""
-      : "CLERK: \"No appointment, no audience. Regulation 17, subsection C.\"");
+    if (flags.distracted) {
+
+      say("GUARD: \"You may pass. But I shall be watching you.\"");
+
+    } else {
+
+      say("GUARD: \"No unauthorised visitors!\"");
+
+    }
+
     return;
   }
 
   say("There is nobody by that name here.");
 }
 
-/* USING OBJECTS */
+// ==========================================
+// USING OBJECTS
+// ==========================================
 
-function use(object, target) {
-  object = object.replace(/^the /, "");
-  target = target.replace(/^the /, "");
+function use(object) {
+
+  object = object.replace(/^the /, "").trim();
+
+  // SARDINES: DISTRACT THE GUARD
 
   if (object.includes("sardine") && room === "pussy") {
-    if (!has("tin of sardines")) {
+
+    if (!has("sardines")) {
+
       say("You don't have any sardines.");
+
       return;
+
     }
 
-    flags.distractedGuard = true;
+    flags.distracted = true;
 
-    say(`
-You open the tin.
+    say(`You open the tin.
 
 The smell is extraordinary.
 
@@ -912,275 +1055,163 @@ The guard's ears twitch.
 
 GUARD: "Is that... sardines?"
 
-He abandons his post and follows the smell
-towards the bazaar.
+He abandons his post and follows the smell towards the bazaar.
 
-PANDA: "I think that worked!"
-`);
+IRIS: "Well done, ${player}. One must always remember that the feline appetite is a powerful thing."`);
+
     return;
   }
 
+  // BELL: MINISTRY
+
   if (object.includes("bell") && room === "ministry") {
+
     if (!has("silver bell")) {
+
       say("You don't have a bell.");
+
       return;
+
     }
 
-    say(`
-You ring the silver bell.
+    say(`You ring the silver bell.
 
-Every clerk in the Ministry immediately stands up.
+Every clerk stands up.
 
 CLERK: "The senior auditor! We weren't expecting you!"
 
-The clerk hurriedly produces an enormous brass seal.
-`);
+The clerk produces an impressive brass seal.`);
 
-    if (!has("brass seal")) add("brass seal");
+    if (!flags.seal) {
+
+      flags.seal = true;
+
+      add("brass seal");
+
+    }
+
     return;
   }
+
+  // SEAL: APPOINTMENT TOKEN
 
   if (object.includes("seal") && room === "ministry") {
+
     if (!has("brass seal")) {
+
       say("You don't have the necessary seal.");
+
       return;
+
     }
 
-    flags.gotToken = true;
+    if (!flags.token) {
 
-    if (!has("appointment token")) add("appointment token");
+      flags.token = true;
 
-    say(`
-You present the brass seal.
+      add("appointment token");
 
-The clerk examines it carefully.
+      say(`The clerk consults a ledger.
 
-CLERK: "Your temporal irregularity registration.
-Very good."
-
-He consults a large ledger.
-
-CLERK: "There is an outstanding discrepancy.
-The missing afternoon has been transferred
-to the Royal Observatory."
+CLERK: "The missing afternoon has been transferred to the Royal Observatory."
 
 He issues you an appointment token.
-`);
+
+IRIS: "Excellent. Bureaucracy occasionally has its uses."`);
+
+    }
+
     return;
   }
+
+  // TOKEN: OBSERVATORY ACCESS
+
+  if (object.includes("token") && room === "palace") {
+
+    if (!has("appointment token")) {
+
+      say("You don't have an appointment token.");
+
+      return;
+
+    }
+
+    flags.observatory = true;
+
+    say("You present the appointment token. The guards bow and open the observatory doors.");
+
+    return;
+  }
+
+  // SHEARS: CUT THROUGH REALITY
 
   if (object.includes("shear") && room === "prison") {
+
     if (!has("Noel Coward's pinking shears")) {
+
       say("You don't have the necessary shears.");
+
       return;
+
     }
 
-    if (flags.gotThread) {
-      say("The wall has already been cut.");
-      return;
+    if (!flags.thread) {
+
+      flags.thread = true;
+
+      add("temporal thread");
+
+      say(`SNIP!
+
+You cut a section of reality away.
+
+Behind it shimmers a strand of temporal thread.
+
+You carefully take it.
+
+PANDA: "I think that was rather clever."
+
+IRIS: "Noël always did have a way with scissors."`);
+
     }
 
-    flags.gotThread = true;
-
-    say(`
-You carefully insert the pinking shears into the wall.
-
-SNIP.
-
-A small section of reality falls away.
-
-Behind it is a shimmering strand of something
-which is neither matter nor time.
-
-PANDA: "What is that?"
-
-IRIS: "Temporal thread, darling. Very useful stuff."
-
-You take the thread.
-`);
-
-    add("temporal thread");
     return;
   }
+
+  // TEMPORAL THREAD: FINAL CLOCK
 
   if (object.includes("thread") && room === "finale") {
-    finish();
-    return;
-  }
 
-  if (object.includes("jar") && room === "finale") {
     finish();
-    return;
-  }
 
-  if (object.includes("ticket") && room === "finale") {
-    finish();
-    return;
-  }
-
-  if (object.includes("jukebox")) {
-    say("IRIS: \"Oh, Señor 105's jukebox. A useful machine, but nothing beats the Number 22, darling.\"");
     return;
   }
 
   say("That doesn't seem to achieve anything.");
 }
 
-/* FINAL PUZZLE */
+</script>
+<script>
 
-function finish() {
-  if (
-    !has("bus ticket") ||
-    !has("Scarlet jar") ||
-    !has("temporal thread")
-  ) {
-    say("The clock mechanism requires three things: the original bus ticket, the preserved moment and a strand of temporal thread.");
-    return;
-  }
-
-  if (flags.finished) return;
-
-  flags.finished = true;
-
-  say(`
-You place the bus ticket into the first opening.
-
-The Scarlet jar begins to glow.
-
-You carefully position it in the second opening.
-
-Finally, you wind the temporal thread around the clockwork.
-
-For one extraordinary moment, nothing happens.
-
-Then the clock starts.
-
-Three seventeen becomes three eighteen.
-
-Three nineteen.
-
-Three twenty.
-
-The afternoon comes flooding back into existence.
-
-The chamber fills with sunlight.
-
-VOICE: "The afternoon is restored."
-
-IRIS: "There! I told you it would be all right!"
-
-PANDA: "Does that mean we can have lunch?"
-
-IRIS: "Darling, it's always lunchtime somewhere."
-
-The Number 22 appears outside the chamber.
-
-Its engine gives a familiar cough.
-
-IRIS: "Come along, ${player}. I think we've earned a drink."
-
-PANDA: "And lunch?"
-
-IRIS: "Don't push your luck."
-
-CONGRATULATIONS, ${player}.
-
-YOU HAVE COMPLETED:
-
-THE PARADOX OF THE MISSING AFTERNOON.
-
-MOVES: ${moves}
-
-THE END.
-`);
-}
-
-/* SECTION 4: COMMAND INTERPRETER */
-
-/* Corrected movement, including entrance to final chamber */
-
-function move(direction) {
-  const exits = {
-    pussy: {
-      east: "bazaar",
-      north: "ministry",
-      west: "palace"
-    },
-    bazaar: {
-      west: "pussy"
-    },
-    ministry: {
-      south: "pussy"
-    },
-    palace: {
-      east: "pussy",
-      north: "observatory"
-    },
-    observatory: {
-      south: "palace"
-    },
-    boulevard: {
-      north: "prison"
-    },
-    prison: {
-      south: "boulevard",
-      north: "finale"
-    },
-    finale: {
-      south: "prison"
-    }
-  };
-
-  const destination = exits[room]?.[direction];
-
-  if (!destination) {
-    say("You cannot go that way.");
-    return;
-  }
-
-  if (destination === "palace" && !flags.distractedGuard) {
-    say("The guards refuse to let you pass. One looks particularly hungry.");
-    return;
-  }
-
-  if (destination === "observatory" && !flags.palaceOpen) {
-    say("The observatory doors are locked. You need an appointment token.");
-    return;
-  }
-
-  if (destination === "prison" && !flags.boulevardFound) {
-    say("You have not yet reached the Boulevard.");
-    return;
-  }
-
-  if (destination === "finale" && !flags.gotThread) {
-    say("The wall is still intact. You need to cut through reality first.");
-    return;
-  }
-
-  room = destination;
-  moves++;
-  update();
-  look();
-}
-
-/* COMMAND INTERPRETER */
+// ==========================================
+// COMMAND INTERPRETER
+// ==========================================
 
 function submit() {
+
   const field = $("command");
   const raw = field.value.trim().toLowerCase();
+
   field.value = "";
 
   if (!raw) return;
 
   say("> " + raw);
 
-  if (flags.finished) {
-    say("The adventure is complete.");
+  if (finished) {
+    say("The adventure is complete. Restore an earlier game to play again.");
     return;
   }
-
-  moves++;
 
   const verb = raw.split(/\s+/)[0];
   const rest = raw.slice(verb.length).trim();
@@ -1191,52 +1222,12 @@ function submit() {
   }
 
   if (["inventory", "i"].includes(verb)) {
-    say(inventory.length
-      ? "You are carrying: " + inventory.join(", ")
-      : "You are carrying nothing.");
+    showInventory();
     return;
   }
 
   if (verb === "help") {
-    say(`
-AVAILABLE COMMANDS
-
-LOOK
-EXAMINE [OBJECT]
-GO [DIRECTION]
-NORTH / SOUTH / EAST / WEST
-TAKE [OBJECT]
-GET [OBJECT]
-TALK TO [PERSON]
-ASK [PERSON] ABOUT [SUBJECT]
-USE [OBJECT] ON [TARGET]
-DRIVE TO [DESTINATION]
-BOARD BUS
-RETURN TO BUS
-INVENTORY
-SAVE
-RESTORE
-HELP
-
-TRAVEL EXAMPLES
-
-DRIVE TO PUSSYWORLD
-DRIVE TO LEVENSHULME
-DRIVE TO EDINBURGH
-DRIVE TO HYSPERO
-DRIVE TO THE BOULEVARD
-
-OBJECT EXAMPLES
-
-TAKE SARDINES
-USE SARDINES ON GUARD
-USE BELL IN MINISTRY
-USE SEAL IN MINISTRY
-USE APPOINTMENT TOKEN IN PALACE
-USE SHEARS ON WALL
-
-Remember to examine things carefully.
-`);
+    help();
     return;
   }
 
@@ -1251,20 +1242,23 @@ Remember to examine things carefully.
   }
 
   if (verb === "drive") {
+
     if (rest.startsWith("to ")) {
       drive(rest.slice(3));
     } else {
-      say("Try DRIVE TO PUSSYWORLD, for example.");
+      say("Try DRIVE TO PUSSYWORLD.");
     }
+
     return;
   }
 
-  if (["return", "board"].includes(verb)) {
+  if (["board", "return"].includes(verb)) {
     boardBus();
     return;
   }
 
   if (["go", "walk", "enter"].includes(verb)) {
+
     move(rest.replace(/^the /, ""));
     return;
   }
@@ -1278,117 +1272,298 @@ Remember to examine things carefully.
 
   if (directions[verb] ||
       ["north", "south", "east", "west"].includes(verb)) {
+
     move(directions[verb] || verb);
     return;
   }
 
-  if (["take", "get"].includes(verb)) {
-    take(rest.replace(/^the /, ""));
+  if (["take", "get", "pick"].includes(verb)) {
+
+    take(rest.replace(/^up /, ""));
     return;
   }
 
   if (["examine", "inspect", "x"].includes(verb)) {
+
     examine(rest);
     return;
   }
 
   if (verb === "talk") {
+
     talk(rest.replace(/^to /, ""));
     return;
   }
 
   if (verb === "ask") {
-    const parts = rest.split(/\s+about\s+/);
-    talk(parts[0].replace(/^to /, ""));
 
-    if (parts.length > 1) {
-      say("You ask about " + parts[1] + ".");
-    }
+    talk(rest.split(/\s+about\s+/)[0].replace(/^to /, ""));
     return;
   }
 
   if (verb === "use") {
-    const parts = rest.split(/\s+on\s+/);
-    const object = parts[0].replace(/^the /, "");
 
-    /* Appointment token opens the Observatory */
-
-    if (object.includes("token") && room === "palace") {
-      if (!has("appointment token")) {
-        say("You don't have an appointment token.");
-        return;
-      }
-
-      flags.palaceOpen = true;
-
-      say(`
-You present the appointment token.
-
-The guards examine it, bow and open the
-observatory doors.
-
-IRIS: "Well, that was surprisingly civilised."
-`);
-
-      room = "observatory";
-      update();
-      look();
-      return;
-    }
-
-    use(parts[0], parts[1] || "");
+    use(rest.split(/\s+on\s+/)[0]);
     return;
   }
 
-  say("I don't understand that command. Try HELP.");
+  say("I don't understand that command. Type HELP for instructions.");
 }
 
-/* SAVE AND RESTORE */
+// ==========================================
+// INVENTORY
+// ==========================================
+
+function showInventory() {
+
+  if (inventory.length === 0) {
+    say("You are carrying nothing.");
+  } else {
+    say("You are carrying:\n" + inventory.join("\n"));
+  }
+
+}
+
+// ==========================================
+// HELP
+// ==========================================
+
+function help() {
+
+  say(`
+THE NUMBER 22: COMMAND GUIDE
+
+LOOK
+EXAMINE [OBJECT]
+TAKE [OBJECT]
+GO [DIRECTION]
+NORTH
+SOUTH
+EAST
+WEST
+TALK TO [PERSON]
+USE [OBJECT]
+USE [OBJECT] ON [PERSON]
+DRIVE TO [DESTINATION]
+BOARD BUS
+INVENTORY
+SAVE
+RESTORE
+HELP
+
+DESTINATIONS
+
+PUSSYWORLD
+HYSPERO
+LEVENSHULME
+EDINBURGH
+THE BOULEVARD
+
+SOME USEFUL ADVICE
+
+Examine everything carefully.
+
+Talk to Iris and Panda regularly.
+
+Don't overlook the people you meet.
+
+Sometimes the most ordinary objects
+can prove surprisingly useful.
+
+And remember: the Number 22 can
+take you anywhere in space and time.
+
+Good luck, ${player}.
+`);
+
+}
+
+// ==========================================
+// GAME ENDING
+// ==========================================
+
+function finish() {
+
+  if (!has("bus ticket") ||
+      !has("Scarlet jar") ||
+      !has("temporal thread")) {
+
+    say(`
+The clock requires three things:
+
+The original bus ticket.
+The preserved moment.
+A strand of temporal thread.
+
+Perhaps you should investigate further.
+`);
+
+    return;
+  }
+
+  if (finished) return;
+
+  finished = true;
+
+  say(`
+==========================================
+
+THE PARADOX OF THE MISSING AFTERNOON
+
+==========================================
+
+You place the bus ticket into the first
+opening in the clock.
+
+The Scarlet jar begins to glow.
+
+You position it in the second opening.
+
+Finally, you wind the temporal thread
+around the clockwork.
+
+For one extraordinary moment, nothing happens.
+
+Then the clock starts.
+
+Three seventeen becomes three eighteen.
+
+Three nineteen.
+
+Three twenty.
+
+The afternoon comes flooding back
+into existence.
+
+VOICE: "The afternoon is restored."
+
+IRIS: "There! I told you it would be all right!"
+
+PANDA: "Does that mean we can have lunch?"
+
+IRIS: "Darling, it's always lunchtime somewhere."
+
+PANDA: "But I'm hungry now."
+
+IRIS: "You're always hungry, Panda."
+
+Outside the chamber, the Number 22 appears.
+
+Its engine gives a familiar cough.
+
+IRIS: "Come along, ${player}. I think we've
+earned a drink."
+
+PANDA: "And lunch?"
+
+IRIS: "Don't push your luck."
+
+You climb aboard.
+
+The engine starts.
+
+The destination indicator flickers.
+
+Somewhere in the distance, a clock strikes
+the hour.
+
+The afternoon has been restored.
+
+And the universe, for the moment,
+is behaving itself.
+
+==========================================
+
+CONGRATULATIONS, ${player}!
+
+YOU HAVE COMPLETED:
+
+THE PARADOX OF THE MISSING AFTERNOON
+
+MOVES: ${moves}
+
+==========================================
+
+                 THE END
+
+==========================================
+`);
+
+}
+
+// ==========================================
+// SAVE GAME
+// ==========================================
 
 function saveGame() {
-  const data = {
-    player: player,
-    room: room,
-    inventory: inventory,
-    flags: flags,
-    moves: moves,
-    transcript: $("story").textContent
-  };
 
   try {
+
+    const data = {
+
+      player: player,
+      room: room,
+      inventory: inventory,
+      flags: flags,
+      moves: moves,
+      finished: finished,
+      transcript: $("story").textContent
+
+    };
+
     localStorage.setItem(
       "irisWildthymeGame",
       JSON.stringify(data)
     );
 
     say("Your game has been saved successfully.");
+
   } catch (error) {
-    say("Unable to save. Your browser may have disabled local storage.");
+
+    say("Unable to save your game in this browser.");
+
   }
+
 }
 
-function restoreGame() {
-  try {
-    const raw = localStorage.getItem("irisWildthymeGame");
+// ==========================================
+// RESTORE GAME
+// ==========================================
 
-    if (!raw) {
+function restoreGame() {
+
+  try {
+
+    const saved = localStorage.getItem("irisWildthymeGame");
+
+    if (!saved) {
+
       say("No saved game was found.");
       return;
+
     }
 
-    const data = JSON.parse(raw);
+    const data = JSON.parse(saved);
 
-    if (!data.player || !locations[data.room]) {
+    if (!data.player ||
+        !locations[data.room] ||
+        !Array.isArray(data.inventory)) {
+
       say("The saved game is invalid.");
       return;
+
     }
 
     player = data.player;
     room = data.room;
-    inventory = Array.isArray(data.inventory)
-      ? data.inventory : [];
-    flags = { ...flags, ...data.flags };
+    inventory = data.inventory;
+    flags = {
+      ...flags,
+      ...data.flags
+    };
+
     moves = data.moves || 0;
+    finished = Boolean(data.finished);
 
     $("entry").classList.add("hidden");
     $("play").classList.remove("hidden");
@@ -1397,127 +1572,72 @@ function restoreGame() {
 
     update();
 
-    say("Welcome back, " + player +
-        ". Your game has been restored.");
+    say("Welcome back, " + player + ". Your game has been restored.");
 
     $("command").focus();
 
   } catch (error) {
+
     say("The saved game could not be restored.");
-  }
-}
 
-/* START THE ADVENTURE */
-
-function start() {
-  const name = $("playerName").value.trim();
-
-  if (!name) {
-    alert("Please enter your name.");
-    return;
   }
 
-  player = name;
-  room = "bus";
-  inventory = [];
-  moves = 0;
-
-  flags = {
-    metIris: false,
-    metPanda: false,
-    gotSardines: false,
-    distractedGuard: false,
-    gotChart: false,
-    gotJar: false,
-    gotToken: false,
-    palaceOpen: false,
-    metPaul: false,
-    metStuart: false,
-    gotShears: false,
-    gotThread: false,
-    finished: false
-  };
-
-  $("entry").classList.add("hidden");
-  $("play").classList.remove("hidden");
-  $("story").textContent = "";
-
-  say(`
-IRIS WILDTHYME
-THE PARADOX OF THE MISSING AFTERNOON
-
-An original interactive fiction adventure.
-
-You are ${player}, a travelling companion of
-Iris Wildthyme and Panda.
-
-You have been aboard the Number 22 bus for
-approximately twenty minutes.
-
-You cannot remember boarding it.
-
-The bus has stopped.
-
-Iris Wildthyme looks across at you.
-
-IRIS: "Ah, ${player}, darling. There you are.
-I was beginning to think you'd disappeared."
-
-PANDA: "I think something's happened to the clock."
-
-IRIS: "Yes, Panda. I can see that."
-
-PANDA: "No, I mean something's REALLY happened
-to the clock."
-
-You look at the clock. It reads 3:17.
-
-IRIS: "Well, ${player}, what do you think?
-Shall we investigate?"
-
-The Number 22 is waiting to take you anywhere
-in space and time.
-
-Type HELP for instructions.
-`);
-
-  look();
-  update();
-  $("command").focus();
 }
 
-/* CONNECT THE INTERFACE */
+// ==========================================
+// CONNECT THE INTERFACE
+// ==========================================
 
 function initialise() {
 
   $("startButton").addEventListener("click", start);
+
   $("enterButton").addEventListener("click", submit);
+
   $("lookButton").addEventListener("click", look);
 
-  $("saveButton").addEventListener("click", saveGame);
-  $("restoreButton").addEventListener("click", restoreGame);
+  $("inventoryButton").addEventListener(
+    "click",
+    showInventory
+  );
 
-  $("inventoryButton").addEventListener("click", () => {
-    say(inventory.length
-      ? "You are carrying: " + inventory.join(", ")
-      : "You are carrying nothing.");
-  });
+  $("helpButton").addEventListener("click", help);
 
-  $("command").addEventListener("keydown", event => {
+  $("saveButton").addEventListener(
+    "click",
+    saveGame
+  );
+
+  $("restoreButton").addEventListener(
+    "click",
+    restoreGame
+  );
+
+  $("command").addEventListener("keydown", function(event) {
+
     if (event.key === "Enter") {
       submit();
     }
+
   });
 
-  $("playerName").addEventListener("keydown", event => {
+  $("playerName").addEventListener("keydown", function(event) {
+
     if (event.key === "Enter") {
       start();
     }
+
   });
+
 }
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initialise);
-} else {
-  initialise();
-}
+// ==========================================
+// START THE INTERFACE
+// ==========================================
+
+initialise();
+
+</script>
+
+</body>
+</html>
