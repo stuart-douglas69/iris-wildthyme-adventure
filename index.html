@@ -1,381 +1,1287 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Iris Wildthyme: The Paradox of the Missing Afternoon</title>
+<html lang="en"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Iris Wildthyme: The Paradox of the Missing Afternoon</title>
+
+<!-- Visual theme: amber terminal, responsive layout and start form. -->
 <style>
-:root{color-scheme:dark;--bg:#100b06;--panel:#1b1108;--amber:#f2b34d;--bright:#ffd27a;--dim:#a97835;--line:#704719}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#291909 0,#100b06 58%);color:var(--amber);font:16px/1.58 "Courier New",monospace;text-shadow:0 0 7px #b56a2240}
-button,input{font:inherit}
-button{background:#2a1a0b;color:var(--bright);border:1px solid var(--line);padding:.65rem 1rem;cursor:pointer}
-button:hover{background:#43280e;border-color:var(--bright)}
-input{background:#090704;color:var(--bright);border:1px solid var(--line);padding:.7rem;min-width:0}
-.shell{max-width:1000px;margin:auto;padding:22px 16px 40px}
-.masthead{text-align:center;border:1px solid var(--line);background:#130d07;padding:18px;margin-bottom:14px;box-shadow:0 0 24px #0008}
-.masthead h1{font-size:clamp(1.45rem,4vw,2.35rem);letter-spacing:.08em;margin:0;color:var(--bright)}
-.masthead p{margin:.35rem 0 0;color:var(--dim)}
-.panel{border:1px solid var(--line);background:#100b07;padding:16px;box-shadow:0 0 24px #0007}
-#transcript{height:min(58vh,650px);min-height:340px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:6px 4px}
-.line{margin:0 0 .8rem}
-.command{color:var(--bright)}
-.system{color:var(--dim)}
-.inputrow{display:flex;gap:8px;margin-top:12px}
-.inputrow input{flex:1}
-.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.status{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--dim);font-size:.9rem;margin:10px 2px}
-a{color:var(--bright)}
-@media(max-width:600px){.shell{padding:10px}.panel{padding:11px}#transcript{height:57vh;min-height:300px}.inputrow{gap:5px}.inputrow button{padding:.55rem}}
+:root{
+  color-scheme:dark;
+  --bg:#100b06;
+  --panel:#1b1108;
+  --amber:#f2b34d;
+  --bright:#ffd27a;
+  --dim:#b68a4b;
+  --line:#704719
+}
+*{
+  box-sizing:border-box
+}
+body{
+  margin:0;
+  min-height:100vh;
+  background:radial-gradient(ellipse at top,#291909 0,#100b06 58%);
+  color:var(--amber);
+  font:16px/1.58 "Courier New",
+  monospace;
+  text-shadow:0 0 7px #b56a2240
+}
+button,
+input{
+  font:inherit
+}
+button{
+  background:#2a1a0b;
+  color:var(--bright);
+  border:1px solid var(--line);
+  padding:.65rem 1rem;
+  cursor:pointer
+}
+button:hover,
+button:focus-visible{
+  background:#43280e;
+  border-color:var(--bright)
+}
+input{
+  background:#090704;
+  color:var(--bright);
+  border:1px solid var(--line);
+  padding:.7rem;
+  min-width:0
+}
+input:focus-visible{
+  outline:2px solid var(--bright);
+  outline-offset:2px
+}
+.shell{
+  max-width:1000px;
+  margin:auto;
+  padding:22px 16px 40px
+}
+.masthead{
+  text-align:center;
+  border:1px solid var(--line);
+  background:#130d07;
+  padding:18px;
+  margin-bottom:14px;
+  box-shadow:0 0 24px #0008
+}
+.masthead h1{
+  font-size:clamp(1.45rem,4vw,2.35rem);
+  letter-spacing:.08em;
+  margin:0;
+  color:var(--bright)
+}
+.masthead p{
+  margin:.35rem 0 0;
+  color:var(--dim)
+}
+.panel{
+  border:1px solid var(--line);
+  background:#100b07;
+  padding:16px;
+  box-shadow:0 0 24px #0007
+}
+#transcript{
+  height:min(58vh,650px);
+  min-height:340px;
+  overflow:auto;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  padding:6px 4px
+}
+.line{
+  margin:0 0 .8rem
+}
+.command{
+  color:var(--bright)
+}
+.system{
+  color:var(--dim)
+}
+.inputrow{
+  display:flex;
+  gap:8px;
+  margin-top:12px
+}
+.inputrow input{
+  flex:1
+}
+.controls{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:10px
+}
+.status{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  color:var(--dim);
+  font-size:.9rem;
+  margin:10px 2px
+}
+#startPanel{
+  max-width:600px;
+  margin:3rem auto;
+  padding:28px
+}
+#startPanel label{
+  display:block;
+  color:var(--bright);
+  font-size:1.2rem;
+  margin-bottom:12px
+}
+#startPanel input{
+  width:100%;
+  margin-bottom:14px
+}
+#startPanel button{
+  width:100%
+}
+#startError{
+  min-height:1.5em;
+  color:#ffd27a
+}
+[hidden]{
+  display:none!important
+}
+@media(max-width:600px){
+  .shell{
+    padding:10px
+  }
+  .panel{
+    padding:11px
+  }
+  #transcript{
+    height:57vh;
+    min-height:300px
+  }
+  .inputrow{
+    gap:5px
+  }
+  .inputrow button{
+    padding:.55rem
+  }
+}
 </style>
 </head>
 <body>
 <div class="shell">
-<header class="masthead">
-<h1>IRIS WILDTHYME</h1>
-<p>THE PARADOX OF THE MISSING AFTERNOON — v1.3</p>
-</header>
-<section class="panel">
-<div id="transcript" aria-live="polite"></div>
-<div class="status"><span id="location">Location: The Number 22</span><span id="inventoryStatus">Inventory: empty</span></div>
-<div class="inputrow"><input id="commandInput" autocomplete="off" aria-label="Enter a command" placeholder="What would you like to do?"><button id="enterButton">ENTER</button></div>
-<div class="controls">
-<button data-command="LOOK">LOOK</button><button data-command="INVENTORY">INVENTORY</button><button data-command="HELP">HELP</button><button data-command="HINT">HINT</button><button data-command="SAVE">SAVE</button><button data-command="RESTORE">RESTORE</button>
+<header class="masthead"><h1>IRIS WILDTHYME</h1><p>THE PARADOX OF THE MISSING AFTERNOON — v1.3.1</p></header>
+
+
+<section id="startPanel" class="panel"><form id="startForm"><label for="playerName">What shall Iris call you?</label><input id="playerName" type="text" maxlength="32" autocomplete="nickname" required placeholder="Your name"><button type="submit">START ADVENTURE</button><p id="startError" role="alert"></p></form></section>
+
+
+<section id="gamePanel" class="panel" hidden><div id="transcript" role="log" aria-live="polite" aria-relevant="additions"></div><div class="status"><span id="location">Location: The Number 22</span><span id="inventoryStatus">Inventory: empty</span></div><div class="inputrow"><input id="commandInput" autocomplete="off" aria-label="Enter a command" placeholder="What would you like to do?"><button type="button" id="enterButton">ENTER</button></div><div class="controls"><button type="button" data-command="LOOK">LOOK</button><button type="button" data-command="INVENTORY">INVENTORY</button><button type="button" data-command="HELP">HELP</button><button type="button" data-command="HINT">HINT</button><button type="button" data-command="SAVE">SAVE</button><button type="button" data-command="RESTORE">RESTORE</button></div></section>
 </div>
-</section>
-</div>
+
+<!-- Game logic: rooms, parser, inventory, puzzles, persistence and UI. -->
 <script>
 "use strict";
-const SAVE_KEY="irisWildthyme_v13_save";
-const $=id=>document.getElementById(id);
-const state={
- player:"traveller",location:"bus",inventory:[],flags:{
-  metIris:false,metPanda:false,identityKnown:false,permitDrafted:false,permitStamped:false,
-  sealFound:false,crateWeighed:false,archiveOpen:false,clockRepaired:false,
-  signalA:false,signalB:false,signalC:false,dossierTaken:false,truthKnown:false,
-  telescopeFixed:false,orreryAligned:false,coordinates:false,ending:false
- },objects:{
-  bazaar:{crateOpen:false,scaleFixed:false},
-  ministry:{formCompleted:false},
-  archive:{machineReady:false},
-  observatory:{lensInstalled:false}
- },placements:{},talked:{},moves:0
-};
+// -----------------------------------------------------------------------------
+// 1. Persistent state and DOM helpers
+// The save key remains unchanged for compatibility with v1.3 browser saves.
+// defaults() creates the starting location, empty inventory and puzzle flags.
+// -----------------------------------------------------------------------------
+const SAVE_KEY="irisWildthyme_v13_save",
+$=id=>document.getElementById(id);
+const defaults=()=>({
+  player:"traveller",location:"bus",inventory:[],flags:{
+    metIris:false,metPanda:false,identityKnown:false,passIssued:false,filofaxSpent:false,permitDrafted:false,permitStamped:false,sealFound:false,crateWeighed:false,archiveOpen:false,clockRepaired:false,signalA:false,signalB:false,signalC:false,dossierTaken:false,truthKnown:false,telescopeFixed:false,orreryAligned:false,coordinates:false,ending:false,documentInserted:false,sealRead:false
+  }
+  ,objects:{
+    bazaar:{
+      crateOpen:false,scaleFixed:false
+    }
+    ,ministry:{
+      formCompleted:false
+    }
+    ,archive:{
+      machineReady:false
+    }
+    ,observatory:{
+      lensInstalled:false
+    }
+  }
+  ,placements:{
+  }
+  ,talked:{
+  }
+  ,moves:0
+}
+);
+const state=defaults();
+// -----------------------------------------------------------------------------
+// 2. World data: rooms, exits and examinable scenery
+// Each room defines its name, visible description, navigation and objects.
+// Add new scenery to the objects map so EXAMINE can describe it.
+// -----------------------------------------------------------------------------
 const rooms={
- bus:{name:"The Number 22",desc:"The Number 22 is parked in a place that geography has politely declined to identify. Its dashboard clock reads 3:17 and has apparently been doing so for some time. Iris Wildthyme occupies the driver's seat. Panda, a two-foot panda in a cravat, sits beside her with the air of a minor royal enduring provincial transport.",exits:{north:"square"},objects:{
-  dashboard:"The dashboard is a museum of questionable switches. The clock is stopped at 3:17. A brass plaque reads: 'THIS VEHICLE IS TRANSTEMPORALLY CERTIFIED. PLEASE DO NOT FEED THE PARADOX.'",
-  clock:"The dashboard clock is stopped at precisely 3:17. Its minute hand trembles, although no other part of the mechanism moves.",
-  plaque:"The brass plaque certifies the bus as transtemporal. Someone has scratched beneath it: 'CERTIFICATION EXPIRES WHENEVER.'",
-  windscreen:"Beyond the windscreen, the sky has the colour of an old bruise and the vague shape of a municipal filing cabinet.",
-  iris:"Iris Wildthyme wears a hat that appears to have been designed during a disagreement between two centuries.",
-  panda:"Panda is a two-foot living panda toy in a cravat. His expression suggests the bus service is beneath him, although he is technically a passenger."
- }},
- square:{name:"Pussyworld Central Square",desc:"A monumental square lies beneath a sky the colour of weak tea. A statue of the Grand Mogul dominates the paving. A noticeboard stands beside a public information kiosk. To the east, the Ministry rises in a forest of bureaucratic spires; north lies the Bazaar. A grand avenue leads west.",exits:{north:"bazaar",east:"ministry",west:"boulevard",south:"bus"},objects:{
-  statue:"The Grand Mogul is depicted pointing sternly at a sundial. The inscription reads: 'TIME IS A PRIVILEGE, NOT A RIGHT.' A pigeon has made a political statement on his head.",
-  noticeboard:"Official notices include: 'ALL CLOCKS MUST BE REGISTERED'; 'UNAUTHORISED TIMEKEEPING IS A SERIOUS OFFENCE'; and 'THE MINISTRY ACCEPTS FORMS IN TRIPLICATE, PROVIDED THE THIRD COPY IS LEGIBLE.' A handwritten addition says: 'Ask why everything stopped at 3:17.'",
-  kiosk:"The kiosk displays a map of Pussyworld. Its YOU ARE HERE arrow points to yesterday.",
-  sundial:"The sundial casts a shadow in two directions. A small inscription says it was installed to eliminate confusion. It appears to have made matters worse."
- }},
- bazaar:{name:"The Bazaar",desc:"The Bazaar is a narrow maze of stalls selling obsolete futures, counterfeit memories and household goods of uncertain provenance. A crate marked MUNICIPAL SPOONS sits beside a set of brass weighing scales. The Bazaar Seller watches you with professional suspicion. A notice hangs above the stall.",exits:{south:"square",east:"palaceGate"},objects:{
-  crate:"A stout wooden crate bears the stencil MUNICIPAL SPOONS and an official inventory label. The wax impression on the label is blurred; the genuine Directorate seal shown on the notice has a tiny crescent-shaped notch.",
-  label:"The inventory label lists 144 municipal spoons. Beneath the printed text someone has pencilled: 'Weight verified against standard brass measure.' The wax impression is smudged.",
-  scales:"The brass scales have two pans and a counterweight. The counterweight is jammed with a sliver of blue ceramic. A scratched instruction reads: 'BALANCE BEFORE OPENING.'",
-  counterweight:"A small brass counterweight is wedged in the scales. A sliver of blue ceramic prevents it from sliding freely.",
-  notice:"A Directorate notice shows the official Wax Seal: a crowned cat above a crescent notch. It warns that crates may only be opened after their declared weight is verified.",
-  seller:"The Seller has the expression of someone who has charged a customer for breathing."
- }},
- ministry:{name:"Ministry of Transtemporal Affairs",desc:"The Ministry smells of damp paper and institutional disappointment. A reception desk stands beneath a wall clock frozen at 3:17. A noticeboard explains the archive access procedure. A locked side door leads west to the square; the Ministry's records office is north.",exits:{west:"square",north:"archiveDoor"},objects:{
-  desk:"The desk holds an empty in-tray, a blotter and a form headed APPLICATION FOR TEMPORARY ACCESS TO HISTORICAL RECORDS. The form requires an identity number, a departmental reference and an authentic seal.",
-  noticeboard:"The procedure is set out in three steps: take a Civic Identity Pass from the public registry kiosk; register it at the Civic Registry; obtain a departmental reference from the Ministry; authenticate the completed writ with the Wax Directorate Seal. A note adds: 'The Archive clock must indicate a valid minute before the indexing machine will respond.'",
-  clock:"The wall clock is stopped at 3:17. Its glass is intact, but a tiny brass pin is missing from the escapement.",
-  form:"The access form has three blank fields: IDENTITY, DEPARTMENTAL REFERENCE and AUTHENTICATION. A footer says: 'Incomplete forms will be returned to the applicant, regardless of urgency, mortality or impending paradox.'",
-  blotter:"The blotter is stained with ink and the faint impression of a handwritten number: 22-B."
- }},
- archiveDoor:{name:"Archive Security Lobby",desc:"A heavy door marked TRANSTEMPORAL ARCHIVE blocks the way north. Beside it is a document slot, a seal reader and a small brass clockwork panel. A maintenance memo has been pinned beneath a glass cover.",exits:{south:"ministry"},objects:{
-  door:"The Archive door has three independent safeguards: a document slot, a seal reader and a clockwork interlock. The lock indicators are all dark.",
-  slot:"The slot is sized for a folded official writ. A label reads: 'DO NOT INSERT PERSONAL CORRESPONDENCE, FOOD OR SMALL ANIMALS.'",
-  reader:"The seal reader has a shallow wax impression plate. The authentic seal must be pressed into it after the writ is accepted.",
-  panel:"The clockwork panel has three signal sockets, marked MINUTE, HOUR and WITNESS. A small lever is labelled RESET.",
-  memo:"Maintenance memo: 'If the Archive clock stops at 3:17, inspect the escapement pin. The indexing machine requires three signals: a true minute, a registered hour and a witness mark. Do not reset while any socket is live.'"
- }},
- archive:{name:"The Transtemporal Archive",desc:"Rows of filing cabinets stretch into a darkness that seems to have been catalogued. At the centre stands an indexing machine with three signal lamps and a brass release lever. A locked cabinet bears the words EMPRESS — RESTRICTED. A loose metal pin lies beneath the machine.",exits:{south:"archiveDoor"},objects:{
-  machine:"The indexing machine has three lamps: MINUTE, HOUR and WITNESS. All are dark. The release lever is stiff. A label says: 'Dossier release requires all three signals.'",
-  lamps:"Three signal lamps are marked MINUTE, HOUR and WITNESS. They are currently dark.",
-  cabinet:"The cabinet is marked EMPRESS — RESTRICTED. Its lock is connected to the indexing machine.",
-  pin:"A small brass escapement pin lies beneath the machine. It appears to be the missing part from the Ministry clock.",
-  lever:"The release lever is designed to be pulled only after all three signal lamps are lit."
- }},
- palaceGate:{name:"Feline Palace Gate",desc:"The palace gate is a towering construction of black iron and polished scarlet stone. A guard sits in a booth beneath a sign reading AUTHENTIC SEAL HOLDERS ONLY. The gate has a seal-shaped recess.",exits:{west:"bazaar",north:"greatHall"},objects:{
-  gate:"The gate is secured by a mechanism that recognises the authentic Wax Directorate Seal. The recess is shaped to match the crescent notch.",
-  booth:"The guard's booth contains a ledger, a cold cup of tea and a framed certificate for Outstanding Vigilance, awarded in a year that has not happened yet.",
-  sign:"AUTHENTIC SEAL HOLDERS ONLY. Counterfeit seals will be confiscated, along with the confidence of their owners."
- }},
- greatHall:{name:"The Feline Palace — Great Hall",desc:"The Great Hall is an extravagant chamber of scarlet velvet, black marble and deeply unnecessary gold. The Scarlet Empress sits beneath a canopy. The Grand Mogul stands beside an enormous portrait of himself. A ceremonial clock above the throne is stopped at 3:17.",exits:{south:"palaceGate",east:"royalObservatory"},objects:{
-  throne:"The throne is carved from dark wood and upholstered in scarlet velvet. A small inscription reads: 'THE SEAT OF PERMANENCE.'",
-  portrait:"The portrait depicts the Grand Mogul in a pose of benevolent tyranny. The artist has made his whiskers look like military decorations.",
-  clock:"The ceremonial clock is stopped at 3:17. Unlike the Ministry clock, its mechanism appears to be working perfectly. It has simply been instructed not to proceed.",
-  canopy:"The scarlet canopy bears an embroidered motto: 'NOTHING CHANGES WITHOUT PERMISSION.'",
-  empress:"The Scarlet Empress is a formidable mature woman with an angular face, short dark hair and scarlet imperial clothes. Her expression suggests she has never had to repeat herself.",
-  mogul:"The Grand Mogul wears an elaborate uniform and the expression of a man who has never been contradicted successfully."
- }},
- royalObservatory:{name:"The Royal Observatory",desc:"A domed chamber opens above the palace. A great brass orrery occupies the centre, surrounded by a telescope, a star chart and a cabinet of optical instruments. The telescope's lens is cracked. Three rings of the orrery can be turned independently.",exits:{west:"greatHall"},objects:{
-  orrery:"The orrery has three rings marked ROTATION, DECLINATION and PENUMBRA. A brass pointer is missing. The dossier's astronomical notation may be relevant.",
-  telescope:"The telescope has a cracked lens and a focusing wheel. Its barrel points towards an empty patch of ceiling.",
-  lens:"The telescope's lens is cracked. The retaining ring is intact, so a replacement lens of the correct size should fit.",
-  chart:"The star chart shows the known transtemporal routes. A patch has been scraped clean around the outermost spiral. A pencilled note reads: 'The last light is not the brightest.'",
-  cabinet:"The cabinet contains cleaning cloths, an empty lens case and a small screwdriver. The case label reads: 'OPTICAL COMPONENT — 40 MM'.",
-  rings:"The orrery's rings are engraved with tiny calibration marks. The outer ring has a crescent symbol matching the Wax Directorate Seal."
- }},
- boulevard:{name:"The Boulevard",desc:"A grand avenue of shuttered shops and extravagant cafés. A broken streetlamp flickers above a discreet resistance meeting place. A municipal notice has been pasted to a wall. The Number 22 can be summoned when the route is clear.",exits:{east:"square",south:"bus"},objects:{
-  streetlamp:"The streetlamp is broken, but its glass housing is intact. Someone has scratched a tiny arrow into the post, pointing towards the Bazaar.",
-  notice:"A municipal notice warns citizens against assisting unauthorised historical enquiries. Someone has added: 'Especially enquiries involving cats.'",
-  pavement:"The paving stones are uneven. One has been prised up and replaced rather badly.",
-  contact:"A resistance contact waits beneath the broken streetlamp. They are dressed as an ordinary citizen, which on Pussyworld is a suspiciously elaborate disguise."
- }},
- hyspero:{name:"Hyspero — Penumbra of the Galaxy's Ultimate Portion",desc:"The Number 22 arrives in a region of space where the stars seem to have been switched off individually. A vast pale structure hangs above a black horizon. The afternoon, missing from every clock in Pussyworld, is waiting here.",exits:{south:"bus"},objects:{
-  horizon:"The horizon is not a horizon so much as the edge of an unfinished thought.",
-  structure:"The structure resembles a palace, a sundial and a very large cat's eye, depending on how long one looks at it.",
-  stars:"The stars are arranged in the shape of a clock whose hands point to 3:17."
- }}
-};
-const aliases={
- "22":"bus","number 22":"bus","bus":"bus","square":"square","central square":"square","bazaar":"bazaar",
- "ministry":"ministry","archive door":"archiveDoor","security lobby":"archiveDoor","archive":"archive",
- "palace gate":"palaceGate","gate":"palaceGate","great hall":"greatHall","hall":"greatHall",
- "observatory":"royalObservatory","royal observatory":"royalObservatory","boulevard":"boulevard","hyspero":"hyspero"
-};
+  bus:{
+    name:"The Number 22",
+    desc:"The Number 22 is parked in a place that geography has politely declined to identify. Its dashboard clock reads 3:17. Iris Wildthyme occupies the driver's seat. Panda, a two-foot living panda toy in a cravat, sits beside her. A dimensionally transcendental handbag rests on the luggage rack above the seats. Beyond the windscreen, the sky has the colour of an old bruise.",
+    exits:{
+      north:"square"
+    }
+    ,
+    objects:{
+      dashboard:"The dashboard is a museum of questionable switches. Its clock is stopped at 3:17. A brass plaque reads: 'THIS VEHICLE IS TRANSTEMPORALLY CERTIFIED. PLEASE DO NOT FEED THE PARADOX.'",
+      clock:"The dashboard clock is stopped at precisely 3:17. Its minute hand trembles.",
+      plaque:"The brass plaque certifies the bus as transtemporal. Someone has scratched beneath it: 'CERTIFICATION EXPIRES WHENEVER.'",
+      windscreen:"Beyond the windscreen, the sky has the colour of an old bruise and the vague shape of a municipal filing cabinet.",
+      iris:"Iris Wildthyme wears a hat apparently designed during a disagreement between two centuries.",
+      panda:"Panda is a two-foot living panda toy in a cravat. He looks like a minor royal enduring provincial transport.",
+      handbag:"An outrageously capacious handbag with a clasp shaped like a tiny clock. Its lining seems to extend into another postcode. It is sitting on the luggage rack, and Iris seems to expect you to collect it.",
+      "luggage rack":"The luggage rack is almost empty, except for a handbag whose interior dimensions would make Euclid ask for a stiff drink.",
+      seats:"The bus seats are upholstered in a fabric that has survived several governments and one small apocalypse."
+    }
+  }
+  ,
+  square:{
+    name:"Pussyworld Central Square",
+    desc:"A monumental square lies beneath a sky the colour of weak tea. A statue of the Grand Mogul dominates the paving, pointing at a sundial. A noticeboard stands beside a public registration kiosk. Its blinking sign reads: IDENTITY REGISTRATION REQUIRED FOR CIVIC SERVICES. A kiosk attendant watches from behind the counter. The Ministry rises to the east; the Bazaar is north; the Boulevard runs west.",
+    exits:{
+      north:"bazaar",
+      east:"ministry",
+      west:"boulevard",
+      south:"bus"
+    }
+    ,
+    objects:{
+      statue:"The Grand Mogul points sternly at a sundial. 'TIME IS A PRIVILEGE, NOT A RIGHT.' A pigeon has made a political statement on his head.",
+      sundial:"The sundial casts a shadow in two directions. It was installed to eliminate confusion.",
+      noticeboard:"Official notices: 'ALL CLOCKS MUST BE REGISTERED'; 'UNAUTHORISED TIMEKEEPING IS A SERIOUS OFFENCE'; 'THE MINISTRY ACCEPTS FORMS IN TRIPLICATE'. A handwritten addition asks why everything stopped at 3:17.",
+      kiosk:"The public registration kiosk has a counter, a registration reader and an attendant. Its map's YOU ARE HERE arrow points to yesterday. Passes are issued by the attendant after identity has been established; the reader registers an issued pass.",
+      sign:"The sign blinks: IDENTITY REGISTRATION REQUIRED FOR CIVIC SERVICES.",
+      attendant:"The kiosk attendant has ink-stained cuffs, an expression of weary professional doubt and a stamp poised over an immaculate register. She will not issue a pass without credible proof of identity.",
+      counter:"The counter separates the attendant from the public, an arrangement both parties seem to appreciate.",
+      reader:"The registry reader accepts an issued Civic Identity Pass and records the citizen's details for Ministry services.",
+      map:"The kiosk map's YOU ARE HERE arrow points firmly to yesterday."
+    }
+  }
+  ,
+  bazaar:{
+    name:"The Bazaar",
+    desc:"The Bazaar is a narrow maze of stalls selling obsolete futures, counterfeit memories and household goods of uncertain provenance. A crate marked MUNICIPAL SPOONS sits beside brass weighing scales. The Bazaar Seller watches with professional suspicion. A Directorate notice hangs above the stall.",
+    exits:{
+      south:"square",
+      east:"palaceGate"
+    }
+    ,
+    objects:{
+      crate:"A stout wooden crate bears the stencil MUNICIPAL SPOONS and an official inventory label. Its twine is secured until the scales verify its weight.",
+      label:"The label lists 144 municipal spoons. Someone has pencilled: 'Weight verified against standard brass measure.' The wax impression is smudged.",
+      scales:"Two brass pans and a counterweight groove. A sliver of blue ceramic jams the counterweight mechanism. 'BALANCE BEFORE OPENING' is scratched into the base.",
+      counterweight:"A small brass counterweight sits loosely beside the scales. Its groove will fit the mechanism once the blue ceramic obstruction is dealt with.",
+      "blue ceramic":"A sliver of blue ceramic is jammed in the scales. It appears to be part of a broken teacup, probably a casualty of municipal efficiency.",
+      notice:"The Directorate notice shows the official Wax Seal: a crowned cat above a crescent notch. Crates may only be opened after their declared weight is verified.",
+      seller:"The Seller has the expression of someone who has charged a customer for breathing.",
+      stalls:"The stalls offer obsolete futures, counterfeit memories and other goods with no return policy.",
+      spoons:"The municipal spoons are numbered and entirely unremarkable, which is presumably why the Directorate keeps them under seal."
+    }
+  }
+  ,
+  ministry:{
+    name:"Ministry of Transtemporal Affairs",
+    desc:"The Ministry smells of damp paper and institutional disappointment. A reception desk stands beneath a wall clock frozen at 3:17. A noticeboard explains Archive access. A Ministry clerk guards an empty in-tray. The square is west; the Archive Security Lobby lies north.",
+    exits:{
+      west:"square",
+      north:"archiveDoor"
+    }
+    ,
+    objects:{
+      desk:"The desk holds an empty in-tray, a blotter and an access application form requiring an identity number, departmental reference and authentic seal.",
+      "in-tray":"The in-tray is empty, a condition the clerk regards as a personal triumph.",
+      blotter:"The ink-stained blotter holds the faint impression of a handwritten departmental reference: 22-B.",
+      noticeboard:"Procedure: obtain a Civic Identity Pass from the public registry attendant, register it at the kiosk, obtain a departmental reference, then authenticate the completed writ with the Wax Directorate Seal. The Archive requires a valid clock minute.",
+      clock:"The wall clock is stopped at 3:17. Its glass is intact, but a tiny brass escapement pin is missing.",
+      form:"APPLICATION FOR TEMPORARY ACCESS TO HISTORICAL RECORDS. Blank fields: IDENTITY, DEPARTMENTAL REFERENCE and AUTHENTICATION. Incomplete forms are returned regardless of mortality.",
+      clerk:"The Ministry clerk has cultivated an expression of pre-emptive refusal.",
+      "reception desk":"The desk holds an in-tray, a blotter and a form. The drawer is locked."
+    }
+  }
+  ,
+  archiveDoor:{
+    name:"Archive Security Lobby",
+    desc:"A heavy door marked TRANSTEMPORAL ARCHIVE blocks the way north. Beside it are a document slot, a seal reader and a brass clockwork panel with MINUTE, HOUR and WITNESS signals. A maintenance memo is pinned beneath glass.",
+    exits:{
+      south:"ministry",
+      north:"archive"
+    }
+    ,
+    objects:{
+      door:"The Archive door has document, seal and clockwork interlocks. All must be satisfied before entry.",
+      slot:"The slot accepts a folded official writ. 'DO NOT INSERT PERSONAL CORRESPONDENCE, FOOD OR SMALL ANIMALS.'",
+      reader:"The seal reader has a wax impression plate. It recognises the crescent notch of the genuine Directorate seal.",
+      panel:"Three signal sockets: MINUTE, HOUR and WITNESS. A reset control clears the signals. The indexing machine requires all three.",
+      memo:"Maintenance memo: 'If the Archive clock stops at 3:17, inspect the Ministry escapement pin. The indexing machine requires a true minute, a registered hour and a witness mark. Reset before entering signals.'",
+      signals:"The MINUTE, HOUR and WITNESS signals are independently controlled by the panel.",
+      "reset control":"The reset control clears the three signal lamps without repairing any underlying faults."
+    }
+  }
+  ,
+  archive:{
+    name:"The Transtemporal Archive",
+    desc:"Filing cabinets stretch into catalogued darkness. An indexing machine has three signal lamps and a brass release lever. A locked cabinet reads EMPRESS — RESTRICTED. Dust lies beneath the machine.",
+    exits:{
+      south:"archiveDoor"
+    }
+    ,
+    objects:{
+      machine:"The indexing machine has lamps marked MINUTE, HOUR and WITNESS. Its release lever unlocks the Empress cabinet only when all signals are live.",
+      lamps:"The lamps indicate the three signals set in the Security Lobby.",
+      cabinet:"The cabinet is marked EMPRESS — RESTRICTED. Its lock is connected to the indexing machine.",
+      lever:"The brass release lever is meant to be pulled after the three signal lamps are lit.",
+      dust:"Archive dust is measured in geological epochs.",
+      "filing cabinets":"The cabinets contain correspondence about events that have not yet been authorised to occur."
+    }
+  }
+  ,
+  palaceGate:{
+    name:"Feline Palace Gate",
+    desc:"The palace gate towers in black iron and scarlet stone. A guard sits in a booth beneath a sign reading AUTHENTIC SEAL HOLDERS ONLY. The gate has a seal-shaped recess.",
+    exits:{
+      west:"bazaar",
+      north:"greatHall"
+    }
+    ,
+    objects:{
+      gate:"The gate recognises the crescent notch of the authentic Wax Directorate Seal.",
+      booth:"The guard's booth contains a ledger, cold tea and a certificate for Outstanding Vigilance awarded next year.",
+      sign:"AUTHENTIC SEAL HOLDERS ONLY. Counterfeit seals will be confiscated.",
+      guard:"The guard looks as though he was issued with his expression along with his uniform.",
+      recess:"A seal-shaped recess with a tiny crescent notch. The Directorate has made its own insignia into a key.",
+      ledger:"The ledger contains a list of visitors, including several who have not yet been born.",
+      tea:"The tea has reached the temperature of an abandoned political promise.",
+      certificate:"Outstanding Vigilance, awarded in a year that has not happened yet."
+    }
+  }
+  ,
+  greatHall:{
+    name:"The Feline Palace — Great Hall",
+    desc:"The Great Hall glitters with scarlet velvet, black marble and unnecessary gold. The Scarlet Empress sits on a throne beneath a canopy. The Grand Mogul stands beside his enormous portrait. A ceremonial clock is stopped at 3:17. The Royal Observatory lies east.",
+    exits:{
+      south:"palaceGate",
+      east:"royalObservatory"
+    }
+    ,
+    objects:{
+      throne:"A dark wooden throne upholstered in scarlet velvet. 'THE SEAT OF PERMANENCE.'",
+      portrait:"The Grand Mogul is painted in a pose of benevolent tyranny. His whiskers resemble military decorations.",
+      clock:"The ceremonial clock is stopped at 3:17. Its mechanism is perfectly sound; it has simply been instructed not to proceed.",
+      canopy:"The scarlet canopy reads: 'NOTHING CHANGES WITHOUT PERMISSION.'",
+      empress:"The Scarlet Empress is a formidable mature woman with an angular face, short dark hair and scarlet imperial clothes. Her presence silences even the gilding.",
+      mogul:"The Grand Mogul wears an elaborate uniform and the expression of a ruler unused to contradiction.",
+      marble:"The black marble reflects the ceiling, but the reflections are three minutes late.",
+      velvet:"The scarlet velvet is expensive enough to constitute a minor constitutional crisis."
+    }
+  }
+  ,
+  royalObservatory:{
+    name:"The Royal Observatory",
+    desc:"A domed chamber contains a brass orrery with ROTATION, DECLINATION and PENUMBRA rings, a telescope with a cracked lens, a star chart and a cabinet of optical instruments. A replacement lens case rests inside the cabinet.",
+    exits:{
+      west:"greatHall"
+    }
+    ,
+    objects:{
+      orrery:"The orrery's ROTATION, DECLINATION and PENUMBRA rings carry calibration marks. The Empress dossier explains which alignment preserves the last light.",
+      rings:"Three independently movable rings: ROTATION, DECLINATION and PENUMBRA. The outer one bears a crescent symbol.",
+      telescope:"The telescope has a cracked 40 mm lens and a focusing wheel. Its barrel points towards an apparently empty patch of ceiling.",
+      lens:"The installed telescope lens is cracked. A 40 mm replacement is needed.",
+      chart:"The star chart shows known transtemporal routes. Its outermost spiral has been scraped clean. 'The last light is not the brightest.'",
+      cabinet:"Optical instruments, cleaning cloths, a screwdriver and a labelled 40 mm replacement lens case are inside.",
+      "lens case":"The case reads OPTICAL COMPONENT — 40 MM. A replacement lens is nestled in tissue inside it.",
+      "replacement lens":"A 40 mm replacement lens lies in the optical cabinet, wrapped in tissue.",
+      "focusing wheel":"The focusing wheel moves smoothly, but the cracked lens distorts the image.",
+      "cleaning cloths":"The cloths are immaculate, as if the Observatory employs someone to polish absence.",
+      screwdriver:"A small screwdriver, admirably mundane in the circumstances.",
+      dome:"The dome is painted with constellations whose names have been redacted."
+    }
+  }
+  ,
+  boulevard:{
+    name:"The Boulevard",
+    desc:"A grand avenue of shuttered shops and extravagant cafés. A broken streetlamp flickers above a discreet Resistance Contact. A municipal notice is pasted to a wall. The pavement has been disturbed. The Number 22 can be reached to the south.",
+    exits:{
+      east:"square",
+      south:"bus"
+    }
+    ,
+    objects:{
+      streetlamp:"The lamp is broken but its glass housing is intact. A tiny arrow points towards the Bazaar.",
+      contact:"A Resistance Contact waits beneath the streetlamp, disguised as an ordinary citizen, which here requires remarkable effort.",
+      notice:"A municipal notice warns against assisting unauthorised historical enquiries, especially enquiries involving cats.",
+      pavement:"One paving stone has been prised up and replaced rather badly.",
+      shops:"The shuttered shops advertise end-of-century sales without specifying the century.",
+      "cafés":"The cafés are extravagant and closed for an afternoon that never arrived.",
+      wall:"The wall carries a municipal notice about unauthorised historical enquiries."
+    }
+  }
+  ,
+  hyspero:{
+    name:"Hyspero — Penumbra of Galaxy's Ultimate Portion",
+    desc:"The Number 22 arrives where stars seem to have been switched off individually. A pale structure hangs above a black horizon. The missing afternoon waits here, preserved in a mechanism of stillness.",
+    exits:{
+      south:"bus"
+    }
+    ,
+    objects:{
+      horizon:"The horizon is the edge of an unfinished thought.",
+      structure:"The structure resembles a palace, a sundial and a vast cat's eye. The preserved afternoon shimmers inside it.",
+      stars:"The stars form a clock whose hands point to 3:17.",
+      afternoon:"An entire afternoon held in suspension: warm sunlight, unfinished conversations and every unmade cup of tea in Pussyworld."
+    }
+  }
+}
+;
+// -----------------------------------------------------------------------------
+// 3. Inventory display names and parser synonyms
+// Internal identifiers stay short; players see friendly item names.
+// The Filofax display name changes after the attendant uses its psychic power.
+// -----------------------------------------------------------------------------
 const itemNames={
- pass:"Civic Identity Pass",writ:"Ministry Access Writ",seal:"Wax Directorate Seal",
- weight:"Brass Counterweight",pin:"Brass Escapement Pin",lens:"Replacement Telescope Lens",
- memo:"Maintenance Memo",form:"Access Application Form",spoon:"Municipal Spoon"
-};
-function out(text,cls=""){const p=document.createElement("p");p.className="line "+cls;p.textContent=text;$("transcript").appendChild(p);$("transcript").scrollTop=$("transcript").scrollHeight;}
-function say(text){out(text);}
-function has(item){return state.inventory.includes(item);}
-function give(item){if(!has(item)){state.inventory.push(item);say("Taken: "+(itemNames[item]||item)+".");updateStatus();}}
-function remove(item){state.inventory=state.inventory.filter(x=>x!==item);updateStatus();}
-function updateStatus(){$("location").textContent="Location: "+rooms[state.location].name;$("inventoryStatus").textContent="Inventory: "+(state.inventory.length?state.inventory.map(x=>itemNames[x]||x).join(", "):"empty");}
-function describe(force=false){const r=rooms[state.location];say((force?"":"\n")+r.desc);say("Exits: "+Object.keys(r.exits).join(", ")+".");}
-function normal(s){return s.toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();}
-function findObject(target){
- const t=normal(target);
- const map={
-  "notice board":"noticeboard","noticeboard":"noticeboard","bulletin board":"noticeboard",
-  "wall clock":"clock","dashboard clock":"clock","minute hand":"clock","weighing scales":"scales","scale":"scales",
-  "wax seal":"seal","directorate seal":"seal","access writ":"writ","application form":"form",
-  "indexing machine":"machine","signal lamps":"lamps","signal light":"lamps","orrery rings":"rings",
-  "star map":"chart","star chart":"chart","telescope lens":"lens","brass weight":"weight",
-  "wooden crate":"crate","crate label":"label","inventory label":"label","street lamp":"streetlamp",
-  "maintenance note":"memo","maintenance memo":"memo","small pin":"pin","release handle":"lever"
- };
- return map[t]||t;
+  handbag:"Dimensionally Transcendental Handbag",
+  filofax:"Psychic Filofax",
+  photo:"Signed Photograph of George Best",
+  pen:"Pink Gonk Ballpoint Pen",
+  cd:"CD Copy of Pet Sounds",
+  coins:"Foreign Coins",
+  pass:"Civic Identity Pass",
+  writ:"Ministry Access Writ",
+  seal:"Wax Directorate Seal",
+  weight:"Brass Counterweight",
+  pin:"Brass Escapement Pin",
+  lens:"Replacement Telescope Lens",
+  memo:"Maintenance Memo",
+  form:"Access Application Form",
+  spoon:"Municipal Spoon",
+  dossier:"Scarlet Empress's Dossier"
 }
-function examine(target){
- const key=findObject(target), room=rooms[state.location];
- if(room.objects[key]){
-  if(state.location==="royalObservatory"&&key==="orrery"&&state.flags.orreryAligned){say("The three rings are perfectly aligned. A hidden scale has appeared: HYP—03:17—PENUMBRA. The coordinates are now clear.");return;}
-  say(room.objects[key]);return;
- }
- const carried=Object.keys(itemNames).find(k=>normal(itemNames[k])===key||k===key);
- if(carried&&has(carried)){say(itemDescription(carried));return;}
- say("You don't see a "+target+" here, darling. Try LOOK first.");
+;
+const itemAliases={
+  "dimensionally transcendental handbag":"handbag",
+  "dimensionally transcendent handbag":"handbag",
+  "bag":"handbag",
+  "psychic filofax":"filofax",
+  "ordinary filofax":"filofax",
+  "signed photograph":"photo",
+  "george best photograph":"photo",
+  "photograph":"photo",
+  "george best photo":"photo",
+  "pink gonk ballpoint pen":"pen",
+  "ballpoint pen":"pen",
+  "gonk pen":"pen",
+  "pet sounds":"cd",
+  "pet sounds cd":"cd",
+  "cd copy of pet sounds":"cd",
+  "foreign coins":"coins",
+  "coin":"coins",
+  "identity pass":"pass",
+  "civic pass":"pass",
+  "civic identity pass":"pass",
+  "access writ":"writ",
+  "ministry access writ":"writ",
+  "wax directorate seal":"seal",
+  "directorate seal":"seal",
+  "wax seal":"seal",
+  "brass counterweight":"weight",
+  "counterweight":"weight",
+  "brass weight":"weight",
+  "brass escapement pin":"pin",
+  "escapement pin":"pin",
+  "brass pin":"pin",
+  "replacement telescope lens":"lens",
+  "replacement lens":"lens",
+  "40mm lens":"lens",
+  "40 mm lens":"lens",
+  "maintenance memo":"memo",
+  "access application form":"form",
+  "application form":"form",
+  "municipal spoon":"spoon",
+  "scarlet empress dossier":"dossier",
+  "empress dossier":"dossier",
+  "dossier":"dossier"
 }
-function itemDescription(item){
- return ({
-  pass:"The Civic Identity Pass is laminated in a material that feels faintly embarrassed to be touched. It bears your chosen name and the registry mark 22-B.",
-  writ:"The Ministry Access Writ is a three-part form. Its identity and departmental reference fields are complete; the authentication field awaits the genuine Wax Directorate Seal.",
-  seal:"The authentic Wax Directorate Seal is heavy, warm and unmistakably official. A tiny crescent notch matches the illustration on the Bazaar notice.",
-  weight:"A brass counterweight, slightly tarnished. It has a shallow groove that should fit the jammed scale mechanism.",
-  pin:"A small brass escapement pin. Its dimensions match the missing component in the Ministry clock.",
-  lens:"A 40 mm replacement lens, carefully wrapped in tissue.",
-  memo:"A Ministry maintenance memo describing the Archive's three signal sockets and the clock's escapement pin.",
-  form:"An application form for temporary access to historical records. It has three fields and an intimidating amount of small print."
- })[item]||"It is an object of uncertain significance.";
+;
+const objectAliases={
+  "notice board":"noticeboard",
+  "wall clock":"clock",
+  "dashboard clock":"clock",
+  "minute hand":"clock",
+  "weighing scales":"scales",
+  "scale":"scales",
+  "wooden crate":"crate",
+  "crate label":"label",
+  "inventory label":"label",
+  "street lamp":"streetlamp",
+  "indexing machine":"machine",
+  "signal lamps":"lamps",
+  "signal light":"lamps",
+  "orrery rings":"rings",
+  "star map":"chart",
+  "star chart":"chart",
+  "release handle":"lever",
+  "registration sign":"sign",
+  "blinking sign":"sign",
+  "kiosk attendant":"attendant",
+  "registry attendant":"attendant",
+  "registration kiosk":"kiosk",
+  "public kiosk":"kiosk",
+  "registry kiosk":"kiosk",
+  "registration reader":"reader",
+  "luggage rack":"luggage rack",
+  "blue ceramic object":"blue ceramic",
+  "ceramic sliver":"blue ceramic",
+  "ceramic":"blue ceramic",
+  "optical cabinet":"cabinet",
+  "optical instruments":"cabinet",
+  "telescope lens":"lens",
+  "ministry clerk":"clerk",
+  "receptionist":"clerk",
+  "resistance contact":"contact",
+  "bazaar seller":"seller",
+  "scarlet empress":"empress",
+  "grand mogul":"mogul",
+  "document slot":"slot",
+  "seal reader":"reader",
+  "clockwork panel":"panel",
+  "release lever":"lever",
+  "maintenance note":"memo",
+  "application":"form",
+  "handbag clasp":"handbag",
+  "identity":"pass"
 }
-function move(dir){
- const dest=rooms[state.location].exits[dir];
- if(!dest){say("You can't go that way.");return;}
- if(dest==="archive"&&!state.flags.archiveOpen){say("The Archive door remains firmly shut. Its three safeguards are not satisfied.");return;}
- if(dest==="greatHall"&&!state.flags.sealFound){say("The palace guard blocks your way. The gate requires an authentic Wax Directorate Seal.");return;}
- state.location=dest;state.moves++;describe(true);updateStatus();
- if(dest==="square"&&!state.flags.identityKnown)say("A registry kiosk blinks: 'IDENTITY REGISTRATION REQUIRED FOR CIVIC SERVICES.'");
+;
+// -----------------------------------------------------------------------------
+// 4. Command normalisation and object lookup
+// Case, punctuation and articles are removed before matching aliases.
+// -----------------------------------------------------------------------------
+function norm(s){
+  return String(s).toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim().replace(/^(?:the|a|an) /,"");
 }
-function take(target){
- const t=findObject(target),loc=state.location;
- if((t==="seal"||t==="wax directorate seal")&&loc==="bazaar"){
-  if(!state.flags.crateWeighed){say("The crate is still sealed. The scales beside it have not been balanced.");return;}
-  if(!state.objects.bazaar.crateOpen){say("The crate has been verified, but its lid is still fastened. Try OPEN CRATE.");return;}
-  state.flags.sealFound=true;give("seal");return;
- }
- if((t==="weight"||t==="counterweight")&&loc==="bazaar"&&!state.objects.bazaar.scaleFixed){give("weight");return;}
- if((t==="pass"||t==="identity pass")&&loc==="square"&&!state.flags.identityKnown){give("pass");return;}
- if((t==="form"||t==="application form")&&loc==="ministry"){give("form");return;}
- if((t==="pin"||t==="escapement pin")&&loc==="bazaar"&&state.objects.bazaar.crateOpen){give("pin");return;}
- if((t==="lens"||t==="replacement lens")&&loc==="royalObservatory"){give("lens");return;}
- if(t==="form"&&loc==="ministry"){give("form");return;}
- if(t==="spoon"&&loc==="bazaar"){give("spoon");return;}
- say("You can't take that. It may be fixed in place, or it may simply not belong to you.");
+function keyOf(s){
+  let t=norm(s);
+  return itemAliases[t]||objectAliases[t]||t;
 }
-function read(target){
- const t=findObject(target);
- if(t==="noticeboard"||t==="notice"||t==="label"||t==="memo"||t==="form"||t==="chart"||t==="sign"){examine(t);return;}
- if(t==="writ"&&has("writ")){examine("writ");return;}
- say("There is nothing legible to read there.");
+// -----------------------------------------------------------------------------
+// 5. Terminal transcript, inventory and room presentation
+// textContent is used for player input and dialogue to avoid HTML injection.
+// -----------------------------------------------------------------------------
+function out(text,cls=""){
+  const p=document.createElement("p");
+  p.className="line "+cls;
+  p.textContent=text;
+  $("transcript").appendChild(p);
+  $("transcript").scrollTop=$("transcript").scrollHeight;
 }
-function openObject(target){
- const t=findObject(target),loc=state.location;
- if(loc==="bazaar"&&t==="crate"){
-  if(!state.flags.crateWeighed){say("The Seller refuses to open the crate until its weight has been verified. The scales look badly jammed.");return;}
-  state.objects.bazaar.crateOpen=true;say("The Seller breaks the waxed twine and lifts the lid. Inside are municipal spoons, a small velvet pouch, a brass escapement pin and a remarkable quantity of dust. The pouch contains an authentic Wax Directorate Seal. You can TAKE SEAL or TAKE PIN.");return;
- }
- if(loc==="ministry"&&t==="desk"){say("The desk drawer is locked. A paperclip has been bent into a shape that suggests either a key or a cry for help.");return;}
- if(t==="cabinet"&&loc==="archive"){if(!state.flags.dossierTaken){say("The cabinet's lock is linked to the indexing machine. It will release only when all three signal lamps are lit.");return;}}
- say("It doesn't open. The universe is not obliged to accommodate every handle.");
+const say=out,
+has=i=>state.inventory.includes(i);
+function display(i){
+  return i==="filofax"&&state.flags.filofaxSpent?"Ordinary Filofax":itemNames[i]||i;
 }
-function useItem(item,target){
- const i=normal(item).replace(/^(the|a|an) /,""),t=normal(target||"");
- const aliasesItem={"wax directorate seal":"seal","civic identity pass":"pass","identity pass":"pass","access writ":"writ","ministry access writ":"writ","brass counterweight":"weight","counterweight":"weight","escapement pin":"pin","brass pin":"pin","replacement lens":"lens","telescope lens":"lens","maintenance memo":"memo","application form":"form"};
- const it=aliasesItem[i]||i;
- if(!has(it)){say("You do not have a "+item+". You cannot use an object you do not possess.");return;}
- if(it==="weight"&&state.location==="bazaar"&&(t.includes("scale")||t.includes("counterweight"))){
-  state.objects.bazaar.scaleFixed=true;state.flags.crateWeighed=true;remove("weight");
-  say("You fit the brass counterweight into its groove and free the jammed mechanism. The pans settle. The scales click, and a green verification flag rises. The crate's weight is now officially correct.");return;
- }
- if(it==="pass"&&state.location==="square"&&(t.includes("kiosk")||t.includes("registry"))){
-  state.flags.identityKnown=true;remove("pass");say("The kiosk scans your Civic Identity Pass. It prints a registry confirmation marked 22-B. The confirmation is entered into the Ministry's records.");return;
- }
- if(it==="pass"&&state.location==="ministry"){
-  if(!state.flags.identityKnown){say("The Ministry desk recognises the pass, but the registry record has not yet been confirmed at the Civic kiosk.");return;}
-  say("Your identity is already registered. The pass has done its civic duty.");return;
- }
- if(it==="form"&&state.location==="ministry"){
-  if(!state.flags.identityKnown){say("The identity field cannot be completed until the Civic Registry confirms your details.");return;}
-  state.objects.ministry.formCompleted=true;state.flags.permitDrafted=true;remove("form");give("writ");say("You complete the identity field using registry reference 22-B and the departmental reference from the blotter. The Ministry issues a provisional Access Writ. Its authentication field remains blank.");return;
- }
- if(it==="seal"&&state.location==="ministry"&&t.includes("form")){
-  if(!has("writ")){say("There is no completed writ to authenticate.");return;}
-  state.flags.permitStamped=true;state.flags.permitDrafted=true;state.objects.ministry.formCompleted=true;
-  say("You press the seal into the authentication field. The wax impression is crisp, complete and satisfyingly difficult to forge. The writ is authenticated.");return;
- }
- if(it==="writ"&&state.location==="archiveDoor"){
-  if(!state.flags.permitStamped){say("The document slot rejects the writ. The authentication field is blank; the Ministry requires the genuine seal.");return;}
-  state.flags.permitDrafted=true;say("The slot accepts the authenticated writ. A green lamp illuminates beside DOCUMENT.");tryOpenArchive();return;
- }
- if(it==="seal"&&state.location==="archiveDoor"){
-  if(!state.flags.permitStamped){say("The seal reader flashes amber. The seal is genuine, but the Archive requires an authenticated writ first.");return;}
-  say("The seal reader recognises the crescent notch. A green lamp illuminates beside AUTHENTICATION.");tryOpenArchive();return;
- }
- if(it==="pin"&&state.location==="ministry"&&(t.includes("clock")||t.includes("escapement"))){
-  state.flags.clockRepaired=true;remove("pin");say("You fit the brass pin into the clock's escapement. The mechanism gives a tiny, grateful click. The minute hand advances from 3:17 to 3:18. Somewhere in the building, a printer begins screaming.");return;
- }
- if(it==="pin"&&state.location==="archiveDoor"&&(t.includes("panel")||t.includes("minute"))){
-  say("The pin belongs in the Ministry clock's escapement. The Archive panel needs the clock's restored time signal, not another loose component.");return;
- }
- if(it==="memo"&&state.location==="archiveDoor"){say("The memo explains the three signals: a true minute, a registered hour and a witness mark. It also warns that the panel must be reset before the signals are entered.");return;}
- if(it==="lens"&&state.location==="royalObservatory"&&(t.includes("telescope")||t.includes("lens"))){
-  state.flags.telescopeFixed=true;state.objects.observatory.lensInstalled=true;remove("lens");say("You replace the cracked lens. The telescope's image sharpens, revealing tiny calibration marks around the edge of the star chart.");return;
- }
- if(it==="writ"&&state.location==="archiveDoor"){say("The writ must be inserted into the document slot, not waved at the door. Bureaucracy has standards.");return;}
- say("That combination produces no useful result. Panda regards it as an interesting experiment in misplaced confidence.");
+function give(i){
+  if(!has(i)){
+    state.inventory.push(i);
+    say("Taken: "+display(i)+".");
+    updateStatus();
+  }
 }
+function remove(i){
+  state.inventory=state.inventory.filter(x=>x!==i);
+  updateStatus();
+}
+function updateStatus(){
+  $("location").textContent="Location: "+rooms[state.location].name;
+  $("inventoryStatus").textContent="Inventory: "+(state.inventory.length?state.inventory.map(display).join(", "):"empty");
+}
+function describe(){
+  say(rooms[state.location].desc);
+  say("Exits: "+Object.keys(rooms[state.location].exits).join(", ")+".");
+}
+// -----------------------------------------------------------------------------
+// 6. Inventory descriptions
+// These descriptions are separate from room scenery descriptions.
+// -----------------------------------------------------------------------------
+function itemDescription(i){
+  return ({
+    handbag:"The handbag is dimensionally transcendental. Its interior seems larger than the bus, which may explain the slight draught. It originally contained a Filofax, a signed photograph, a pink pen, a CD and foreign coins.",filofax:state.flags.filofaxSpent?"An ordinary Filofax now, its psychic talent expended. It contains Iris's handwritten cocktail recipes, telephone numbers for 1970s American television stars, including Lee Majors, and an alarming recipe for gin with custard.":"A slightly battered Psychic Filofax with gilt corners. Its pages seem to rearrange themselves when you look away. Between cocktail recipes and telephone numbers, a blank civic details page waits expectantly.",photo:'A signed photograph of George Best, inscribed exactly: "To hot stuff, love George x". Panda calls it a study in celebrity and excellent hair.',pen:"A Pink Gonk ballpoint pen, topped by a fuzzy pink creature with an expression of cheerful idiocy. It writes in violet ink and occasionally underlines the wrong word.",cd:"A CD copy of Pet Sounds by The Beach Boys. Its sleeve has been annotated by Panda: 'An influential work, though lacking sufficient gin.'",coins:"A small assortment of foreign coins: francs, pesetas, drachmas and one currency that appears to have been discontinued before it was invented.",pass:"The Civic Identity Pass bears the name "+state.player+" and registry mark 22-B. It must still be registered at the kiosk if the Ministry has not recorded it.",writ:"The Ministry Access Writ lists "+state.player+" and departmental reference 22-B. Authentication: "+(state.flags.permitStamped?"genuine Directorate wax seal affixed.":"still required."),seal:"The authentic Wax Directorate Seal bears a crowned cat and a tiny crescent notch.",weight:"A tarnished brass counterweight with a groove to fit the Bazaar scales.",pin:"A brass escapement pin of exactly the size missing from the Ministry wall clock.",lens:"A 40 mm replacement telescope lens, wrapped in tissue.",memo:"Maintenance memo: a true minute, a registered hour and a witness mark are required to release the Archive dossier.",form:"An access application with identity, departmental reference and authentication fields. The blotter may supply the missing reference.",spoon:"A municipal spoon, stamped with a serial number. Its curvature has been approved by committee.",dossier:"The Empress dossier reveals the Directorate tried to preserve its rule by imprisoning an afternoon at Hyspero. The Observatory's last-light alignment is ROTATION, DECLINATION, PENUMBRA; the restored lens reveals the calibration. The afternoon must be released, not destroyed."
+  }
+  )[i]||"An object of uncertain significance.";
+}
+// -----------------------------------------------------------------------------
+// 7. Exploration and movement
+// EXAMINE checks carried objects and visible room objects.
+// Movement enforces the Archive door and Palace seal dependencies.
+// -----------------------------------------------------------------------------
+function examine(s){
+  const k=keyOf(s),
+  r=rooms[state.location];
+  if(has(k)){
+    say(itemDescription(k));
+    return;
+  }
+  if(k==="handbag"&&state.location==="bus"&&has("handbag")){
+    say(itemDescription("handbag"));
+    return;
+  }
+  if(r.objects[k]){
+    if(k==="crate"&&r===rooms.bazaar&&state.objects.bazaar.crateOpen){
+      say("The crate is open. Inside are numbered spoons, a velvet pouch holding the Wax Directorate Seal and a brass escapement pin.");
+      return;
+    }
+    if(k==="orrery"&&state.flags.orreryAligned){
+      say("The aligned rings reveal HYP—03:17—PENUMBRA, the coordinates of Hyspero.");
+      return;
+    }
+    if(k==="attendant"&&state.flags.passIssued){
+      say(r.objects[k]+" She has already issued your pass.");
+      return;
+    }
+    say(r.objects[k]);
+    return;
+  }
+  if(k==="seal"&&state.location==="bazaar"&&state.objects.bazaar.crateOpen){
+    say("An authentic wax seal in a velvet pouch, with the crescent notch shown on the notice.");
+    return;
+  }
+  if(k==="pin"&&state.location==="bazaar"&&state.objects.bazaar.crateOpen){
+    say(itemDescription("pin"));
+    return;
+  }
+  if(k==="dossier"&&state.location==="archive"&&state.flags.dossierTaken){
+    say(itemDescription("dossier"));
+    return;
+  }
+  say("You don't see "+s+" here, darling. Try LOOK first.");
+}
+function move(d){
+  const dest=rooms[state.location].exits[d];
+  if(!dest){
+    say("You can't go that way.");
+    return;
+  }
+  if(dest==="archive"&&!state.flags.archiveOpen){
+    say("The Archive door remains shut. Its document, seal and clockwork safeguards are not all satisfied.");
+    return;
+  }
+  if(dest==="greatHall"&&!has("seal")){
+    say("The palace guard blocks your way. The gate requires the authentic Wax Directorate Seal.");
+    return;
+  }
+  state.location=dest;
+  state.moves++;
+  describe();
+  updateStatus();
+}
+// -----------------------------------------------------------------------------
+// 8. Collecting objects
+// The handbag starts on the bus, not in inventory. Taking it adds its
+// five contents. The Civic Identity Pass cannot be taken from the kiosk.
+// -----------------------------------------------------------------------------
+function take(s){
+  const k=keyOf(s),
+  l=state.location;
+  if(has(k)){
+    say("You already have that, darling.");
+    return;
+  }
+  if(k==="handbag"&&l==="bus"){
+    give("handbag");
+    ["filofax","photo","pen","cd","coins"].forEach(give);
+    say("The clasp pops open. An entire collection of unlikely possessions tumbles into your inventory. The inside of the handbag appears to continue beyond the visible universe.");
+    return;
+  }
+  if(k==="pass"&&l==="square"){
+    say("The Civic Identity Pass is issued by the kiosk attendant, not left lying about for passers-by. You'll need to establish your identity.");
+    return;
+  }
+  if(k==="weight"&&l==="bazaar"){
+    give("weight");
+    return;
+  }
+  if(k==="seal"&&l==="bazaar"){
+    if(!state.objects.bazaar.crateOpen){
+      say("The seal is inside the sealed crate. The scales must first verify its weight.");
+      return;
+    }
+    state.flags.sealFound=true;
+    give("seal");
+    return;
+  }
+  if(k==="pin"&&l==="bazaar"){
+    if(!state.objects.bazaar.crateOpen){
+      say("The missing pin is in the crate, but its lid is still fastened.");
+      return;
+    }
+    give("pin");
+    return;
+  }
+  if(k==="form"&&l==="ministry"){
+    give("form");
+    return;
+  }
+  if(k==="lens"&&l==="royalObservatory"){
+    give("lens");
+    return;
+  }
+  if(k==="spoon"&&l==="bazaar"&&state.objects.bazaar.crateOpen){
+    give("spoon");
+    return;
+  }
+  if(k==="dossier"&&l==="archive"&&state.flags.dossierTaken){
+    give("dossier");
+    return;
+  }
+  say("You can't take that. It may be fixed in place, or simply not belong to you.");
+}
+function read(s){
+  const k=keyOf(s);
+  if(has(k)){
+    examine(k);
+    return;
+  }
+  if(rooms[state.location].objects[k]){
+    examine(k);
+    return;
+  }
+  say("There is nothing legible to read there.");
+}
+function openObject(s){
+  const k=keyOf(s),
+  l=state.location;
+  if(k==="handbag"&&has("handbag")){
+    say("Inside the handbag, the lining folds away into a private universe. Its original contents are already among your possessions.");
+    return;
+  }
+  if(k==="crate"&&l==="bazaar"){
+    if(!state.flags.crateWeighed){
+      say("The Seller refuses to open the crate until its weight is verified. The scales are jammed by blue ceramic.");
+      return;
+    }
+    if(state.objects.bazaar.crateOpen){
+      say("The crate is already open.");
+      return;
+    }
+    state.objects.bazaar.crateOpen=true;
+    say("The Seller breaks the waxed twine. Inside are municipal spoons, a velvet pouch containing the Wax Directorate Seal, and a brass escapement pin. TAKE SEAL and TAKE PIN are now possible.");
+    return;
+  }
+  if(k==="cabinet"&&l==="archive"){
+    say(state.flags.dossierTaken?"The cabinet is open. The dossier can be taken.":"The cabinet lock is linked to the indexing machine's release lever.");
+    return;
+  }
+  if(k==="cabinet"&&l==="royalObservatory"){
+    say("Inside are cleaning cloths, a screwdriver and a 40 mm replacement lens in a labelled case.");
+    return;
+  }
+  if(k==="desk"&&l==="ministry"){
+    say("The desk drawer is locked. The form and blotter are on top.");
+    return;
+  }
+  say("It doesn't open. The universe is not obliged to accommodate every handle.");
+}
+// -----------------------------------------------------------------------------
+// 9. Identity puzzle
+// SHOW FILOFAX TO ATTENDANT issues the pass once and permanently changes
+// the Psychic Filofax into an Ordinary Filofax without removing it.
+// -----------------------------------------------------------------------------
+function showItem(s,target){
+  const i=keyOf(s),
+  t=norm(target);
+  if(!has(i)){
+    say("You cannot show what you do not possess.");
+    return;
+  }
+  if(state.location==="square"&&/attendant|clerk|registrar|kiosk/.test(t)){
+    if(i==="filofax"){
+      if(state.flags.passIssued){
+        say("Attendant: I've already issued your pass. And that Filofax seems to have lost its sparkle.");
+        return;
+      }
+      say("The Filofax shivers and turns its own pages. A civic identity entry appears, naming "+state.player+" with the precise details the registry demands. The attendant checks the register twice, then stamps a Civic Identity Pass and hands it across. The Filofax gives a final psychic sigh and becomes entirely ordinary.");
+      state.flags.passIssued=true;
+      state.flags.filofaxSpent=true;
+      give("pass");
+      updateStatus();
+      return;
+    }
+    say("The attendant examines "+display(i)+". 'Interesting, but that doesn't establish your civic identity. I need a reliable record of who you are.'");
+    return;
+  }
+  say("You show "+display(i)+". No useful exchange results, although Panda considers the gesture artistically bold.");
+}
+// -----------------------------------------------------------------------------
+// 10. Item interactions and multi-stage puzzle dependencies
+// Bazaar: balance scales, open crate, collect seal and escapement pin.
+// Ministry: register pass, complete form using 22-B, stamp writ, repair clock.
+// Archive: insert writ, validate seal and operate three signals.
+// Observatory: install lens and align rings after obtaining evidence.
+// -----------------------------------------------------------------------------
+function useItem(s,target){
+  const i=keyOf(s),
+  t=norm(target);
+  if(!has(i)){
+    say("You do not have "+s+".");
+    return;
+  }
+  if(i==="filofax"&&state.location==="square"&&/attendant|kiosk|registrar/.test(t)){
+    showItem(s,target);
+    return;
+  }
+  if(i==="weight"&&state.location==="bazaar"&&/scale|counterweight|mechanism/.test(t)){
+    state.objects.bazaar.scaleFixed=true;
+    state.flags.crateWeighed=true;
+    remove("weight");
+    say("You clear the sliver of blue ceramic, seat the brass counterweight and balance the scales. A green verification flag rises. The crate's weight is now officially correct.");
+    return;
+  }
+  if(i==="pass"&&state.location==="square"&&/kiosk|registry|reader/.test(t)){
+    if(state.flags.identityKnown){
+      say("Your pass is already registered.");
+      return;
+    }
+    state.flags.identityKnown=true;
+    say("The kiosk scans your issued Civic Identity Pass and prints a registry confirmation marked 22-B. The Ministry's records are updated. You keep the pass.");
+    return;
+  }
+  if(i==="form"&&state.location==="ministry"){
+    if(!state.flags.identityKnown){
+      say("The identity field requires a registered Civic Identity Pass. The kiosk must confirm your details first.");
+      return;
+    }
+    if(!/blotter|desk|clerk|form|reference|22 b|registry/.test(t)){
+      say("The form needs a departmental reference. Examine the blotter on the desk.");
+      return;
+    }
+    state.objects.ministry.formCompleted=true;
+    state.flags.permitDrafted=true;
+    remove("form");
+    give("writ");
+    say("You enter your registered identity and the departmental reference 22-B from the blotter. A provisional Ministry Access Writ is issued. Its authentication field is blank.");
+    return;
+  }
+  if(i==="seal"&&state.location==="ministry"&&/writ|form|document|authentication|wax/.test(t)){
+    if(!has("writ")){
+      say("There is no completed writ to authenticate.");
+      return;
+    }
+    state.flags.permitStamped=true;
+    say("You press the genuine seal into the writ's authentication field. The crescent notch leaves a crisp impression. The writ is authenticated.");
+    return;
+  }
+  if(i==="writ"&&state.location==="archiveDoor"&&/slot|door|panel|document/.test(t)){
+    if(!state.flags.permitStamped){
+      say("The slot rejects the writ: its authentication field is blank.");
+      return;
+    }
+    state.flags.documentInserted=true;
+    say("The slot accepts the authenticated writ. The DOCUMENT lamp turns green.");
+    tryOpenArchive();
+    return;
+  }
+  if(i==="seal"&&state.location==="archiveDoor"&&/reader|seal|plate|door/.test(t)){
+    if(!state.flags.documentInserted){
+      say("The reader requests an authenticated writ in the document slot first.");
+      return;
+    }
+    state.flags.sealRead=true;
+    say("The seal reader recognises the crescent notch. The AUTHENTICATION lamp turns green.");
+    tryOpenArchive();
+    return;
+  }
+  if(i==="pin"&&state.location==="ministry"&&/clock|escapement/.test(t)){
+    state.flags.clockRepaired=true;
+    remove("pin");
+    say("You fit the brass pin into the Ministry clock's escapement. The minute hand advances from 3:17 to 3:18. Somewhere a printer begins screaming.");
+    return;
+  }
+  if(i==="pin"&&state.location==="archiveDoor"){
+    say("The pin belongs in the Ministry clock, not the Archive panel.");
+    return;
+  }
+  if(i==="lens"&&state.location==="royalObservatory"&&/telescope|lens|barrel/.test(t)){
+    state.flags.telescopeFixed=true;
+    state.objects.observatory.lensInstalled=true;
+    remove("lens");
+    say("You replace the cracked 40 mm lens. The telescope now reveals fine calibration marks corresponding to the orrery's rings.");
+    return;
+  }
+  if(i==="memo"&&state.location==="archiveDoor"){
+    say(itemDescription("memo"));
+    return;
+  }
+  say("That combination produces no useful result. Panda regards it as an interesting experiment in misplaced confidence.");
+}
+// Archive access is granted only when all five prerequisites are true:
+// document inserted, seal read, clock repaired, and all three signals active.
 function tryOpenArchive(){
- if(state.flags.permitStamped&&state.flags.clockRepaired&&state.flags.signalA&&state.flags.signalB&&state.flags.signalC){
-  state.flags.archiveOpen=true;say("All three signal lamps glow. The indexing mechanism gives a resonant chime, and the Archive door unlocks with the reluctance of a senior civil servant.");}
+  if(state.flags.documentInserted&&state.flags.sealRead&&state.flags.clockRepaired&&state.flags.signalA&&state.flags.signalB&&state.flags.signalC&&!state.flags.archiveOpen){
+    state.flags.archiveOpen=true;
+    say("All safeguards glow green. The Archive door unlocks with the reluctance of a senior civil servant.");
+  }
 }
-function talk(target){
- const t=normal(target),loc=state.location;
- if((t.includes("iris")||t.includes("wildthyme"))&&loc==="bus"){
-  state.flags.metIris=true;say("Iris: Hello, darling. We're on Pussyworld, where time is a privilege and punctuality is a capital offence. Do try not to get us arrested before lunch.");return;
- }
- if(t.includes("panda")&&loc==="bus"){
-  state.flags.metPanda=true;say("Panda: I object to the suspension of the afternoon. It has disrupted my gin schedule and the continuity of several important schools of art criticism.");return;
- }
- if((t.includes("seller")||t.includes("bazaar seller"))&&loc==="bazaar"){
-  say(state.flags.crateWeighed?"Seller: The scales are satisfied. The crate may now be opened. I shall deny any knowledge of its contents.":"Seller: That crate? Municipal spoons. Directorate property. The scales must balance before I can open it. I don't make the rules; I merely charge people for hearing them.");return;
- }
- if((t.includes("contact")||t.includes("resistance"))&&loc==="boulevard"){
-  say(state.flags.sealFound?"Resistance Contact: So you found the seal. The Bazaar's little weighing ritual is older than the Directorate. They trust scales more than people.":"Resistance Contact: The Directorate seal is in the Bazaar, in a crate marked MUNICIPAL SPOONS. The Seller will not open it until the declared weight is verified. The counterweight mechanism is notoriously temperamental.");return;
- }
- if((t.includes("clerk")||t.includes("receptionist"))&&loc==="ministry"){
-  say("Ministry Clerk: You need the Civic Registry confirmation, departmental reference 22-B and the authentic Wax Seal. The form is on the desk. The reference is on the blotter. I would help, but I have been instructed not to touch anything.");return;
- }
- if((t.includes("guard")||t.includes("sentinel"))&&loc==="palaceGate"){
-  say(state.flags.sealFound?"Guard: The seal is authentic. The gate mechanism will recognise it. I am not authorised to open it manually, which is fortunate because I have misplaced the key.":"Guard: No seal, no entry. It is a simple policy, which is why the Directorate likes it.");return;
- }
- if((t.includes("empress")||t.includes("scarlet empress"))&&loc==="greatHall"){
-  if(state.flags.dossierTaken){state.flags.truthKnown=true;say("Scarlet Empress: So you have read the dossier. The afternoon was not stolen; it was preserved. The Grand Mogul fears what happens when time resumes. Look to the Observatory, where the final light falls.");}
-  else say("Scarlet Empress: You arrive with questions, darling, but no evidence. Bring me something more substantial than curiosity.");return;
- }
- if(t.includes("mogul")&&loc==="greatHall"){
-  if(state.flags.dossierTaken){state.flags.truthKnown=true;say("Grand Mogul: The dossier? You have seen it. Then you know the afternoon is held at Hyspero. The Observatory can reveal the route, if you can make its instruments agree.");}
-  else say("Grand Mogul: Time is orderly. Time is obedient. Time is, above all, none of your business.");return;
- }
- say("There is no useful response. The person looks at you with the practiced patience of someone waiting for a form in triplicate.");
+// -----------------------------------------------------------------------------
+// 11. Mechanical controls: PRESS, PUSH, PULL, TURN and SET
+// Includes the Archive signals, dossier release lever and orrery alignment.
+// -----------------------------------------------------------------------------
+function operate(verb,s){
+  const t=norm(s),
+  l=state.location;
+  if(l==="archiveDoor"){
+    if(/reset/.test(t)){
+      state.flags.signalA=state.flags.signalB=state.flags.signalC=false;
+      say("The panel resets; all three signal lamps go dark.");
+      return;
+    }
+    if(/minute/.test(t)){
+      if(!state.flags.clockRepaired){
+        say("The minute signal is invalid. The Ministry clock remains stopped at 3:17.");
+        return;
+      }
+      state.flags.signalA=true;
+      say("The panel reads the restored clock. MINUTE glows.");
+      tryOpenArchive();
+      return;
+    }
+    if(/hour/.test(t)){
+      if(!state.flags.clockRepaired){
+        say("The hour cannot be registered while the official clock is stopped.");
+        return;
+      }
+      if(!state.flags.documentInserted){
+        say("The HOUR socket requests the registered document first.");
+        return;
+      }
+      state.flags.signalB=true;
+      say("The registered HOUR signal glows.");
+      tryOpenArchive();
+      return;
+    }
+    if(/witness/.test(t)){
+      if(!state.flags.sealRead){
+        say("WITNESS requires an authenticated document and a recognised wax seal.");
+        return;
+      }
+      state.flags.signalC=true;
+      say("The WITNESS mark is recognised. The lamp glows.");
+      tryOpenArchive();
+      return;
+    }
+  }
+  if(l==="archive"&&/lever/.test(t)){
+    if(!state.flags.archiveOpen){
+      say("The machine remains locked.");
+      return;
+    }
+    if(!state.flags.dossierTaken){
+      state.flags.dossierTaken=true;
+      say("The release lever slides home. The EMPRESS cabinet opens, revealing the Scarlet Empress's dossier. Its last page describes an astronomical alignment and the preservation of a stolen afternoon. TAKE DOSSIER to collect it.");
+    }
+    else say("The cabinet is already open. The dossier is available.");
+    return;
+  }
+  if(l==="royalObservatory"&&/ring|orrery|rotation|declination|penumbra/.test(t)){
+    if(!has("dossier")){
+      say("The rings move, but their correct alignment remains obscure. The Empress dossier may hold the answer.");
+      return;
+    }
+    if(!state.flags.truthKnown){
+      say("The dossier supplies the notation, but the political purpose of the alignment is unclear. Speak to the Palace's rulers.");
+      return;
+    }
+    if(!state.flags.telescopeFixed){
+      say("The cracked telescope lens prevents you from reading the fine calibration marks.");
+      return;
+    }
+    state.flags.orreryAligned=true;
+    state.flags.coordinates=true;
+    say("Following the dossier and the telescope's marks, you align ROTATION, DECLINATION and PENUMBRA. A coordinate scale appears: HYP—03:17—PENUMBRA. You now have Hyspero's coordinates.");
+    return;
+  }
+  say("You try "+verb.toLowerCase()+"ing it. Nothing responds, except Panda, who makes a note about your technique.");
 }
-function cleanTarget(s){return s.replace(/^(the|a|an)\s+/i,"").trim();}
-function command(raw){
- const text=raw.trim();if(!text)return;out("> "+text,"command");
- const c=normal(text);
- if(["look","l"].includes(c)){describe(true);return;}
- if(["inventory","i","inv"].includes(c)){say(state.inventory.length?"You are carrying: "+state.inventory.map(x=>itemNames[x]||x).join(", ")+".":"You are carrying nothing.");return;}
- if(["help","?"].includes(c)){help();return;}
- if(c==="hint"||c==="hint please"){hint();return;}
- if(c==="save"){save();return;}
- if(c==="restore"||c==="load"){restore();return;}
- if(c==="talk"){say("Try TALK TO followed by a person's name.");return;}
- if(c==="board number 22"||c==="board bus"||c==="get on bus"){if(state.location==="square"||state.location==="boulevard"){state.location="bus";describe(true);updateStatus();}else say("The Number 22 isn't here.");return;}
- let m;
- if((m=c.match(/^(?:go|walk|move)\s+(?:to\s+)?(north|south|east|west|n|s|e|w)$/))){move(({n:"north",s:"south",e:"east",w:"west"})[m[1]]||m[1]);return;}
- if(["north","south","east","west","n","s","e","w"].includes(c)){move(({n:"north",s:"south",e:"east",w:"west"})[c]||c);return;}
- if((m=text.match(/^(?:examine|inspect|look at|x)\s+(.+)$/i))){examine(cleanTarget(m[1]));return;}
- if((m=text.match(/^read\s+(.+)$/i))){read(cleanTarget(m[1]));return;}
- if((m=text.match(/^(?:take|get|pick up)\s+(.+)$/i))){take(cleanTarget(m[1]));return;}
- if((m=text.match(/^open\s+(.+)$/i))){openObject(cleanTarget(m[1]));return;}
- if((m=text.match(/^(?:talk to|talk|speak to|speak with)\s+(.+)$/i))){talk(cleanTarget(m[1]));return;}
- if((m=text.match(/^(?:use|put|place)\s+(.+?)\s+(?:on|in|into|with|against|at)\s+(.+)$/i))){useItem(cleanTarget(m[1]),cleanTarget(m[2]));return;}
- if((m=text.match(/^use\s+(.+)$/i))){useItem(cleanTarget(m[1]),"");return;}
- if((m=text.match(/^(?:press|push|pull)\s+(.+)$/i))){
-  const target=normal(cleanTarget(m[1]));
-  if(state.location==="archive"&&target.includes("lever")){
-   if(state.flags.signalA&&state.flags.signalB&&state.flags.signalC){state.flags.dossierTaken=true;give("memo");say("You pull the release lever. The cabinet unlocks and the Empress's dossier slides out. Its final page contains a diagram of the Royal Observatory and a note: 'The last light is not the brightest.'");}
-   else say("The lever refuses to move. The three signal lamps must be lit first.");
-  }else if(state.location==="archiveDoor"&&target.includes("reset")){state.flags.signalA=false;state.flags.signalB=false;state.flags.signalC=false;say("The panel resets. All signal lamps go dark.");}
-  else if(state.location==="archiveDoor"&&target.includes("minute")){if(state.flags.clockRepaired){state.flags.signalA=true;say("The panel reads the restored clock. The MINUTE lamp glows.");tryOpenArchive();}else say("The minute signal is still invalid. The Ministry clock remains stopped at 3:17.");}
-  else if(state.location==="archiveDoor"&&target.includes("hour")){if(state.flags.clockRepaired){state.flags.signalB=true;say("You set the registered hour signal. The HOUR lamp glows.");tryOpenArchive();}else say("The hour signal cannot be registered while the official clock is stopped.");}
-  else if(state.location==="archiveDoor"&&target.includes("witness")){if(state.flags.permitStamped){state.flags.signalC=true;say("The authenticated wax impression is recognised as a witness mark. The WITNESS lamp glows.");tryOpenArchive();}else say("The witness socket requires an authenticated document.");}
-  else if(state.location==="royalObservatory"&&target.includes("ring")){if(state.flags.truthKnown&&state.flags.telescopeFixed){state.flags.orreryAligned=true;state.flags.coordinates=true;say("Using the dossier's diagram, you align ROTATION, DECLINATION and PENUMBRA. The rings settle into a single configuration. A hidden coordinate scale appears: HYP—03:17—PENUMBRA. You have the coordinates for Hyspero.");}else say("The rings move, but the correct alignment is not yet clear. The star chart and dossier may contain the necessary information.");}
-  else say("You try. Nothing responds, except Panda, who makes a small note about your technique.");
-  return;
- }
- if((m=c.match(/^drive to (.+)$/))){if(state.location!=="bus"){say("You need to be aboard the Number 22 before driving it.");return;}if(normal(m[1]).includes("hyspero")){if(state.flags.coordinates){state.location="hyspero";state.flags.ending=true;describe(true);say("The missing afternoon settles back into the universe. Somewhere, every clock in Pussyworld moves forward by one minute. Iris smiles. Panda pours himself a celebratory gin. The Grand Mogul's statue begins to look faintly embarrassed.");}else say("Iris: I can drive us anywhere, darling, but I need coordinates. The bus is not a divining rod.");}else say("Iris: Give me a destination, darling, not a vague sense of longing.");return;}
- if(c==="drop all"){say("You decide against littering across the space-time continuum.");return;}
- say("I don't understand that. Try HELP for the available commands.");
+// -----------------------------------------------------------------------------
+// 12. Character conversations
+// Conversations reveal clues rather than directly awarding puzzle objects.
+// -----------------------------------------------------------------------------
+function talk(s){
+  const t=norm(s),
+  l=state.location;
+  if(l==="bus"&&/iris|wildthyme/.test(t)){
+    state.flags.metIris=true;
+    say("Iris: Hello, "+state.player+", darling. We're on Pussyworld, where time is a privilege and punctuality is a capital offence. Do try not to get us arrested before lunch.");
+    return;
+  }
+  if(l==="bus"&&/panda/.test(t)){
+    state.flags.metPanda=true;
+    say("Panda: I object to the suspension of the afternoon. It has disrupted my gin schedule and the continuity of several schools of art criticism.");
+    return;
+  }
+  if(l==="square"&&/attendant|registrar|clerk/.test(t)){
+    say(state.flags.passIssued?"Attendant: Your pass has been issued. Register it with the kiosk reader before visiting the Ministry.":"Attendant: Civic services require verifiable identification, not merely a convincing face. I need something that can establish your exact civic particulars before I can issue a pass.");
+    return;
+  }
+  if(l==="bazaar"&&/seller/.test(t)){
+    say(state.flags.crateWeighed?"Seller: The scales are satisfied. The crate may now be opened. I shall deny knowledge of its contents.":"Seller: Municipal spoons, Directorate property. Balance the scales and I can open the crate. The blue ceramic has been a nuisance for weeks.");
+    return;
+  }
+  if(l==="boulevard"&&/contact|resistance/.test(t)){
+    say(state.flags.sealFound?"Resistance Contact: So you found the seal. They trust scales more than people.":"Resistance Contact: The Directorate seal is in a Bazaar crate marked MUNICIPAL SPOONS. The Seller insists the weight be verified. The counterweight mechanism is notoriously temperamental.");
+    return;
+  }
+  if(l==="ministry"&&/clerk|receptionist/.test(t)){
+    say("Ministry Clerk: Registered identity first, then departmental reference 22-B from the blotter, then a genuine wax seal. The form is on the desk. I would help, but I am forbidden to touch anything.");
+    return;
+  }
+  if(l==="palaceGate"&&/guard/.test(t)){
+    say(has("seal")?"Guard: The seal is authentic. The gate will recognise it. I have misplaced the key.":"Guard: No seal, no entry. The Directorate likes simple policies.");
+    return;
+  }
+  if(l==="greatHall"&&/empress/.test(t)){
+    if(has("dossier")){
+      state.flags.truthKnown=true;
+      say("Scarlet Empress: So you have read the dossier. The afternoon was preserved, not destroyed. The Directorate wanted my secret to keep its power forever. Find the last light at the Observatory, darling.");
+    }
+    else say("Scarlet Empress: You arrive with questions, darling, but no evidence. Bring me something more substantial than curiosity.");
+    return;
+  }
+  if(l==="greatHall"&&/mogul/.test(t)){
+    if(has("dossier")){
+      state.flags.truthKnown=true;
+      say("Grand Mogul: The dossier? Then you know the afternoon is held at Hyspero. The Observatory will show the route if its instruments agree. Time must be managed, naturally, by those already in charge.");
+    }
+    else say("Grand Mogul: Time is orderly. Time is obedient. Time is none of your business.");
+    return;
+  }
+  say("There is no useful response. The person waits for a form in triplicate.");
 }
+// -----------------------------------------------------------------------------
+// 13. Graduated hints
+// Hint progress is stored per location, including separate kiosk stages.
+// -----------------------------------------------------------------------------
 function hint(){
- const l=state.location;
- const hints={
-  bazaar:["The crate's label mentions a verified weight. The scales are not decorative.","The counterweight is jammed. Examine it closely and look for something that does not belong.","A brass counterweight can free the mechanism. Try TAKE COUNTERWEIGHT, then USE COUNTERWEIGHT ON SCALES."],
-  square:["The Ministry wants proof of identity. The public kiosk can issue a pass, but it must be registered before the form will accept it.","The Civic Registry is in the square. Try using your pass there.","USE CIVIC IDENTITY PASS ON KIOSK."],
-  ministry:["The form asks for three things. The blotter and noticeboard are worth reading.","The identity field depends on the kiosk; the departmental reference is 22-B.","Complete the form after registering your identity, then authenticate it with the genuine seal."],
-  archiveDoor:["The door has three safeguards, not one.","Read the maintenance memo and inspect the panel. The clock's missing pin is relevant.","Repair the Ministry clock, then operate the minute, hour and witness signals. The writ must also be authenticated."],
-  royalObservatory:["The dossier mentions a final light. The chart and telescope are not merely decoration.","Repair the telescope, then compare the dossier's diagram with the orrery.","Use the dossier's alignment to set all three rings; then inspect the revealed coordinate scale."]
- };
- const a=hints[l];if(a){const n=state.flags["hint_"+l]||0;state.flags["hint_"+l]=Math.min(n+1,2);say("HINT: "+a[Math.min(n,2)]);}else say("Panda: I suggest examining the room. Ideally before making a decision that requires an insurance claim.");
+  const l=state.location;
+  let a;
+  if(l==="square"&&!state.flags.passIssued)a=["The attendant seems very particular about identification. What could establish your civic details?","Perhaps something among Iris's possessions could tell the attendant precisely who you are.","Examine the handbag's contents. SHOW FILOFAX TO ATTENDANT will establish your identity."];
+  else if(l==="square")a=["The attendant has issued a pass, but the Ministry has not necessarily seen it.","The kiosk reader records issued passes for civic services.","USE PASS ON KIOSK to register your identity."];
+  else a=({
+    bus:["Iris travels with more luggage than seems plausible.","Examine the luggage rack and the handbag resting on it.","TAKE HANDBAG; examine each of its contents."],bazaar:["The crate's label mentions a verified weight.","The blue ceramic jams the scales; the brass counterweight belongs in the mechanism.","TAKE COUNTERWEIGHT; USE COUNTERWEIGHT ON SCALES; OPEN CRATE; TAKE SEAL and TAKE PIN."],ministry:["The form asks for identity, a reference and authentication. Also inspect the clock.","Register your pass; examine the blotter for 22-B. The clock needs a missing part.","TAKE FORM; USE FORM ON BLOTTER; USE SEAL ON WRIT; USE PIN ON CLOCK."],archiveDoor:["The door has several safeguards, not just a key.","Read the memo; restore the Ministry clock and present an authenticated writ and genuine seal.","USE WRIT ON SLOT; USE SEAL ON READER; PRESS MINUTE, PRESS HOUR and PRESS WITNESS; then GO NORTH."],archive:["The indexing machine controls the restricted cabinet.","All three signals must be lit before the release lever works.","PULL LEVER, then TAKE DOSSIER."],palaceGate:["The gate's recess resembles something from the Bazaar.","The guard requires the genuine Directorate insignia.","Carry the Wax Directorate Seal and GO NORTH."],greatHall:["The rulers know more than they are saying.","Evidence from the Archive will make their conversation less evasive.","Take the dossier, then TALK TO EMPRESS or TALK TO MOGUL."],royalObservatory:["The last light and the orrery matter. Examine the cabinet.","Repair the telescope with the 40 mm lens; consult the dossier and Palace testimony.","TAKE LENS; USE LENS ON TELESCOPE; PUSH RINGS after discussing the dossier with a ruler."],boulevard:["Someone under the broken lamp knows the Bazaar.","Speak to the Resistance Contact about the seal.","TALK TO CONTACT, then investigate the MUNICIPAL SPOONS crate."],hyspero:["The missing afternoon is here, but it needs a decision.","Examine the preserved structure and the afternoon itself.","The afternoon is released by arriving with the correct coordinates; the ending describes the restoration."]
+  }
+  )[l]||["Examine everything.","Talk to the people nearby.","Try sensible combinations of objects and mechanisms."];
+  const key="hint_"+l+(l==="square"?(state.flags.passIssued?"_registered":"_identity"):"");
+  const n=state.flags[key]||0;
+  state.flags[key]=Math.min(n+1,2);
+  say("HINT: "+a[Math.min(n,2)]);
 }
-function help(){say("COMMANDS\nLOOK; EXAMINE or LOOK AT; READ; TAKE or GET; OPEN; TALK TO; USE ITEM ON OBJECT; PUT ITEM ON/IN OBJECT; PRESS; PUSH; PULL; GO NORTH/SOUTH/EAST/WEST; INVENTORY; HINT; SAVE; RESTORE.\nYou can use short forms such as N, S, E, W and X. Examine objects mentioned in room descriptions. Try different sensible phrasings; the parser accepts common variations.");}
-function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(state));say("Game saved. Your paperwork, possessions and regrettable decisions have been recorded.");}catch(e){say("The save failed. Your browser may be refusing local storage.");}}
-function restore(){try{const raw=localStorage.getItem(SAVE_KEY);if(!raw){say("No saved game was found.");return;}const saved=JSON.parse(raw);if(!saved||!saved.flags||!saved.inventory)throw new Error("Invalid save");Object.assign(state,saved);say("Game restored. Time, unlike bureaucracy, has been rewound.");describe(true);updateStatus();}catch(e){say("The saved game could not be restored.");}}
-function start(){
- out("IRIS WILDTHYME — THE PARADOX OF THE MISSING AFTERNOON","system");
- out("A transtemporal adventure in which the clocks have stopped, the paperwork has multiplied, and the cats are in charge.","system");
- out("Enter your name, darling. (Type NAME followed by your chosen name.)");
- describe(true);updateStatus();
+function help(){
+  say("COMMANDS\nLOOK; EXAMINE / LOOK AT / X; READ; TAKE / GET; OPEN; TALK TO; SHOW ITEM TO PERSON; USE ITEM ON OBJECT; PUT / PLACE ITEM ON OR IN OBJECT; PRESS; PUSH; PULL; GO NORTH/SOUTH/EAST/WEST; INVENTORY; HINT; SAVE; RESTORE.\nShort directions N, S, E, W work. Examine objects before experimenting. HINT offers three progressively stronger clues.");
 }
-function submit(){const input=$("commandInput");const v=input.value;input.value="";if(/^name\s+/i.test(v.trim())){state.player=v.trim().replace(/^name\s+/i,"").slice(0,32)||"traveller";say("Iris: "+state.player+"? Delightful. Try not to get it stamped on anything.");return;}command(v);updateStatus();}
+// -----------------------------------------------------------------------------
+// 14. Save and restore using browser localStorage
+// Restore merges older saved flags with current defaults where possible.
+// -----------------------------------------------------------------------------
+function save(){
+  try{
+    localStorage.setItem(SAVE_KEY,JSON.stringify(state));
+    say("Game saved. Your paperwork and regrettable decisions have been recorded.");
+  }
+  catch(e){
+    say("Save failed. Your browser may be refusing local storage.");
+  }
+}
+function restore(){
+  try{
+    const raw=localStorage.getItem(SAVE_KEY);
+    if(!raw){
+      say("No saved game was found.");
+      return;
+    }
+    const saved=JSON.parse(raw);
+    if(!saved||!rooms[saved.location]||!Array.isArray(saved.inventory)||!saved.flags||!saved.objects)throw Error("Invalid save");
+    const fresh=defaults();
+    Object.assign(state,fresh,saved);
+    state.flags=Object.assign(fresh.flags,saved.flags);
+    state.objects={
+      bazaar:Object.assign(fresh.objects.bazaar,saved.objects.bazaar||{
+      }
+      ),
+      ministry:Object.assign(fresh.objects.ministry,saved.objects.ministry||{
+      }
+      ),
+      archive:Object.assign(fresh.objects.archive,saved.objects.archive||{
+      }
+      ),
+      observatory:Object.assign(fresh.objects.observatory,saved.objects.observatory||{
+      }
+      )
+    }
+    ;
+    if(!state.flags.passIssued&&has("pass"))state.flags.passIssued=true;
+    if(!state.flags.filofaxSpent&&state.flags.passIssued&&has("filofax"))state.flags.filofaxSpent=true;
+    state.player=String(state.player||"traveller").slice(0,32);
+    say("Game restored. Time, unlike bureaucracy, has been rewound.");
+    describe();
+    updateStatus();
+  }
+  catch(e){
+    say("The saved game could not be restored.");
+  }
+}
+// -----------------------------------------------------------------------------
+// 15. Text adventure command parser
+// Routes recognised command variations to their gameplay handlers.
+// Keep the order of patterns from specific to general.
+// -----------------------------------------------------------------------------
+function command(raw){
+  const text=String(raw).trim();
+  if(!text)return;
+  out("> "+text,"command");
+  const c=norm(text);
+  if(["look","l"].includes(c)){
+    describe();
+    return;
+  }
+  if(["inventory","i","inv"].includes(c)){
+    say(state.inventory.length?"You are carrying: "+state.inventory.map(display).join(", ")+".":"You are carrying nothing.");
+    return;
+  }
+  if(["help","?"].includes(c)){
+    help();
+    return;
+  }
+  if(c==="hint"||c==="hint please"){
+    hint();
+    return;
+  }
+  if(c==="save"){
+    save();
+    return;
+  }
+  if(c==="restore"||c==="load"){
+    restore();
+    return;
+  }
+  if(/^name(?: |$)/.test(c)){
+    say("Iris already knows what to call you, darling. Names are chosen on the adventure's start screen.");
+    return;
+  }
+  if(c==="board number 22"||c==="board bus"||c==="get on bus"){
+    if(["square","boulevard"].includes(state.location)){
+      state.location="bus";
+      describe();
+      updateStatus();
+    }
+    else say("The Number 22 isn't here.");
+    return;
+  }
+  let m;
+  if((m=c.match(/^(?:go|walk|move)\s+(?:to\s+)?(north|south|east|west|n|s|e|w)$/))||["north","south","east","west","n","s","e","w"].includes(c)&&(m=[c])){
+    move(({
+      n:"north",s:"south",e:"east",w:"west"
+    }
+    )[m[1]||m[0]]||m[1]||m[0]);
+    return;
+  }
+  if((m=text.match(/^(?:examine|inspect|look at|x)\s+(.+)$/i))){
+    examine(m[1]);
+    return;
+  }
+  if((m=text.match(/^read\s+(.+)$/i))){
+    read(m[1]);
+    return;
+  }
+  if((m=text.match(/^(?:take|get|pick up)\s+(.+)$/i))){
+    take(m[1]);
+    return;
+  }
+  if((m=text.match(/^open\s+(.+)$/i))){
+    openObject(m[1]);
+    return;
+  }
+  if((m=text.match(/^(?:talk to|talk|speak to|speak with)\s+(.+)$/i))){
+    talk(m[1]);
+    return;
+  }
+  if((m=text.match(/^(?:show|present)\s+(.+?)\s+(?:to|at)\s+(.+)$/i))){
+    showItem(m[1],m[2]);
+    return;
+  }
+  if((m=text.match(/^(?:use|put|place|insert)\s+(.+?)\s+(?:on|in|into|with|against|at|to)\s+(.+)$/i))){
+    useItem(m[1],m[2]);
+    return;
+  }
+  if((m=text.match(/^use\s+(.+)$/i))){
+    useItem(m[1],"");
+    return;
+  }
+  if((m=text.match(/^(press|push|pull|turn|set)\s+(.+)$/i))){
+    operate(m[1],m[2]);
+    return;
+  }
+  if((m=c.match(/^drive to (.+)$/))){
+    if(state.location!=="bus"){
+      say("You need to be aboard the Number 22 before driving it.");
+      return;
+    }
+    if(m[1].includes("hyspero")){
+      if(state.flags.coordinates){
+        state.location="hyspero";
+        state.flags.ending=true;
+        describe();
+        say("The preserved afternoon releases itself into the universe. Across Pussyworld, every clock moves beyond 3:17. The Directorate's dream of eternal power dissolves with the spell. Iris smiles: 'There you are, darling. Time belongs to everyone again.' Panda pours a celebratory gin and offers a withering critique of the Grand Mogul's taste in immortality. THE END.");
+        updateStatus();
+      }
+      else say("Iris: I can drive us anywhere, darling, but I need coordinates. The bus is not a divining rod.");
+    }
+    else say("Iris: Give me a destination, darling, not a vague sense of longing.");
+    return;
+  }
+  if(c==="drop all"){
+    say("You decide against littering across the space-time continuum.");
+    return;
+  }
+  say("I don't understand that. Try HELP for the available commands.");
+}
+// -----------------------------------------------------------------------------
+// 16. Start panel and event handlers
+// The terminal is hidden until the player supplies a name and starts.
+// -----------------------------------------------------------------------------
+function start(name){
+  state.player=name;
+  $("startPanel").hidden=true;
+  $("gamePanel").hidden=false;
+  out("IRIS WILDTHYME — THE PARADOX OF THE MISSING AFTERNOON","system");
+  out("A transtemporal adventure in which the clocks have stopped, the paperwork has multiplied, and the cats are in charge.","system");
+  say("Iris: "+state.player+"? Delightful, darling. Try not to get it stamped on anything.");
+  describe();
+  updateStatus();
+  $("commandInput").focus();
+}
+function submit(){
+  const el=$("commandInput"),
+  v=el.value;
+  el.value="";
+  command(v);
+  updateStatus();
+}
+$("startForm").addEventListener("submit",e=>{
+  e.preventDefault();const name=$("playerName").value.trim().replace(/\s+/g," ").slice(0,32);if(!name){
+    $("startError").textContent="Iris needs something to call you, darling.";$("playerName").focus();return;
+  }
+  start(name);
+}
+);
 $("enterButton").addEventListener("click",submit);
-$("commandInput").addEventListener("keydown",e=>{if(e.key==="Enter")submit();});
-document.querySelectorAll("[data-command]").forEach(b=>b.addEventListener("click",()=>command(b.dataset.command)));
-start();
-</script>
-</body>
-</html>
+$("commandInput").addEventListener("keydown",e=>{
+  if(e.key==="Enter")submit();
+}
+);
+document.querySelectorAll("[data-command]").forEach(b=>b.addEventListener("click",()=>{
+  command(b.dataset.command);updateStatus();
+}
+));
+$("playerName").focus();
+</script></body></html>
