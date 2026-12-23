@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Iris Wildthyme: The Paradox of the Missing Afternoon</title>
 
 <!-- Visual theme: amber terminal, responsive layout and start form. -->
@@ -168,10 +168,10 @@ input:focus-visible{
 </head>
 <body>
 <div class="shell">
-<header class="masthead"><h1>IRIS WILDTHYME</h1><p>THE PARADOX OF THE MISSING AFTERNOON — v1.3.2</p></header>
+<header class="masthead"><h1>IRIS WILDTHYME</h1><p>THE PARADOX OF THE MISSING AFTERNOON — v1.3.3</p></header>
 
 
-<section id="startPanel" class="panel"><form id="startForm"><label for="playerName">What shall Iris call you?</label><input id="playerName" type="text" maxlength="32" autocomplete="nickname" required placeholder="Your name"><button type="submit">START ADVENTURE</button><p id="startError" role="alert"></p></form></section>
+<section id="startPanel" class="panel"><form id="startForm"><label for="playerName">What's your name, lovey?</label><input id="playerName" type="text" maxlength="32" autocomplete="nickname" required placeholder="Your name"><button type="submit">START ADVENTURE</button><p id="startError" role="alert"></p></form></section>
 
 
 <section id="gamePanel" class="panel" hidden><div id="transcript" role="log" aria-live="polite" aria-relevant="additions"></div><div class="status"><span id="location">Location: The Number 22</span><span id="inventoryStatus">Inventory: empty</span></div><div class="inputrow"><input id="commandInput" autocomplete="off" aria-label="Enter a command" placeholder="What would you like to do?"><button type="button" id="enterButton">ENTER</button></div><div class="controls"><button type="button" data-command="LOOK">LOOK</button><button type="button" data-command="INVENTORY">INVENTORY</button><button type="button" data-command="HELP">HELP</button><button type="button" data-command="HINT">HINT</button><button type="button" data-command="SAVE">SAVE</button><button type="button" data-command="RESTORE">RESTORE</button></div></section>
@@ -185,7 +185,7 @@ input:focus-visible{
 // v1.3.2 uses a separate save key so older puzzle states cannot bypass new dependencies.
 // defaults() creates the starting location, empty inventory and puzzle flags.
 // -----------------------------------------------------------------------------
-const SAVE_KEY="irisWildthyme_v132_save",
+const SAVE_KEY="irisWildthyme_v133_save",
 $=id=>document.getElementById(id);
 const defaults=()=>({
   player:"traveller",location:"bus",inventory:[],flags:{
@@ -221,7 +221,7 @@ const state=defaults();
 const rooms={
   bus:{
     name:"The Number 22",
-    desc:"The Number 22 is parked in a place that geography has politely declined to identify. Its dashboard clock reads 3:17 beneath a brass certification plaque. Iris Wildthyme occupies the driver's seat. Panda, a two-foot living panda toy in a cravat, sits beside her. A dimensionally transcendental handbag rests on the luggage rack above the seats. Beyond the windscreen, the sky is the colour of an old bruise.",
+    desc:"The Number 22 is parked in a place that geography has politely declined to identify. Its dashboard clock reads 3:17 beneath a brass certification plaque. Iris Wildthyme occupies the driver's seat. Panda, a two-foot living panda toy in a cravat, sits beside her. A dimensionally transcendental handbag rests on the luggage rack above the seats. Beyond the windscreen, the sky has the colour of an old bruise.",
     exits:{
       north:"square"
     }
@@ -241,14 +241,14 @@ const rooms={
   }
   ,
   square:{
-    name:"Pussyworld Central Square",
-    desc:"A monumental square lies beneath a sky the colour of weak tea. A statue of the Grand Mogul dominates the paving, pointing at a sundial. A noticeboard stands beside a public registration kiosk. Its blinking sign reads: IDENTITY REGISTRATION REQUIRED FOR CIVIC SERVICES. A kiosk attendant watches from behind the counter. A guarded fence and registration gate stand east, between the square and the Ministry. The Bazaar lies north. A faded sign advertises the distant Boulevard prison, accessible only by the Number 22.",
+    name:"Clockworks Central Square",
+    desc:"The Clockworks is Iris Wildthyme's home planet, inhabited by long-lived regenerating Lords and Ladies who regulate history with unbearable solemnity. Its monumental Central Square lies beneath a sky the colour of weak tea. A controversial statue of the visiting Grand Mogul of Pussyworld dominates the paving, pointing at a sundial. A noticeboard stands beside a public registration kiosk. Its blinking sign reads: IDENTITY REGISTRATION REQUIRED FOR CIVIC SERVICES. A kiosk attendant watches from behind the counter. A guarded fence and registration gate stand east, between the square and the Ministry. The Bazaar lies north. A faded sign advertises the distant Boulevard prison, accessible only by the Number 22.",
     exits:{
       north:"bazaar",east:"registryGate",south:"bus"
     }
     ,
     objects:{
-      statue:"The Grand Mogul points sternly at a sundial. 'TIME IS A PRIVILEGE, NOT A RIGHT.' A pigeon has made a political statement on his head.",
+      statue:"The visiting Grand Mogul of Pussyworld points sternly at a sundial. 'TIME IS A PRIVILEGE, NOT A RIGHT.' A pigeon has made a political statement on his head.",
       sundial:"The sundial casts a shadow in two directions. It was installed to eliminate confusion.",
       noticeboard:"Official notices: 'ALL CLOCKS MUST BE REGISTERED'; 'UNAUTHORISED TIMEKEEPING IS A SERIOUS OFFENCE'; 'THE MINISTRY ACCEPTS FORMS IN TRIPLICATE'. A handwritten addition asks why everything stopped at 3:17.",
       kiosk:"The public registration kiosk has a counter, a registration reader and an attendant. Its map's YOU ARE HERE arrow points to yesterday. The attendant issues passes but must scan them separately before opening the fenced gate.",
@@ -271,10 +271,9 @@ const rooms={
   },
   bazaar:{
     name:"The Bazaar",
-    desc:"The Bazaar is a narrow maze of stalls selling obsolete futures, counterfeit memories and household goods of uncertain provenance. A crate marked MUNICIPAL SPOONS sits beside brass weighing scales with a brass counterweight. A sliver of blue ceramic jams the mechanism. The Bazaar Seller watches with professional suspicion. A Directorate notice hangs above the stall. A broken clockwork dancing cat sits in a basket of discarded toys.",
+    desc:"The Clockworks Bazaar is a narrow maze of stalls selling obsolete futures, counterfeit memories and household goods of uncertain provenance. A crate marked MUNICIPAL SPOONS sits beside brass weighing scales with a brass counterweight. A sliver of blue ceramic jams the mechanism. The Bazaar Seller watches with professional suspicion. A Directorate notice hangs above the stall. A broken clockwork dancing cat sits in a basket of discarded toys.",
     exits:{
-      south:"square",
-      east:"palaceGate"
+      south:"square"
     }
     ,
     objects:{
@@ -300,7 +299,7 @@ const rooms={
   ,
   ministry:{
     name:"Ministry of Transtemporal Affairs",
-    desc:"The Ministry smells of damp paper and institutional disappointment. A reception desk stands beneath a wall clock frozen at 3:17. A Ministry clerk guards an in-tray of application forms and an ink blotter. A noticeboard explains Archive access. The civic courtyard is west; the Archive Security Lobby is north.",
+    desc:"The Clockworks Ministry smells of damp paper and institutional disappointment. Its long-lived officials have had centuries to perfect delay. A reception desk stands beneath a wall clock frozen at 3:17. A Ministry clerk guards an in-tray of application forms and an ink blotter. A noticeboard explains Archive access. The civic courtyard is west; the Archive Security Lobby is north.",
     exits:{
       west:"registryGate",north:"archiveDoor"
     }
@@ -353,11 +352,17 @@ const rooms={
     }
   }
   ,
+  pussyworld:{
+    name:"Pussyworld Landing",
+    desc:"The Number 22 has arrived on Pussyworld, a separate feline-ruled planet far from the Clockworks. Banners of the Feline Directorate flap above a customs arch. A road leads north to the Feline Palace Gate; the bus waits south. The Grand Mogul's proclamations decorate every available surface.",
+    exits:{north:"palaceGate",south:"bus"},
+    objects:{"customs arch":"A monumental arch crowned with a sculpted cat. The Directorate has stamped its seal on every stone.",banners:"Scarlet and black banners declare the Directorate's devotion to order and permanence.",proclamations:"The Grand Mogul promises stability, obedience and the continuation of his administration for as long as time itself.",road:"The road runs north to the Feline Palace and south to the Number 22."}
+  },
   palaceGate:{
     name:"Feline Palace Gate",
-    desc:"The palace gate towers in black iron and scarlet stone. A guard sits in a booth beneath a sign reading AUTHENTIC SEAL HOLDERS ONLY. The gate has a seal-shaped recess.",
+    desc:"On Pussyworld, the palace gate towers in black iron and scarlet stone. A guard sits in a booth beneath a sign reading AUTHENTIC SEAL HOLDERS ONLY. The gate has a seal-shaped recess.",
     exits:{
-      west:"bazaar",
+      south:"pussyworld",
       north:"greatHall"
     }
     ,
@@ -375,7 +380,7 @@ const rooms={
   ,
   greatHall:{
     name:"The Feline Palace — Great Hall",
-    desc:"The Great Hall glitters with scarlet velvet, black marble and unnecessary gold. The Scarlet Empress sits on a throne beneath a canopy. The Grand Mogul stands beside his enormous portrait. A ceremonial clock is stopped at 3:17. The Royal Observatory lies east.",
+    desc:"The Great Hall of the Feline Palace on Pussyworld glitters with scarlet velvet, black marble and unnecessary gold. The Scarlet Empress sits on a throne beneath a canopy. The Grand Mogul stands beside his enormous portrait. A ceremonial clock is stopped at 3:17. The Royal Observatory lies east.",
     exits:{
       south:"palaceGate",
       east:"royalObservatory"
@@ -395,7 +400,7 @@ const rooms={
   ,
   royalObservatory:{
     name:"The Royal Observatory",
-    desc:"A domed chamber contains a brass orrery with ROTATION, DECLINATION and PENUMBRA rings, a telescope with a cracked lens, a star chart and a cabinet of optical instruments. A replacement lens case rests inside the cabinet.",
+    desc:"The Royal Observatory on Pussyworld is a domed chamber containing a brass orrery with ROTATION, DECLINATION and PENUMBRA rings, a telescope with a cracked lens, a star chart and a cabinet of optical instruments. A replacement lens case rests inside the cabinet.",
     exits:{
       west:"greatHall"
     }
@@ -418,7 +423,7 @@ const rooms={
   ,
   boulevard:{
     name:"The Boulevard Prison",
-    desc:"The Boulevard is a prison at the end of the universe and the arse end of time, masquerading as an avenue of shuttered shops and extravagant cafés. A broken streetlamp flickers above a Resistance Contact. A municipal notice is pasted to a wall. A prison maintenance workshop lies north; the Number 22 waits south.",
+    desc:"The Boulevard is a prison at the end of the universe and the arse end of time, masquerading as an avenue of shuttered shops, boarded up buildings and never open cafés. A broken streetlamp flickers above a Resistance Contact. A municipal notice is pasted to a wall. A prison maintenance workshop lies north; the Number 22 waits south.",
     exits:{
       north:"workshop",south:"bus"
     }
@@ -451,7 +456,7 @@ const rooms={
       horizon:"The horizon is the edge of an unfinished thought.",
       structure:"The structure resembles a palace, a sundial and a vast cat's eye. The preserved afternoon shimmers inside it.",
       stars:"The stars form a clock whose hands point to 3:17.",
-      afternoon:"An entire afternoon held in suspension: warm sunlight, unfinished conversations and every unmade cup of tea in Pussyworld."
+      afternoon:"An entire afternoon held in suspension: warm sunlight, unfinished conversations and every unmade cup of tea on the Clockworks."
     }
   }
 }
@@ -618,6 +623,7 @@ function updateStatus(){
 }
 function describe(){
   say(rooms[state.location].name.toUpperCase());
+  if(state.location==="bus")say("Current landing: "+(state.flags.busDestination==="pussyworld"?"Pussyworld":"the Clockworks")+". DRIVE TO PUSSYWORLD or DRIVE TO CLOCKWORKS to change worlds; GO NORTH to disembark.");
   say(rooms[state.location].desc);
   if(state.placements[state.location]?.length)say("On the ground: "+state.placements[state.location].map(display).join(", ")+".");
   say("Exits: "+Object.keys(rooms[state.location].exits).join(", ")+".");
@@ -680,7 +686,7 @@ function examine(s){
 }
 function move(d){
   if(state.location==="square"&&d==="east"&&!state.flags.identityKnown){say(state.flags.passIssued?"The attendant stops you. Give me your pass to scan it.":"The attendant bars the gate. An issued and scanned pass is required.");return;}
-  const dest=rooms[state.location].exits[d];
+  const dest=(state.location==="bus"&&d==="north"&&state.flags.busDestination==="pussyworld")?"pussyworld":rooms[state.location].exits[d];
   if(!dest){
     say("You can't go that way.");
     return;
@@ -1049,7 +1055,7 @@ function talk(s){
   l=state.location;
   if(l==="bus"&&/iris|wildthyme/.test(t)){
     state.flags.metIris=true;
-    say("Iris: Hello, "+state.player+", darling. We're on Pussyworld, where time is a privilege and punctuality is a capital offence. Do try not to get us arrested before lunch.");
+    say("Iris: Hello, "+state.player+", darling. We're on the Clockworks, darling. I ran away from this place many regenerations ago. Its Lords and Ladies still think they own time, and I still disagree. Do try not to get us arrested before lunch.");
     return;
   }
   if(l==="bus"&&/panda/.test(t)){
@@ -1081,7 +1087,7 @@ function talk(s){
   if(l==="greatHall"&&/empress/.test(t)){
     if(has("dossier")){
       state.flags.truthKnown=true;
-      say("Scarlet Empress: So you have read the dossier. The afternoon was preserved, not destroyed. The Directorate wanted my secret to keep its power forever. Find the last light at the Observatory, darling.");
+      say("Scarlet Empress: So you have read the dossier. The afternoon was preserved, not destroyed. The Directorate on Pussyworld wanted my secret to keep its power forever, and its agents interfered with the Clockworks. Find the last light at the Observatory, darling.");
     }
     else say("Scarlet Empress: You arrive with questions, darling, but no evidence. Bring me something more substantial than curiosity.");
     return;
@@ -1106,7 +1112,7 @@ function hint(){
   if(l==="square"&&!state.flags.passIssued)a=["The attendant seems very particular about identification. What could establish your civic details?","Perhaps something among Iris's possessions could tell the attendant precisely who you are.","Examine the handbag's contents. SHOW FILOFAX TO ATTENDANT will establish your identity."];
   else if(l==="square")a=["The gate is still closed, although the attendant has just issued your pass.","The attendant must scan your pass before allowing you through the gate.","GIVE PASS TO ATTENDANT, then GO EAST."];
   else a=({
-    bus:["Iris travels with more luggage than seems plausible.","Examine the luggage rack and the handbag resting on it.","TAKE HANDBAG; examine each of its contents."],bazaar:["The crate's label mentions a verified weight.","The blue ceramic jams the scales; the brass counterweight belongs in the mechanism.","TAKE COUNTERWEIGHT; USE COUNTERWEIGHT ON SCALES; OPEN CRATE; TAKE SEAL. Examine the clockwork cat for its pivot pin."],ministry:["The form asks for identity, a reference and authentication. Also inspect the clock.","Register your pass; examine the blotter for 22-B. The clock has a vacant pivot. Perhaps a metalworker could adjust a substitute part.","TALK TO CLERK; TAKE FORM; READ BLOTTER; FILL FORM; USE SEAL ON WRIT. The toy pin needs filing before it can repair the clock."],archiveDoor:["The door has several safeguards, not just a key.","Read the memo; restore the Ministry clock and present an authenticated writ and genuine seal.","USE WRIT ON SLOT; USE SEAL ON READER; PRESS MINUTE, PRESS HOUR and PRESS WITNESS; then GO NORTH."],archive:["The indexing machine controls the restricted cabinet.","All three signals must be lit before the release lever works.","PULL LEVER, then TAKE DOSSIER."],palaceGate:["The gate's recess resembles something from the Bazaar.","The guard requires the genuine Directorate insignia.","Carry the Wax Directorate Seal and GO NORTH."],greatHall:["The rulers know more than they are saying.","Evidence from the Archive will make their conversation less evasive.","Take the dossier, then TALK TO EMPRESS or TALK TO MOGUL."],royalObservatory:["The last light and the orrery matter. Examine the cabinet.","Repair the telescope with the 40 mm lens; consult the dossier and Palace testimony.","TAKE LENS; USE LENS ON TELESCOPE; PUSH RINGS after discussing the dossier with a ruler."],boulevard:["Someone under the broken lamp knows the Bazaar.","Speak to the Resistance Contact about the seal.","TALK TO CONTACT, then investigate the MUNICIPAL SPOONS crate."],hyspero:["The missing afternoon is here, but it needs a decision.","Examine the preserved structure and the afternoon itself.","The afternoon is released by arriving with the correct coordinates; the ending describes the restoration."]
+    bus:["Iris travels with more luggage than seems plausible.","Examine the luggage rack and the handbag resting on it.","TAKE HANDBAG; examine each of its contents."],bazaar:["The crate's label mentions a verified weight.","The blue ceramic jams the scales; the brass counterweight belongs in the mechanism.","TAKE COUNTERWEIGHT; USE COUNTERWEIGHT ON SCALES; OPEN CRATE; TAKE SEAL. Examine the clockwork cat for its pivot pin."],ministry:["The form asks for identity, a reference and authentication. Also inspect the clock.","Register your pass; examine the blotter for 22-B. The clock has a vacant pivot. Perhaps a metalworker could adjust a substitute part.","TALK TO CLERK; TAKE FORM; READ BLOTTER; FILL FORM; USE SEAL ON WRIT. The toy pin needs filing before it can repair the clock."],archiveDoor:["The door has several safeguards, not just a key.","Read the memo; restore the Ministry clock and present an authenticated writ and genuine seal.","USE WRIT ON SLOT; USE SEAL ON READER; PRESS MINUTE, PRESS HOUR and PRESS WITNESS; then GO NORTH."],archive:["The indexing machine controls the restricted cabinet.","All three signals must be lit before the release lever works.","PULL LEVER, then TAKE DOSSIER."],palaceGate:["The gate's recess matches the seal from the Clockworks Bazaar.","The guard requires the genuine Directorate insignia.","Carry the Wax Directorate Seal, DRIVE TO PUSSYWORLD aboard the bus, then GO NORTH to the palace."],greatHall:["The rulers know more than they are saying.","Evidence from the Archive will make their conversation less evasive.","Take the dossier, then TALK TO EMPRESS or TALK TO MOGUL."],royalObservatory:["The last light and the orrery matter. Examine the cabinet.","Repair the telescope with the 40 mm lens; consult the dossier and Palace testimony.","TAKE LENS; USE LENS ON TELESCOPE; PUSH RINGS after discussing the dossier with a ruler."],boulevard:["Someone under the broken lamp knows the Bazaar.","Speak to the Resistance Contact about the seal.","TALK TO CONTACT, then investigate the MUNICIPAL SPOONS crate."],hyspero:["The missing afternoon is here, but it needs a decision.","Examine the preserved structure and the afternoon itself.","The afternoon is released by arriving with the correct coordinates; the ending describes the restoration."]
   }
   )[l]||["Examine everything.","Talk to the people nearby.","Try sensible combinations of objects and mechanisms."];
   const key="hint_"+l+(l==="square"?(state.flags.passIssued?"_registered":"_identity"):"");
@@ -1115,7 +1121,7 @@ function hint(){
   say("HINT: "+a[Math.min(n,2)]);
 }
 function help(){
-  say("COMMANDS\nLOOK; EXAMINE / EXAM / LOOK AT / X; READ; TAKE / GET; OPEN; TALK TO; SHOW ITEM TO PERSON; GIVE ITEM TO PERSON; DROP ITEM; FILE PIN; FILL FORM; CLEAR; USE ITEM ON OBJECT; PUT / PLACE ITEM ON OR IN OBJECT; PRESS; PUSH; PULL; GO NORTH/SOUTH/EAST/WEST; INVENTORY; HINT; SAVE; RESTORE.\nShort directions N, S, E, W work. Examine objects before experimenting. HINT offers three progressively stronger clues.");
+  say("COMMANDS\nLOOK; EXAMINE / EXAM / LOOK AT / X; READ; TAKE / GET; OPEN; TALK TO; SHOW ITEM TO PERSON; GIVE ITEM TO PERSON; DROP ITEM; FILE PIN; FILL FORM; CLEAR; USE ITEM ON OBJECT; PUT / PLACE ITEM ON OR IN OBJECT; PRESS; PUSH; PULL; GO NORTH/SOUTH/EAST/WEST; INVENTORY; HINT; SAVE; RESTORE.\nShort directions N, S, E, W work. Aboard the Number 22, try DRIVE TO CLOCKWORKS, DRIVE TO PUSSYWORLD or DRIVE TO BOULEVARD. Examine objects before experimenting. HINT offers three progressively stronger clues.");
 }
 // -----------------------------------------------------------------------------
 // 14. Save and restore using browser localStorage
@@ -1269,13 +1275,15 @@ function command(raw){
       say("You need to be aboard the Number 22 before driving it.");
       return;
     }
+    if(m[1].includes("pussyworld")){state.flags.busDestination="pussyworld";say("Iris: Pussyworld it is, darling. We have arrived. GO NORTH to disembark.");return;}
+    if(m[1].includes("clockworks")){state.flags.busDestination="clockworks";say("Iris: Back to the Clockworks, darling. They still haven't learnt to loosen up. GO NORTH to disembark.");return;}
     if(m[1].includes("boulevard")){state.location="boulevard";describe();updateStatus();return;}
     if(m[1].includes("hyspero")){
       if(state.flags.coordinates){
         state.location="hyspero";
         state.flags.ending=true;
         describe();
-        say("The preserved afternoon releases itself into the universe. Across Pussyworld, every clock moves beyond 3:17. The Directorate's dream of eternal power dissolves with the spell. Iris smiles: 'There you are, darling. Time belongs to everyone again.' Panda pours a celebratory gin and offers a withering critique of the Grand Mogul's taste in immortality. THE END.");
+        say("The preserved afternoon releases itself into the universe. Across the Clockworks, every clock moves beyond 3:17. The Feline Directorate's scheme to preserve its power dissolves with the spell. Iris smiles: 'There you are, darling. Time belongs to everyone again.' Panda pours a celebratory gin and offers a withering critique of the Grand Mogul's taste in immortality. THE END.");
         updateStatus();
       }
       else say("Iris: I can drive us anywhere, darling, but I need coordinates. The bus is not a divining rod.");
