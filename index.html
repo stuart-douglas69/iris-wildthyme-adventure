@@ -80,7 +80,7 @@ input {
 <header class="masthead">
   <h1>IRIS WILDTHYME</h1>
   <p>THE PARADOX OF THE MISSING AFTERNOON</p>
-  <p>VERSION 1.2 - THE CATS OF PUSSYWORLD</p>
+  <p>VERSION 1.2 * THE CATS OF PUSSYWORLD</p>
 </header>
 
 <section id="opening" class="panel opening">
@@ -176,7 +176,7 @@ const rooms = {
   },
   ministry:{
     name:'Ministry of Transtemporal Affairs',
-    desc:'A severe building of black stone and polished brass. The reception hall smells of floor wax and institutional fear. A reception desk is guarded by a clerk with immaculate whiskers. Beyond it, a lift is marked ARCHIVE – AUTHORISED PERSONNEL ONLY.',
+    desc:'A severe building of black stone and polished brass. The reception hall smells of floor wax and institutional fear. The reception desk is guarded by a clerk with immaculate whiskers. Beyond it, a lift is marked ARCHIVE – AUTHORISED PERSONNEL ONLY.',
     exits:{west:'square',north:'archiveDoor'},
     objects:['reception desk','directory','lift'],
     people:['Ministry Clerk']
@@ -504,6 +504,11 @@ function useItem(item,target='') {
   }
 
   if(x.includes('pass')) {
+    if(!has('pass')) {
+      print('You cannot use a Civic Identity Pass that you do not possess.','warning');
+      return;
+    }
+
     if(state.location==='ministry'||state.location==='archiveDoor') {
       say('Ministry Clerk','Civic Identity Pass confirmed. Now, the access writ.');
       state.flags.permit=true;
@@ -515,12 +520,17 @@ function useItem(item,target='') {
   }
 
   if(x.includes('writ')||x.includes('permit')) {
+    if(!has('permit')) {
+      print('You cannot use a Ministry Access Writ that you do not possess.','warning');
+      return;
+    }
+
     if(state.location==='archiveDoor'||state.location==='ministry') {
       if(has('seal')) {
         state.flags.archiveOpen=true;
         print('The writ is accepted. The Directorate seal completes the authorisation. The archive door opens with a sigh of expensive hydraulics.');
       } else {
-        print('The panel accepts the writ but requires an official Directorate seal as well.');
+        print('The panel accepts the writ but requires an official Directorate seal as well.','warning');
       }
     } else {
       print('The writ has no useful application here.');
@@ -529,6 +539,11 @@ function useItem(item,target='') {
   }
 
   if(x.includes('seal')) {
+    if(!has('seal')) {
+      print('You do not have a Wax Directorate Seal. You cannot use one you do not possess.','warning');
+      return;
+    }
+
     if(state.location==='palaceGate') {
       state.flags.palaceAccess=true;
       print('The guard recognises the seal and opens the palace gate.');
@@ -537,7 +552,7 @@ function useItem(item,target='') {
         state.flags.archiveOpen=true;
         print('The seal completes the security sequence. The Transtemporal Archive opens.');
       } else {
-        print('The panel needs a Ministry Access Writ as well.');
+        print('The panel needs a Ministry Access Writ as well.','warning');
       }
     } else {
       print('The seal is genuine, but this is not the place to use it.');
