@@ -678,7 +678,7 @@ function examine(s){
   say("You don't see "+s+" here, darling. Try LOOK first.");
 }
 function move(d){
-  if(state.location==="kiosk"&&d==="east"&&!state.flags.identityKnown){say(state.flags.passIssued?"The attendant stops you. Give me your pass to scan it.":"The attendant bars the gate. An issued and scanned pass is required.");return;}
+  if(state.location==="kiosk"&&d==="east"&&!state.flags.identityKnown){say(state.flags.passIssued?"The attendant stops you. He says 'Here, where do you think you're going? You need a pass to go through here.":"The attendant bars the gate. An issued and scanned pass is required.");return;}
   const dest=(state.location==="bus"&&d==="north"&&state.flags.busDestination==="pussyworld")?"pussyworld":rooms[state.location].exits[d];
   if(!dest){
     say("You can't go that way.");
