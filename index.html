@@ -89,9 +89,11 @@ input:focus-visible{
   overflow-wrap:anywhere;
   padding:6px 4px
 }
-.line{
-  margin:0 0 .8rem
-}
+  .line{
+    margin:0 0 1rem
+  }
+  .room-heading{color:var(--bright);font-weight:bold;letter-spacing:.04em;margin-top:1.4rem}
+  .exits{margin-top:1.25rem;color:var(--dim)}
 .command{
   color:var(--bright)
 }
@@ -168,7 +170,7 @@ input:focus-visible{
 </head>
 <body>
 <div class="shell">
-<header class="masthead"><h1>IRIS WILDTHYME</h1><p>THE PARADOX OF THE MISSING AFTERNOON — v1.3.6</p></header>
+<header class="masthead"><h1>IRIS WILDTHYME</h1><p>THE PARADOX OF THE MISSING AFTERNOON — v1.3.7</p></header>
 
 
 <section id="startPanel" class="panel"><form id="startForm"><label for="playerName">What's your name, lovey?</label><input id="playerName" type="text" maxlength="32" autocomplete="nickname" required placeholder="Your name"><button type="submit">START ADVENTURE</button><p id="startError" role="alert"></p></form></section>
@@ -182,10 +184,10 @@ input:focus-visible{
 "use strict";
 // -----------------------------------------------------------------------------
 // 1. Persistent state and DOM helpers
-// v1.3.6 uses a separate save key so older puzzle states cannot bypass new dependencies.
+// v1.3.7 uses a separate save key so older puzzle states cannot bypass new dependencies.
 // defaults() creates the starting location, empty inventory and puzzle flags.
 // -----------------------------------------------------------------------------
-const SAVE_KEY="SilverLevelTestProject_v136_save",
+const SAVE_KEY="SilverLevelTestProject_v137_save",
 $=id=>document.getElementById(id);
 const defaults=()=>({
   player:"traveller",location:"bus",inventory:[],flags:{
@@ -231,7 +233,7 @@ const rooms={
       clock:"The dashboard clock is stopped at precisely 3:17. Its minute hand trembles.",
       plaque:"The brass plaque certifies the bus as transtemporal. Someone has scratched beneath it: 'CERTIFICATION EXPIRES WHENEVER.'",
       windscreen:"Beyond the windscreen, the sky is the colour of an old bruise and has the vague shape of a municipal filing cabinet.",
-      iris:"Iris Wildthyme wears a hat apparently designed during a disagreement between two centuries.",
+      iris:"A delightful looking woman of indeterminate age and very determinate character, Iris looks rather like the TV Actress Katy Manning. She wears a hat apparently designed during a disagreement between two centuries above a slightly more sensible heeled boots, jeans and t-shirt ensemble.",hat:"Iris wears an extravagantly improbable hat, a millinery disagreement between two centuries that somehow suits her perfectly.",boots:"Iris wears well-travelled cowboy boots with sensible heels. They look ready to kick down a door or dance on a table.",jeans:"Her jeans are comfortably worn, practical for piloting a bus through time and space.","t shirt":"Her t-shirt proudly declares: Keep on Bussin'.",shirt:"Her t-shirt proudly declares: Keep on Bussin'.",
       panda:"Panda is a two-foot tall toy panda in a cravat and natty waistcoat. He looks like a minor royal enduring provincial transport.",
     cravat:"A silk cravat patterned with tiny martini glasses. Panda insists it is a priceless example of wearable criticism.",
       waistcoat:"Black. It goes with everything, Panda says.",
@@ -245,7 +247,7 @@ const rooms={
   ,
   square:{
     name:"Clockworks Central Square",
-    desc:"The Clockworks is Iris's home planet, inhabited by regenerating Lords and Ladies. A statue of a former Lord President stands beside a sundial whose two shadows disagree. A glass-fronted public noticeboard stands beside the sundial. Terrified townspeople race about the square, shouting over one another. The Bazaar is north, the public registration kiosk stands to the east, and the Number 22 waits south.",
+    desc:"The Clockworks is Iris's home planet, inhabited by regenerating Lords and Ladies. A statue of a former Lord President stands beside a sundial whose two shadows disagree. A glass-fronted public noticeboard stands beside the sundial. Terrified townspeople race about the square, shouting over one another. The Bazaar is north, a kiosk stands to the east, and the Number 22 waits south.",
     exits:{north:"bazaar",east:"kiosk",south:"bus"},
     objects:{statue:"A stern former Lord President raises one hand in authority. The inscription has been altered so often that nobody remembers whom the statue originally commemorated.",sundial:"The sundial casts two shadows, neither of which is willing to accept the other's authority.",noticeboard:"Official notices demand that all clocks be registered. A handwritten note asks why every clock stopped at 3:17.",board:"Official notices demand that all clocks be registered. A handwritten note asks why every clock stopped at 3:17.",paving:"The square's paving stones are engraved with dates that have not yet happened.",people:"Panicked citizens are running in all directions, trying to escape the impossible standstill.",crowd:"Terrified townspeople surge across the square, demanding to know what has happened to time.",citizens:"The Clockworks citizens are terrified by the stopped clocks."}
   },
@@ -273,7 +275,7 @@ const rooms={
     name:"The Bazaar",
     desc:"The Clockworks Bazaar is a narrow maze of stalls selling obsolete futures, counterfeit memories and household goods of uncertain provenance. A basket of discarded toys sits under a stall. The customs storehouse is east, while Central Square lies south.",
     exits:{south:"square",east:"customs"},
-    objects:{basket:"The basket holds three broken toys: a clockwork dancing cat, a tin astronaut and a wooden mechanical duck. All have seen better centuries.",stalls:"The stalls sell obsolete futures and household goods of dubious provenance.","discarded toys":"A basket of three broken toys. Examine the basket for details.","clockwork cat":"The cat's broken movement contains a removable brass pivot rod, slightly too wide for delicate machinery.","clockwork toy":"A battered clockwork dancing cat with a removable brass pivot rod.","tin astronaut":"A dented tin astronaut whose spring has snapped. Its helmet contains nothing useful except disappointment.",astronaut:"A tin astronaut with a snapped spring and an inflated opinion of the space programme.","wooden duck":"A wooden mechanical duck with one wheel missing. It quacks only in the subjunctive.",duck:"The wooden duck's beak opens but produces no sound. Panda considers it a major conceptual achievement.","pivot rod":"A slightly oversized brass pivot rod in the clockwork cat's movement."}
+    objects:{basket:"The basket holds three broken toys: a clockwork dancing cat, a tin astronaut and a wooden mechanical duck. All have seen better centuries.",stalls:"The stalls sell obsolete futures and household goods of dubious provenance.","discarded toys":"A basket of three broken toys. Examine the basket for details.","clockwork cat":"The cat's broken movement contains a removable brass pivot rod.","clockwork toy":"A battered clockwork dancing cat with a removable brass pivot rod.","tin astronaut":"A dented tin astronaut with a broken spring visible through a gap in its casing. Its helmet contains nothing useful except disappointment.",astronaut:"A tin astronaut with a snapped spring and an inflated opinion of the space programme.","wooden duck":"A wooden mechanical duck with one wheel missing. It quacks only in the subjunctive.",duck:"The wooden duck's beak opens but produces no sound. Panda considers it a major conceptual achievement.","pivot rod":"A brass pivot rod set into the clockwork cat's damaged mechanism.",spring:"A broken steel spring curls out of the tin astronaut. It looks unlikely to wind anything again."}
   },
   customs:{
     name:"Clockworks Customs Storehouse",
@@ -291,7 +293,7 @@ const rooms={
     objects:{
       desk:"The desk holds a guarded in-tray of application forms and an ink blotter. Speak to the clerk before taking a form.",
       "cd player":"A small, battered CD player, with one speaker held together by tape.",player:"A small, battered CD player with a temperamental mechanism.","in-tray":"A battered metal in-tray holds application forms, guarded by the clerk. A notice forbids unauthorised removal.",tray:"A battered metal in-tray holds application forms, guarded by the clerk. A notice forbids unauthorised removal.",
-      blotter:"An ink blotter dries wet writing. Its faint reversed impression reads MA-317, the Ministry departmental reference needed for the application form.",
+      blotter:"An ink blotter is attached to the desk by a little chain. It dries wet writing. Its faint reversed impression reads MA-317, the Ministry departmental reference needed for the application form.",
       noticeboard:"To enter the Transtemporal Archive: obtain an application form from the Ministry clerk, discover the departmental reference, complete the form and authenticate the resulting Transtemporal Archive Authorisation with a genuine Directorate seal. At the Archive Security Lobby, insert the authorisation into the document slot, present the seal to the reader and activate MINUTE, HOUR and WITNESS. A functioning Ministry clock is required for the time signals.",
       clock:"The wall clock is stopped at 3:17. A narrow pivot hole in its escapement is empty. The missing component might be replaceable.",
       form:"APPLICATION FOR TEMPORARY ACCESS TO HISTORICAL RECORDS. Blank fields: IDENTITY, DEPARTMENTAL REFERENCE and AUTHENTICATION. Incomplete forms are returned regardless of mortality.",
@@ -465,7 +467,7 @@ const itemNames={
   lens:"Replacement Telescope Lens",
   memo:"Maintenance Memo",
   form:"Access Application Form",
-  spoon:"Municipal Spoon",
+  spoon:"Municipal Spoon", spring:"Broken Toy Spring",
   dossier:"Scarlet Empress's Dossier"
 }
 ;
@@ -500,7 +502,7 @@ const itemAliases={
   "brass weight":"weight",
   "brass escapement pin":"pin",
   "escapement pin":"pin",
-  "brass pin":"pin","toy pin":"pin","toy brass pin":"pin","pivot rod":"pin","brass pivot rod":"pin","filed pin":"pin","filed brass pin":"pin","metal file":"file",
+  "brass pin":"pin","toy pin":"pin","toy brass pin":"pin","pivot rod":"pin","brass pivot rod":"pin", "rod":"pin", "brass rod":"pin","filed pin":"pin","filed brass pin":"pin","metal file":"file",
   "replacement telescope lens":"lens",
   "replacement lens":"lens",
   "40mm lens":"lens",
@@ -508,7 +510,7 @@ const itemAliases={
   "maintenance memo":"memo",
   "access application form":"form",
   "application form":"form",
-  "municipal spoon":"spoon",
+  "municipal spoon":"spoon", "broken spring":"spring", "astronaut spring":"spring",
   "scarlet empress dossier":"dossier",
   "empress dossier":"dossier",
   "dossier":"dossier"
@@ -559,7 +561,7 @@ const objectAliases={
   "release lever":"lever",
   "maintenance note":"memo",
   "application":"form",
-  "handbag clasp":"handbag",
+  "handbag clasp":"handbag", "cowboy boots":"boots", "iris hat":"hat", "iris boots":"boots", "iris jeans":"jeans", "t-shirt":"t shirt", "tee shirt":"t shirt", "tee":"t shirt", "iris t shirt":"t shirt",
   "access pass":"pass"
 }
 ;
@@ -580,12 +582,13 @@ function keyOf(s){
 // 5. Terminal transcript, inventory and room presentation
 // textContent is used for player input and dialogue to avoid HTML injection.
 // -----------------------------------------------------------------------------
+let presentingRoom=false;
 function out(text,cls=""){
   const p=document.createElement("p");
   p.className="line "+cls;
   p.textContent=text;
   $("transcript").appendChild(p);
-  $("transcript").scrollTop=$("transcript").scrollHeight;
+  if(!presentingRoom)$("transcript").scrollTop=$("transcript").scrollHeight;
 }
 const say=out,
 has=i=>state.inventory.includes(i);
@@ -607,12 +610,33 @@ function updateStatus(){
   $("location").textContent="Location: "+rooms[state.location].name;
   $("inventoryStatus").textContent="Inventory: "+(state.inventory.length?state.inventory.map(display).join(", "):"empty");
 }
+// Room headings act as scroll anchors. Old transcript nodes remain in the DOM,
+// so the player can scroll upwards through previous locations and commands.
 function describe(){
-  say(rooms[state.location].name.toUpperCase());
+  presentingRoom=true;
+  const log=$("transcript"),room=rooms[state.location];
+  const heading=document.createElement("p");
+  heading.className="line room-heading";
+  heading.textContent=room.name.toUpperCase();
+  log.appendChild(heading);
   if(state.location==="bus")say("Current landing: "+(state.flags.busDestination==="pussyworld"?"Pussyworld":"the Clockworks")+". DRIVE TO PUSSYWORLD or DRIVE TO CLOCKWORKS to change worlds; GO NORTH to disembark.");
-  say(rooms[state.location].desc);
+  // Split room prose at sensible sentence boundaries, retaining authored paragraph breaks.
+  const paragraphs=room.desc.split(/\n\s*\n/).flatMap(p=>{
+    const sentences=p.match(/[^.!?]+[.!?]+(?:[\"']|$)?|[^.!?]+$/g)||[p];
+    const chunks=[];
+    for(let i=0;i<sentences.length;i+=2)chunks.push(sentences.slice(i,i+2).join(" ").trim());
+    return chunks;
+  });
+  for(const paragraph of paragraphs)if(paragraph)say(paragraph);
   if(state.placements[state.location]?.length)say("On the ground: "+state.placements[state.location].map(display).join(", ")+".");
-  say("Exits: "+Object.keys(rooms[state.location].exits).join(", ")+".");
+  if(state.location==="square"&&state.flags.squareArrivalMessage){
+    say(state.flags.squareArrivalMessage);state.flags.squareArrivalMessage="";
+  }
+  // The exits are always the final line of the location presentation.
+  say("Exits: "+(Object.keys(room.exits).join(", ")||"none")+".","exits");
+  presentingRoom=false;
+  // Show the fresh location at the top without discarding scrollback.
+  log.scrollTop=Math.max(0,heading.offsetTop-log.offsetTop);
 }
 // -----------------------------------------------------------------------------
 // 6. Inventory descriptions
@@ -620,7 +644,7 @@ function describe(){
 // -----------------------------------------------------------------------------
 function itemDescription(i){
   return ({
-    handbag:"The handbag is dimensionally transcendental. Its interior seems larger than the bus, which may explain the slight draught. It originally contained a Filofax, a Burt Reynolds photograph, a pink pen, a CD and foreign coins.",filofax:state.flags.filofaxSpent?"An ordinary Filofax now, its psychic talent expended. It contains Iris's handwritten cocktail recipes, telephone numbers for 1970s American television stars and an alarming recipe for gin with custard.":"A slightly battered Psychic Filofax with gilt corners. Its pages seem to rearrange themselves when you look away. Between cocktail recipes and telephone numbers, a blank page waits expectantly.",photo:"A well-thumbed photograph of Burt Reynolds reclining nude on a bearskin rug, from his 1972 Cosmopolitan centrefold. Iris claims to keep it for academic reasons.",pen:"A Pink Gonk ballpoint pen, topped by a fuzzy pink creature with an expression of cheerful idiocy. It writes in violet ink and occasionally underlines the wrong word.",cd:"A CD copy of Pet Sounds by The Beach Boys. Its sleeve has been annotated by Panda: 'An influential work, though lacking sufficient gin.'",coins:"A small assortment of foreign coins: francs, pesetas, drachmas and one currency that appears to have been discontinued before it was invented.",pass:"The Admin Section Access Pass bears the name "+state.player+" and authorises entry to the Clockworks administrative district once scanned by the kiosk attendant.",writ:"The Transtemporal Archive Authorisation grants access to restricted historical records. It lists "+state.player+" and departmental reference MA-317. Authentication: "+(state.flags.permitStamped?"genuine Directorate wax seal affixed.":"still required."),seal:"The authentic Wax Directorate Seal bears a crowned cat and a tiny crescent notch.",weight:"A tarnished brass counterweight with a groove to fit the Bazaar scales.",pin:state.flags.pinFiled?"The toy pivot rod has been carefully filed down to a narrower diameter. Its surface is freshly scored and smooth enough to fit a small escapement.":"A brass pivot rod salvaged from a broken clockwork cat. It looks useful but is rather thick for delicate mechanisms.",lens:"A 40 mm replacement telescope lens, wrapped in tissue.",memo:"Maintenance memo: a true minute, a registered hour and a witness mark are required to release the Archive dossier.",form:"An access application with identity, departmental reference and authentication fields. The blotter may supply the missing reference.",file:"A coarse metal file with a wooden handle, used for shaping prison cell lock fittings.",spoon:"A municipal spoon, stamped with a serial number. Its curvature has been approved by committee.",dossier:"The Empress dossier reveals the Directorate tried to preserve its rule by imprisoning an afternoon at Hyspero. The Observatory's last-light alignment is ROTATION, DECLINATION, PENUMBRA; the restored lens reveals the calibration. The afternoon must be released, not destroyed."
+    handbag:"The handbag is dimensionally transcendental. Its interior seems larger than the bus, which may explain the slight draught. It originally contained a Filofax, a Burt Reynolds photograph, a pink pen, a CD and foreign coins.",filofax:state.flags.filofaxSpent?"An ordinary Filofax now, its psychic talent expended. It contains Iris's handwritten cocktail recipes, telephone numbers for 1970s American television stars and an alarming recipe for gin with custard.":"A slightly battered Psychic Filofax with gilt corners. Its pages seem to rearrange themselves when you look away. Between cocktail recipes and telephone numbers, a blank page waits expectantly.",photo:"A well-thumbed photograph of Burt Reynolds reclining nude on a bearskin rug, from his 1972 Cosmopolitan centrefold. Iris claims to keep it for academic reasons.",pen:"A Pink Gonk ballpoint pen, topped by a fuzzy pink creature with an expression of cheerful idiocy. It writes in violet ink and occasionally underlines the wrong word.",cd:"A CD copy of Pet Sounds by The Beach Boys. Its sleeve has been annotated by Panda: 'An influential work, though lacking sufficient gin.'",coins:"A small assortment of foreign coins: francs, pesetas, drachmas and one currency that appears to have been discontinued before it was invented.",pass:"The Admin Section Access Pass bears the name "+state.player+" and authorises entry to the Clockworks administrative district once scanned by the kiosk attendant.",writ:"The Transtemporal Archive Authorisation grants access to restricted historical records. It lists "+state.player+" and departmental reference MA-317. Authentication: "+(state.flags.permitStamped?"genuine Directorate wax seal affixed.":"still required."),seal:"The authentic Wax Directorate Seal bears a crowned cat and a tiny crescent notch.",weight:"A tarnished brass counterweight with a groove to fit the Bazaar scales.",pin:state.flags.pinFiled?"The toy pivot rod has been carefully filed down to a narrower diameter. Its surface is freshly scored and smooth enough to fit a small escapement.":"A brass pivot rod salvaged from a broken clockwork cat. Its ends are polished from years of turning inside the toy.",lens:"A 40 mm replacement telescope lens, wrapped in tissue.",memo:"Maintenance memo: a true minute, a registered hour and a witness mark are required to release the Archive dossier.",form:"An access application with identity, departmental reference and authentication fields. The blotter may supply the missing reference.",file:"A coarse metal file with a wooden handle, used for shaping prison cell lock fittings.",spoon:"A municipal spoon, stamped with a serial number. Its curvature has been approved by committee.",spring:"A broken spring from the tin astronaut. It has lost its tension and seems of little practical use.",dossier:"The Empress dossier reveals the Directorate tried to preserve its rule by imprisoning an afternoon at Hyspero. The Observatory's last-light alignment is ROTATION, DECLINATION, PENUMBRA; the restored lens reveals the calibration. The afternoon must be released, not destroyed."
   }
   )[i]||"An object of uncertain significance.";
 }
@@ -640,6 +664,8 @@ function examine(s){
   // Nested discovery: basket first, clockwork cat second, pivot rod third.
   if(state.location==="bazaar"){
     if(k==="basket")state.flags.basketExamined=true;
+    if((k==="tin astronaut"||k==="astronaut")&&state.flags.basketExamined)state.flags.astronautExamined=true;
+    if(k==="spring"&&!state.flags.astronautExamined){say("You have not discovered any spring. Examine the discarded toys first.");return;}
     if(["clockwork cat","clockwork toy","tin astronaut","astronaut","wooden duck","duck"].includes(k)&&!state.flags.basketExamined){say("You see a basket of discarded toys, but have not examined its contents yet.");return;}
     if(["clockwork cat","clockwork toy"].includes(k))state.flags.catExamined=true;
     if((k==="pivot rod"||k==="pin")&&!state.flags.catExamined){say("You have not noticed any such rod. Perhaps examine the toys more closely.");return;}
@@ -705,11 +731,14 @@ function move(d){
   const returning=dest==="square"&&state.flags.squareVisited;
   state.location=dest;
   state.moves++;
-  describe();
   if(dest==="square"){
-    if(!state.flags.squareVisited){state.flags.squareVisited=true;say("Iris, Panda and you step off the bus and are immediately surrounded by people running about in terror.");}
-    else if(returning&&!state.flags.panicExplained){say("Iris stops a panicking citizen and asks what's wrong.");revealPanic();}
+    if(!state.flags.squareVisited){state.flags.squareVisited=true;state.flags.squareArrivalMessage="Iris, Panda and you step off the bus and are immediately surrounded by people running about in terror.";}
+    else if(returning&&!state.flags.panicExplained){
+      state.flags.panicExplained=true;
+      state.flags.squareArrivalMessage="Iris stops a panicking citizen and asks what's wrong. The citizen cries: 'Time has stopped dead on the Clockworks!' Iris: All the clocks stopped at 3:17, chuck. That's not natural, even round here. And if anyone knows who's been fiddling with time, it'll be those miserable old paper-pushers at the Ministry of Transtemporal Affairs. Mind you, getting a straight answer out of them is harder than getting Panda to buy a round.";
+    }
   }
+  describe();
   updateStatus();
 }
 // -----------------------------------------------------------------------------
@@ -721,6 +750,9 @@ function take(s){
   const k=keyOf(s),
   l=state.location;
   if(state.placements[l]?.includes(k)){state.placements[l]=state.placements[l].filter(x=>x!==k);give(k);return;}
+  if(k==="blotter"&&l==="ministry"){
+    say(state.flags.clerkDistracted?"It's attached to the desk with a little chain - trying to take it is bound to attract the clerk's attention.":"Clerk: Hey! You're not authorised to be touching Transtemporal Ministry property with your grubby little hands!");return;
+  }
   if(has(k)){
     say("You already have that, darling.");
     return;
@@ -747,6 +779,10 @@ function take(s){
     state.flags.sealFound=true;
     give("seal");
     return;
+  }
+  if(k==="spring"&&l==="bazaar"){
+    if(!state.flags.astronautExamined){say("You have not discovered a spring yet. Examine the tin astronaut first.");return;}
+    give("spring");return;
   }
   if(k==="pin"&&l==="bazaar"){
     if(!state.flags.catExamined){say("You cannot see any loose brass pin. Examine the basket and its toys first.");return;}
