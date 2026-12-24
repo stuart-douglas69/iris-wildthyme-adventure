@@ -221,7 +221,7 @@ const state=defaults();
 const rooms={
   bus:{
     name:"The Number 22",
-    desc:"The Number 22 is parked in a place that geography has politely declined to identify. Its dashboard clock reads 3:17 beneath a brass certification plaque. Iris Wildthyme occupies the driver's seat. Panda, a two-foot living panda toy in a cravat, sits beside her. A dimensionally transcendental handbag rests on the luggage rack above the seats. Beyond the windscreen, the sky has the colour of an old bruise.",
+    desc:"The Number 22 is parked in a place that geography has politely declined to identify. Its dashboard clock reads 3:17 beneath a brass certification plaque. Iris Wildthyme occupies the driver's seat. Panda, a two-foot living panda toy in a cravat, sits beside her. A dimensionally transcendental handbag rests on the luggage rack above the seats. Beyond the windscreen, the sky is the colour of an old bruise.",
     exits:{
       north:"square"
     }
@@ -232,9 +232,11 @@ const rooms={
       plaque:"The brass plaque certifies the bus as transtemporal. Someone has scratched beneath it: 'CERTIFICATION EXPIRES WHENEVER.'",
       windscreen:"Beyond the windscreen, the sky is the colour of an old bruise and has the vague shape of a municipal filing cabinet.",
       iris:"Iris Wildthyme wears a hat apparently designed during a disagreement between two centuries.",
-      panda:"Panda is a two-foot living panda in a cravat. He looks like a minor royal enduring provincial transport.",
+      panda:"Panda is a two-foot tall toy panda in a cravat and natty waistcoat. He looks like a minor royal enduring provincial transport.",
     cravat:"A silk cravat patterned with tiny martini glasses. Panda insists it is a priceless example of wearable criticism.",
-      handbag:"An outrageously capacious handbag with a clasp shaped like a tiny clock. Its lining seems to extend into another postcode. It is sitting on the luggage rack, and Iris seems to expect you to collect it.",
+      waistcoat:"Black. It goes with everything, Panda says.",
+      handbag:"An outrageously capacious handbag with a clasp shaped like a tiny clock. Its lining seems to extend into another postcode. It is sitting on the luggage rack.",
+      bag:"An outrageously capacious handbag with a clasp shaped like a tiny clock. Its lining seems to extend into another postcode. It is sitting on the luggage rack.",
       "luggage rack":"The luggage rack is almost empty, except for a handbag whose interior dimensions would make Euclid reach for a stiff drink.",
       rack: "The luggage rack is almost empty, except for a handbag whose interior dimensions would make Euclid reach for a stiff drink.",
       seats:"The bus seats are upholstered in a fabric that has survived several governments and one small apocalypse."
@@ -254,12 +256,12 @@ const rooms={
     objects:{kiosk:"A civic registration kiosk with a counter, map, pass scanner and attendant. The attendant must issue and then separately scan each pass.",sign:"IDENTITY REGISTRATION REQUIRED FOR CIVIC SERVICES.",attendant:"The attendant has ink-stained cuffs and a stamp poised over an immaculate register. Identification is required.",counter:"A barrier between the attendant and the public, much appreciated by both.",reader:"The attendant alone operates the pass scanner that controls the gate.",scanner:"The attendant alone operates the pass scanner that controls the gate.",map:"The map's YOU ARE HERE arrow points to yesterday.",fence:"The fence separates the public square from the civic offices.",gate:"The guarded gate opens only after an issued Civic Identity Pass has been scanned."}
   },
   // Future expansion: deliberately disconnected from the adventure map.
-  // No puzzles, objects or exits have been assigned to this placeholder.
+  // No puzzles or exits have been assigned to this placeholder.
   outskirts:{
-    name:"The Clockworks Outskirts",
+    name:"The Outskirts of Town",
     desc:"Beyond the Clockworks' grand civic districts lies a rougher quarter where the ordinary people who have served the Lords and Ladies for generations make their lives. Their labour keeps the great houses and institutions running, though the ruling classes seldom acknowledge it. Life here is less polished, less privileged and considerably more honest.",
     exits:{},
-    objects:{}
+    objects:{poster:"The poster has been faded by wind and rain, but it is still possible to make out the text 'Have you seen Little Cousin Eleanor?' above a grainy picture of a handsome man in a white shirt. Someone has scrawled 'The Faction ate him!' across the bottom of the poster."}
   },
   registryGate:{
     name:"Civic Registry Courtyard",
