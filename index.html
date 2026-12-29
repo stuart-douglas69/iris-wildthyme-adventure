@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Iris Wildthyme: The Adventure of the Paradoxically Missing Afternoon</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Iris Wildthyme: The Paradox of the Missing Afternoon</title>
 
 <!-- Visual theme: amber terminal, responsive layout and start form. -->
 <style>
@@ -170,13 +170,30 @@ input:focus-visible{
 </head>
 <body>
 <div class="shell">
-<header class="masthead"><h1>IRIS WILDTHYME</h1><p>THE PARADOX OF THE MISSING AFTERNOON — v1.3.8</p></header>
+<header class="masthead"><h1>IRIS WILDTHYME</h1><p>THE PARADOX OF THE MISSING AFTERNOON — v1.3.9</p></header>
 
 
 <section id="startPanel" class="panel"><form id="startForm"><label for="playerName">What's your name, lovey?</label><input id="playerName" type="text" maxlength="32" autocomplete="nickname" required placeholder="Your name"><button type="submit">START ADVENTURE</button><p id="startError" role="alert"></p></form></section>
 
 
 <section id="gamePanel" class="panel" hidden><div id="transcript" role="log" aria-live="polite" aria-relevant="additions"></div><div class="status"><span id="location">Location: The Number 22</span><span id="inventoryStatus">Inventory: empty</span></div><div class="inputrow"><input id="commandInput" autocomplete="off" aria-label="Enter a command" placeholder="What would you like to do?"><button type="button" id="enterButton">ENTER</button></div><div class="controls"><button type="button" data-command="LOOK">LOOK</button><button type="button" data-command="INVENTORY">INVENTORY</button><button type="button" data-command="HELP">HELP</button><button type="button" data-command="HINT">HINT</button><button type="button" data-command="SAVE">SAVE</button><button type="button" data-command="RESTORE">RESTORE</button></div></section>
+<!-- Developer testing controls are absent from normal play unless ?admin=1 is present. -->
+<section id="adminPanel" class="panel" hidden style="margin-top:14px">
+  <h2>ADMIN COMMAND TESTER</h2>
+  <p>One command per line. Use Run All or Step. Potential failures are flagged for review.</p>
+  <label for="adminCommands">Commands to execute</label>
+  <textarea id="adminCommands" rows="11" spellcheck="false" style="display:block;width:100%;background:#090704;color:#ffd27a;border:1px solid #704719;font:inherit;padding:.6rem"></textarea>
+  <div class="controls">
+    <button type="button" id="adminRun">Run All</button>
+    <button type="button" id="adminStep">Step</button>
+    <button type="button" id="adminStop">Stop</button>
+    <button type="button" id="adminReset">Reset Game</button>
+    <button type="button" id="adminExport">Export Log</button>
+  </div>
+  <label><input type="checkbox" id="adminStopOnError" checked> Stop on likely failure</label>
+  <p id="adminProgress" role="status"></p>
+  <pre id="adminResults" style="white-space:pre-wrap;max-height:300px;overflow:auto"></pre>
+</section>
 </div>
 
 <!-- Game logic: rooms, parser, inventory, puzzles, persistence and UI. -->
@@ -184,10 +201,10 @@ input:focus-visible{
 "use strict";
 // -----------------------------------------------------------------------------
 // 1. Persistent state and DOM helpers
-// v1.3.8 uses a separate save key so older puzzle states cannot bypass new dependencies.
+// v1.3.9 uses a separate save key so older puzzle states cannot bypass new dependencies.
 // defaults() creates the starting location, empty inventory and puzzle flags.
 // -----------------------------------------------------------------------------
-const SAVE_KEY="SilverLevelTestProject_v138_save",
+const SAVE_KEY="SilverLevelTestProject_v139_save",
 $=id=>document.getElementById(id);
 const defaults=()=>({
   player:"traveller",location:"bus",inventory:[],flags:{
@@ -296,7 +313,7 @@ const rooms={
       blotter:"An ink blotter is attached to the desk by a little chain. It dries wet writing. Its faint reversed impression reads MA-317, the Ministry departmental reference needed for the application form.",
       noticeboard:"TRANSTEMPORAL ARCHIVE — ACCESS REQUIREMENTS\n\nTo obtain authorisation:\n• Obtain an application form from the Ministry clerk.\n• Discover the departmental reference by examining the ink blotter.\n• Complete the application using a pen.\n• Authenticate the authorisation using a genuine Directorate seal.\n\nAt Archive Security Lobby:\n• Insert the authorisation into the document slot.\n• Present the seal to the reader.\n• Activate MINUTE, HOUR and WITNESS.\n\nThe Ministry clock must function to supply the required time signals.",
       clock:"The wall clock is stopped at 3:17. A narrow pivot hole in its escapement is empty. The missing component might be replaceable.",
-      form:"TRANSTEMPORAL ARCHIVE AUTHORISATION — APPLICATION\n\nRequired fields:\n• Applicant identity\n• Departmental reference: MA-317\n• Authentication by genuine Directorate seal\n\nThe application must be completed in ink. Incomplete forms are returned regardless of mortality.",
+      form:"TRANSTEMPORAL ARCHIVE AUTHORISATION — APPLICATION\n\nRequired fields:\n• Applicant identity\n• Departmental reference: __________\n• Authentication by genuine Directorate seal\n\nThe application must be completed in ink. Incomplete forms are returned regardless of mortality.",
       clerk:"The Ministry clerk controls the forms and has cultivated an expression of pre-emptive refusal.",
       "reception desk":"The desk holds an in-tray of forms and an ink blotter. The drawer is locked."
     }
@@ -644,7 +661,7 @@ function describe(){
 // -----------------------------------------------------------------------------
 function itemDescription(i){
   return ({
-    handbag:"The handbag is dimensionally transcendental. Its interior seems larger than the bus, which may explain the slight draught. It originally contained a Filofax, a Burt Reynolds photograph, a pink pen, a CD and foreign coins.",filofax:state.flags.filofaxSpent?"An ordinary Filofax now, its psychic talent expended. It contains Iris's handwritten cocktail recipes, telephone numbers for 1970s American television stars and an alarming recipe for gin with custard.":"A slightly battered Psychic Filofax with gilt corners. Its pages seem to rearrange themselves when you look away. Between cocktail recipes and telephone numbers, a blank page waits expectantly.",photo:"A well-thumbed photograph of Burt Reynolds reclining nude on a bearskin rug, from his 1972 Cosmopolitan centrefold. Iris claims to keep it for academic reasons.",pen:"A Pink Gonk ballpoint pen, topped by a fuzzy pink creature with an expression of cheerful idiocy. It writes in violet ink and occasionally underlines the wrong word.",cd:"A CD copy of Pet Sounds by The Beach Boys. Its sleeve has been annotated by Panda: 'An influential work, though lacking sufficient gin.'",coins:"A small assortment of foreign coins: francs, pesetas, drachmas and one currency that appears to have been discontinued before it was invented.",pass:"The Admin Section Access Pass bears the name "+state.player+" and authorises entry to the Clockworks administrative district once scanned by the kiosk attendant.",writ:"The Transtemporal Archive Authorisation grants access to restricted historical records. It lists "+state.player+" and departmental reference MA-317. Authentication: "+(state.flags.permitStamped?"genuine Directorate wax seal affixed.":"still required."),seal:"The authentic Wax Directorate Seal bears a crowned cat and a tiny crescent notch.",weight:"A tarnished brass counterweight with a groove to fit the Bazaar scales.",pin:state.flags.pinFiled?"The toy pivot rod has been carefully filed down to a narrower diameter. Its surface is freshly scored and smooth enough to fit a small escapement.":"A brass pivot rod salvaged from a broken clockwork cat. Its ends are polished from years of turning inside the toy.",lens:"A 40 mm replacement telescope lens, wrapped in tissue.",memo:"Maintenance memo: a true minute, a registered hour and a witness mark are required to release the Archive dossier.",form:"A Transtemporal Archive Authorisation application. Complete the applicant details and departmental reference MA-317 in ink, then have the document authenticated with a genuine Directorate seal.",file:"A coarse metal file with a wooden handle, used for shaping prison cell lock fittings.",spoon:"A municipal spoon, stamped with a serial number. Its curvature has been approved by committee.",spring:"A broken spring from the tin astronaut. It has lost its tension and seems of little practical use.",dossier:"The Empress dossier reveals the Directorate tried to preserve its rule by imprisoning an afternoon at Hyspero. The Observatory's last-light alignment is ROTATION, DECLINATION, PENUMBRA; the restored lens reveals the calibration. The afternoon must be released, not destroyed."
+    handbag:"The handbag is dimensionally transcendental. Its interior seems larger than the bus, which may explain the slight draught. It originally contained a Filofax, a Burt Reynolds photograph, a pink pen, a CD and foreign coins.",filofax:state.flags.filofaxSpent?"An ordinary Filofax now, its psychic talent expended. It contains Iris's handwritten cocktail recipes, telephone numbers for 1970s American television stars and an alarming recipe for gin with custard.":"A slightly battered Psychic Filofax with gilt corners. Its pages seem to rearrange themselves when you look away. Between cocktail recipes and telephone numbers, a blank page waits expectantly.",photo:"A well-thumbed photograph of Burt Reynolds reclining nude on a bearskin rug, from his 1972 Cosmopolitan centrefold. Iris claims to keep it for academic reasons.",pen:"A Pink Gonk ballpoint pen, topped by a fuzzy pink creature with an expression of cheerful idiocy. It writes in violet ink and occasionally underlines the wrong word.",cd:"A CD copy of Pet Sounds by The Beach Boys. Its sleeve has been annotated by Panda: 'An influential work, though lacking sufficient gin.'",coins:"A small assortment of foreign coins: francs, pesetas, drachmas and one currency that appears to have been discontinued before it was invented.",pass:"The Admin Section Access Pass bears the name "+state.player+" and authorises entry to the Clockworks administrative district once scanned by the kiosk attendant.",writ:"The Transtemporal Archive Authorisation grants access to restricted historical records. It lists "+state.player+" and departmental reference MA-317. Authentication: "+(state.flags.permitStamped?"genuine Directorate wax seal affixed.":"still required."),seal:"The authentic Wax Directorate Seal bears a crowned cat and a tiny crescent notch.",weight:"A tarnished brass counterweight with a groove to fit the Bazaar scales.",pin:state.flags.pinFiled?"The toy pivot rod has been carefully filed down to a narrower diameter. Its surface is freshly scored and smooth enough to fit a small escapement.":"A brass pivot rod salvaged from a broken clockwork cat. Its ends are polished from years of turning inside the toy.",lens:"A 40 mm replacement telescope lens, wrapped in tissue.",memo:"Maintenance memo: a true minute, a registered hour and a witness mark are required to release the Archive dossier.",form:"A Transtemporal Archive Authorisation application with a blank departmental reference field. You must discover the reference and use a pen to complete it before obtaining authentication with a genuine Directorate seal.",file:"A coarse metal file with a wooden handle, used for shaping prison cell lock fittings.",spoon:"A municipal spoon, stamped with a serial number. Its curvature has been approved by committee.",spring:"A broken spring from the tin astronaut. It has lost its tension and seems of little practical use.",dossier:"The Empress dossier reveals the Directorate tried to preserve its rule by imprisoning an afternoon at Hyspero. The Observatory's last-light alignment is ROTATION, DECLINATION, PENUMBRA; the restored lens reveals the calibration. The afternoon must be released, not destroyed."
   }
   )[i]||"An object of uncertain significance.";
 }
@@ -938,6 +955,8 @@ function giveTo(s,target){
   showItem(s,target);
 }
 function completeMinistryForm(){
+  // Only the Ministry clerk can issue the authorisation.
+  if(state.location!=="ministry"){say("The completed application must be submitted at the Ministry. Return to the clerk to obtain authorisation.");return;}
   if(!has("form")){say("You need an application form from the clerk before you can complete it.");return;}
   if(!state.flags.ministryReferenceFound){say("You do not yet know the departmental reference. Examine the Ministry ink blotter after distracting the clerk.");return;}
   if(!has("pen")){say("You need something to write with. The Ministry no longer supplies pens.");return;}
@@ -974,7 +993,7 @@ function useItem(s,target){
     say("The form needs to be completed in ink. Use Iris's Pink Gonk Ballpoint Pen on it once you know the departmental reference MA-317.");
     return;
   }
-  if(i==="pen"&&state.location==="ministry"&&/form|application|authorisation|authorisation form/.test(t)){
+  if(i==="pen"&&/form|application|authorisation|authorisation form/.test(t)){
     completeMinistryForm();
     return;
   }
@@ -1428,4 +1447,74 @@ document.querySelectorAll("[data-command]").forEach(b=>b.addEventListener("click
 }
 ));
 $("playerName").focus();
+
+// -----------------------------------------------------------------------------
+// 17. Optional admin command tester (not an authentication mechanism)
+// Enabled only when the page URL includes ?admin=1. Normal players do not see it.
+// Commands use the exact same parser and state as manual gameplay.
+// -----------------------------------------------------------------------------
+(function initialiseAdminTester(){
+  if(new URLSearchParams(window.location.search).get('admin')!=='1')return;
+  const panel=$('adminPanel'), area=$('adminCommands'), results=$('adminResults');
+  const progress=$('adminProgress');
+  panel.hidden=false;
+  let queue=[],index=0,stopRequested=false,running=false,records=[];
+  function prepare(){
+    const parsed=area.value.split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&!x.startsWith('#'));
+    if(JSON.stringify(parsed)!==JSON.stringify(queue)){
+      queue=parsed;index=0;records=[];results.textContent='';
+    }
+    return queue.length>0;
+  }
+  // Heuristic only. Narrative refusals and expected puzzle failures can be intentional.
+  function possibleFailure(text){
+    return /(?:you can't|you cannot|you don't|you do not|not authorised|not carrying|not yet|remains shut|refuses|doesn't|cannot|need to|need a|unknown|no useful|i don't understand|too wide|bars the gate|stops you)/i.test(text);
+  }
+  function runOne(){
+    if(index>=queue.length)return false;
+    const text=queue[index++];
+    const log=$('transcript');
+    const previous=log.children.length;
+    let exception='';
+    try{command(text);updateStatus();}catch(error){exception=String(error.message||error);}
+    const response=Array.from(log.children).slice(previous).map(p=>p.textContent).filter(x=>!x.startsWith('> ')).join(' | ');
+    const flagged=!!exception||( $('adminStopOnError').checked&&possibleFailure(response));
+    records.push((flagged?'[REVIEW] ':'')+index+'. '+text+'\n'+(exception||response)+'\nLocation: '+rooms[state.location].name);
+    results.textContent=records.join('\n\n');
+    progress.textContent=index+' / '+queue.length+(flagged?' | Paused for review':'');
+    if(flagged)stopRequested=true;
+    return !flagged;
+  }
+  $('adminRun').addEventListener('click',async()=>{
+    if(running||!prepare())return;
+    running=true;stopRequested=false;
+    while(index<queue.length&&!stopRequested){
+      runOne();
+      await new Promise(resolve=>setTimeout(resolve,0));
+    }
+    running=false;
+  });
+  $('adminStep').addEventListener('click',()=>{
+    if(running||!prepare())return;
+    stopRequested=false;runOne();
+  });
+  $('adminStop').addEventListener('click',()=>{
+    stopRequested=true;progress.textContent='Stopped after '+index+' / '+queue.length;
+  });
+  $('adminReset').addEventListener('click',()=>{
+    if(running){stopRequested=true;progress.textContent='Stopping. Press Reset again once stopped.';return;}
+    const name=state.player;
+    Object.assign(state,defaults());state.player=name;
+    $('startPanel').hidden=true;$('gamePanel').hidden=false;
+    $('transcript').replaceChildren();describe();updateStatus();
+    queue=[];index=0;records=[];results.textContent='';
+    progress.textContent='Fresh game ready.';
+  });
+  $('adminExport').addEventListener('click',()=>{
+    const blob=new Blob([records.join('\n\n')],{type:'text/plain;charset=utf-8'});
+    const url=URL.createObjectURL(blob),link=document.createElement('a');
+    link.href=url;link.download='Silver_Level_Test_Project_v1_3_9_test_log.txt';link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  });
+})();
 </script></body></html>
