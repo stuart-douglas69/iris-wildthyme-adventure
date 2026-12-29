@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Iris Wildthyme: The Paradox of the Missing Afternoon</title>
 
 <!-- Visual theme: amber terminal, responsive layout and start form. -->
@@ -170,7 +170,7 @@ input:focus-visible{
 </head>
 <body>
 <div class="shell">
-<header class="masthead"><h1>IRIS WILDTHYME</h1><p>THE PARADOX OF THE MISSING AFTERNOON — v1.3.9</p></header>
+<header class="masthead"><h1>IRIS WILDTHYME</h1><p>THE PARADOX OF THE MISSING AFTERNOON — v1.4.0</p></header>
 
 
 <section id="startPanel" class="panel"><form id="startForm"><label for="playerName">What's your name, lovey?</label><input id="playerName" type="text" maxlength="32" autocomplete="nickname" required placeholder="Your name"><button type="submit">START ADVENTURE</button><p id="startError" role="alert"></p></form></section>
@@ -201,7 +201,7 @@ input:focus-visible{
 "use strict";
 // -----------------------------------------------------------------------------
 // 1. Persistent state and DOM helpers
-// v1.3.9 uses a separate save key so older puzzle states cannot bypass new dependencies.
+// v1.4.0 uses a separate save key so older puzzle states cannot bypass new dependencies.
 // defaults() creates the starting location, empty inventory and puzzle flags.
 // -----------------------------------------------------------------------------
 const SAVE_KEY="SilverLevelTestProject_v139_save",
@@ -264,8 +264,8 @@ const rooms={
   ,
   square:{
     name:"Clockworks Central Square",
-    desc:"The Clockworks is Iris's home planet, inhabited by regenerating Lords and Ladies. A statue of a former Lord President stands beside a sundial whose two shadows disagree. A glass-fronted public noticeboard stands beside the sundial. Terrified townspeople race about the square, shouting over one another. The Bazaar is north, a kiosk stands to the east, and the Number 22 waits south.",
-    exits:{north:"bazaar",east:"kiosk",south:"bus"},
+    desc:"The Clockworks is Iris's home planet, inhabited by regenerating Lords and Ladies. A statue of a former Lord President stands beside a sundial whose two shadows disagree. A glass-fronted public noticeboard stands beside the sundial. Terrified townspeople race about the square, shouting over one another. The Bazaar is north, a kiosk stands to the east, the outskirts lie west, and the Number 22 waits south.",
+    exits:{north:"bazaar",east:"kiosk",south:"bus",west:"outskirts"},
     objects:{statue:"A stern former Lord President raises one hand in authority. The inscription has been altered so often that nobody remembers whom the statue originally commemorated.",sundial:"The sundial casts two shadows, neither of which is willing to accept the other's authority.",noticeboard:"Official notices demand that all clocks be registered. A handwritten note asks why every clock stopped at 3:17.",board:"Official notices demand that all clocks be registered. A handwritten note asks why every clock stopped at 3:17.",paving:"The square's paving stones are engraved with dates that have not yet happened.",people:"Panicked citizens are running in all directions, trying to escape the impossible standstill.",crowd:"Terrified townspeople surge across the square, demanding to know what has happened to time.",citizens:"The Clockworks citizens are terrified by the stopped clocks."}
   },
   kiosk:{
@@ -276,12 +276,8 @@ const rooms={
   },
   // Future expansion: deliberately disconnected from the adventure map.
   // No puzzles or exits have been assigned to this placeholder.
-  outskirts:{
-    name:"The Outskirts of Town",
-    desc:"Beyond the Clockworks' grand civic districts lies a rougher quarter where the ordinary people who have served the Lords and Ladies for generations make their lives. Their labour keeps the great houses and institutions running, though the ruling classes seldom acknowledge it. Life here is less polished, less privileged and considerably more honest.",
-    exits:{},
-    objects:{poster:"The poster has been faded by wind and rain, but it is still possible to make out the text 'Have you seen Little Cousin Eleanor?' above a grainy picture of a handsome man in a white shirt. Someone has scrawled 'The Faction ate him!' across the bottom of the poster."}
-  },
+  outskirts:{name:"Clockworks Outskirts",desc:"A far rougher area of town. Run-down buildings line the unpaved street. Most of the buildings are boarded up but one still stands open, with a sign above the door reading 'Repairs'. Central Square is east and the repair shop is north.",exits:{east:"square",north:"repairShop"},objects:{sign:"A sign reads Repairs."}},
+  repairShop:{name:"The Repair Shop",desc:"A cramped, cluttered shop, lined on each side by long shelves on which sit a variety of dust-covered objects of no particular interest. Behind a serving counter at the far end sits a hugely corpulent repairman, chewing on a pie and looking at you carefully.",exits:{south:"outskirts"},objects:{repairman:"A corpulent repairman chewing pie.",counter:"A serving counter.",shelves:"Dust-covered objects.",hammer:"A heavy hammer."}},
   registryGate:{
     name:"Admin Section Courtyard",
     desc:"Beyond the guarded gate is a courtyard of numbered paving stones and officiously clipped hedges. The Ministry stands east. The gate leads west to the Public Registration Kiosk.",
@@ -296,9 +292,9 @@ const rooms={
   },
   customs:{
     name:"Clockworks Customs Storehouse",
-    desc:"A customs storehouse smells of sealing wax, brass polish and confiscated lunches. A wooden crate marked MUNICIPAL SPOONS sits beside brass weighing scales and their counterweight. A sliver of blue ceramic jams the scales. A Directorate notice hangs above the crates. The customs seller watches from a desk; the Bazaar is west.",
+    desc:"A customs storehouse smells of sealing wax, brass polish and confiscated lunches. A wooden crate marked MUNICIPAL SPOONS sits beside brass weighing scales and their counterweight. Blue ceramic is wedged into the counterweight. A Directorate notice hangs above the crates. The customs seller watches from a desk; the Bazaar is west.",
     exits:{west:"bazaar"},
-    objects:{crate:"A stout wooden crate marked MUNICIPAL SPOONS bears an inventory label and a smudged wax impression. Its twine is secured pending weight verification.",label:"The label lists 144 municipal spoons and says their weight must be verified against the standard brass measure.",scales:"Two brass pans and a counterweight groove. Blue ceramic jams the mechanism. BALANCE BEFORE OPENING is scratched into the base.",counterweight:"A brass counterweight with a groove that fits the scales.","blue ceramic":"A fragment of a broken teacup wedged into the scales.","wax impression":"A blurred wax crest on the crate label, too indistinct to authenticate anything.","wax seal":"Only a smudged impression is visible on the crate label. The genuine seal is not yet visible.",notice:"The Directorate notice shows an official seal: a crowned cat with a crescent notch.",seller:"The customs seller looks like someone who charges customers for breathing.",desk:"A customs desk holding a ledger and a cup of very cold tea.",crates:"A row of impounded crates. The MUNICIPAL SPOONS crate has a weight-verification lock.",pouch:"A velvet pouch embroidered with a crowned cat, containing the genuine seal.","velvet pouch":"A velvet pouch embroidered with the Directorate crest, containing the genuine seal.",spoons:"Numbered municipal spoons, all approved by committee."}
+    objects:{crate:"A stout wooden crate marked MUNICIPAL SPOONS bears an inventory label and a smudged wax impression. Its twine is secured pending weight verification.",label:"The label lists 144 municipal spoons and says their weight must be verified against the standard brass measure.",scales:"Two brass pans and a counterweight groove. The counterweight is damaged by blue ceramic. BALANCE BEFORE OPENING is scratched into the base.",counterweight:"A broken brass counterweight containing blue ceramic.","blue ceramic":"A fragment of a broken teacup wedged into the scales.","wax impression":"A blurred wax crest on the crate label, too indistinct to authenticate anything.","wax seal":"Only a smudged impression is visible on the crate label. The genuine seal is not yet visible.",notice:"The Directorate notice shows an official seal: a crowned cat with a crescent notch.",seller:"The customs seller looks like someone who charges customers for breathing.",desk:"A customs desk holding a ledger and a cup of very cold tea.",crates:"A row of impounded crates. The MUNICIPAL SPOONS crate has a weight-verification lock.",pouch:"A velvet pouch embroidered with a crowned cat, containing the genuine seal.","velvet pouch":"A velvet pouch embroidered with the Directorate crest, containing the genuine seal.",spoons:"Numbered municipal spoons, all approved by committee."}
   },
   ministry:{
     name:"Ministry of Transtemporal Affairs",
@@ -610,6 +606,8 @@ function out(text,cls=""){
 const say=out,
 has=i=>state.inventory.includes(i);
 function display(i){
+if(i==="weight")return state.flags.counterweightRepaired?"Working Brass Counterweight":"Broken Brass Counterweight";
+
   return i==="filofax"&&state.flags.filofaxSpent?"Ordinary Filofax":i==="pin"&&state.flags.pinFiled?"Filed Brass Pin":itemNames[i]||i;
 }
 function give(i){
@@ -660,6 +658,8 @@ function describe(){
 // These descriptions are separate from room scenery descriptions.
 // -----------------------------------------------------------------------------
 function itemDescription(i){
+if(i==="weight")return state.flags.counterweightRepaired?"A working brass counterweight.":"A broken brass counterweight with ceramic embedded in it.";
+
   return ({
     handbag:"The handbag is dimensionally transcendental. Its interior seems larger than the bus, which may explain the slight draught. It originally contained a Filofax, a Burt Reynolds photograph, a pink pen, a CD and foreign coins.",filofax:state.flags.filofaxSpent?"An ordinary Filofax now, its psychic talent expended. It contains Iris's handwritten cocktail recipes, telephone numbers for 1970s American television stars and an alarming recipe for gin with custard.":"A slightly battered Psychic Filofax with gilt corners. Its pages seem to rearrange themselves when you look away. Between cocktail recipes and telephone numbers, a blank page waits expectantly.",photo:"A well-thumbed photograph of Burt Reynolds reclining nude on a bearskin rug, from his 1972 Cosmopolitan centrefold. Iris claims to keep it for academic reasons.",pen:"A Pink Gonk ballpoint pen, topped by a fuzzy pink creature with an expression of cheerful idiocy. It writes in violet ink and occasionally underlines the wrong word.",cd:"A CD copy of Pet Sounds by The Beach Boys. Its sleeve has been annotated by Panda: 'An influential work, though lacking sufficient gin.'",coins:"A small assortment of foreign coins: francs, pesetas, drachmas and one currency that appears to have been discontinued before it was invented.",pass:"The Admin Section Access Pass bears the name "+state.player+" and authorises entry to the Clockworks administrative district once scanned by the kiosk attendant.",writ:"The Transtemporal Archive Authorisation grants access to restricted historical records. It lists "+state.player+" and departmental reference MA-317. Authentication: "+(state.flags.permitStamped?"genuine Directorate wax seal affixed.":"still required."),seal:"The authentic Wax Directorate Seal bears a crowned cat and a tiny crescent notch.",weight:"A tarnished brass counterweight with a groove to fit the Bazaar scales.",pin:state.flags.pinFiled?"The toy pivot rod has been carefully filed down to a narrower diameter. Its surface is freshly scored and smooth enough to fit a small escapement.":"A brass pivot rod salvaged from a broken clockwork cat. Its ends are polished from years of turning inside the toy.",lens:"A 40 mm replacement telescope lens, wrapped in tissue.",memo:"Maintenance memo: a true minute, a registered hour and a witness mark are required to release the Archive dossier.",form:"A Transtemporal Archive Authorisation application with a blank departmental reference field. You must discover the reference and use a pen to complete it before obtaining authentication with a genuine Directorate seal.",file:"A coarse metal file with a wooden handle, used for shaping prison cell lock fittings.",spoon:"A municipal spoon, stamped with a serial number. Its curvature has been approved by committee.",spring:"A broken spring from the tin astronaut. It has lost its tension and seems of little practical use.",dossier:"The Empress dossier reveals the Directorate tried to preserve its rule by imprisoning an afternoon at Hyspero. The Observatory's last-light alignment is ROTATION, DECLINATION, PENUMBRA; the restored lens reveals the calibration. The afternoon must be released, not destroyed."
   }
@@ -764,6 +764,8 @@ function move(d){
 // five contents. The Admin Section Access Pass cannot be taken from the kiosk.
 // -----------------------------------------------------------------------------
 function take(s){
+if(state.location==="customs"&&keyOf(s)==="weight"&&!has("weight")){say("The customs seller stops you. 'That's an official Transtemporal Administration measuring mechanism. It's not just there for any random passer-by to take away.'");return;}
+
   const k=keyOf(s),
   l=state.location;
   if(state.placements[l]?.includes(k)){state.placements[l]=state.placements[l].filter(x=>x!==k);give(k);return;}
@@ -878,6 +880,8 @@ function openObject(s){
 // the Psychic Filofax into an Ordinary Filofax without removing it.
 // -----------------------------------------------------------------------------
 function showItem(s,target){
+if(state.location==="customs"&&keyOf(s)==="pass"&&/seller|customs|merchant/.test(norm(target))){if(!has("pass")){say("You do not have an Admin Section Access Pass.");return;}if(!state.flags.counterweightIssued){give("weight");state.flags.counterweightIssued=true;say("'My apologies, I didn't realise you were with the Weights and Measures Department,' says the customs seller, handing you the broken counterweight. 'It's been broken for a while. If you could fix it and bring it back I'd be very grateful.'");return;}say("The seller nods at your pass.");return;}
+
   const i=keyOf(s),
   t=norm(target);
   if(state.location==="kiosk"&&/guard/.test(t)){say("There is no guard here, darling. There is, however, an attendant behind the counter.");return;}
@@ -933,6 +937,8 @@ function distractClerk(){
   say("The Burt Reynolds photograph slips from Iris's handbag. The clerk snatches it up. 'Oooh, hunky!' He is far too distracted to guard the blotter.");
 }
 function giveTo(s,target){
+if(state.location==="repairShop"&&/repairman|repairer|shopkeeper/.test(norm(target))){const item=keyOf(s);if(!has(item)){say("You aren't carrying that.");return;}if(item==="weight"){say(state.flags.counterweightRepaired?"'It's fixed,' says the repairman, handing it back.":"The repairman shrugs. 'It's broken.' He hands it back.");return;}if(item==="coins"){if(!has("weight")){say("The repairman asks what you want repaired.");return;}if(state.flags.counterweightRepaired){say("'Already fixed it,' says the repairman.");return;}remove("coins");state.flags.counterweightRepaired=true;say("The repairman takes the coins, suddenly interested. He takes the counterweight back and uses a hammer to knock the ceramic out. He gives you the working counterweight.");return;}say("The repairman is unimpressed.");return;}
+
   if(state.location==="ministry"&&/clerk|receptionist/.test(norm(target))){
     const i=keyOf(s);
     if(!has(i)){say("You aren't carrying that.");return;}
@@ -979,6 +985,7 @@ function useItem(s,target){
     return;
   }
   if(i==="weight"&&state.location==="customs"&&/scale|counterweight|mechanism/.test(t)){
+    if(!state.flags.counterweightRepaired){say("The counterweight is broken. It needs repairing first.");return;}
     state.objects.bazaar.scaleFixed=true;
     state.flags.crateWeighed=true;
     remove("weight");
@@ -1513,7 +1520,7 @@ $("playerName").focus();
   $('adminExport').addEventListener('click',()=>{
     const blob=new Blob([records.join('\n\n')],{type:'text/plain;charset=utf-8'});
     const url=URL.createObjectURL(blob),link=document.createElement('a');
-    link.href=url;link.download='Silver_Level_Test_Project_v1_3_9_test_log.txt';link.click();
+    link.href=url;link.download='Silver_Level_Test_Project_v1_4_0_test_log.txt';link.click();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
   });
 })();
