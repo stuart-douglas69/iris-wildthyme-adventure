@@ -170,13 +170,13 @@ input:focus-visible{
 </head>
 <body>
 <div class="shell">
-<header class="masthead"><h1>IRIS WILDTHYME</h1><p>THE PARADOX OF THE MISSING AFTERNOON — v1.5.1</p></header>
+<header class="masthead"><h1>IRIS WILDTHYME</h1><p>THE PARADOX OF THE MISSING AFTERNOON — v1.5.2</p></header>
 
 
 <section id="startPanel" class="panel"><form id="startForm"><label for="playerName">What's your name, lovey?</label><input id="playerName" type="text" maxlength="32" autocomplete="nickname" required placeholder="Your name"><button type="submit">START ADVENTURE</button><p id="startError" role="alert"></p></form></section>
 
 
-<section id="gamePanel" class="panel" hidden><div id="transcript" role="log" aria-live="polite" aria-relevant="additions"></div><div class="status"><span id="location">Location: The Number 22</span><span id="inventoryStatus">Inventory: empty</span></div><div class="inputrow"><input id="commandInput" autocomplete="off" aria-label="Enter a command" placeholder="What would you like to do?"><button type="button" id="enterButton">ENTER</button></div><div class="controls"><button type="button" data-command="LOOK">LOOK</button><button type="button" data-command="INVENTORY">INVENTORY</button><button type="button" data-command="HELP">HELP</button><button type="button" data-command="HINT">HINT</button><button type="button" data-command="SAVE">SAVE</button><button type="button" data-command="RESTORE">RESTORE</button></div></section>
+<section id="gamePanel" class="panel" hidden><div id="transcript" role="log" aria-live="polite" aria-relevant="additions"></div><div class="status"><span id="location">Location: The Number 22</span><span id="inventoryStatus">Inventory: empty</span></div><div class="inputrow"><input id="commandInput" autocomplete="off" aria-label="Enter a command" placeholder="What would you like to do?"><button type="button" id="enterButton">ENTER</button></div><div class="controls"><button type="button" data-command="LOOK">LOOK</button><button type="button" data-command="INVENTORY">INVENTORY</button><button type="button" data-command="N">N</button><button type="button" data-command="S">S</button><button type="button" data-command="E">E</button><button type="button" data-command="W">W</button><button type="button" data-command="HELP">HELP</button><button type="button" data-command="HINT">HINT</button><button type="button" data-command="SAVE">SAVE</button><button type="button" data-command="RESTORE">RESTORE</button></div></section>
 </div>
 
 <!-- Game logic: rooms, parser, inventory, puzzles, persistence and UI. -->
@@ -185,10 +185,10 @@ input:focus-visible{
 "use strict";
 // -----------------------------------------------------------------------------
 // 1. Persistent state and DOM helpers
-// v1.5.1 uses a separate save key so older puzzle states cannot bypass new dependencies.
+// v1.5.2 uses a separate save key so older puzzle states cannot bypass new dependencies.
 // defaults() creates the starting location, empty inventory and puzzle flags.
 // -----------------------------------------------------------------------------
-const SAVE_KEY="SilverLevelTestProject_v151_save",
+const SAVE_KEY="SilverLevelTestProject_v152_save",
 $=id=>document.getElementById(id);
 const defaults=()=>({
   player:"traveller",location:"bus",inventory:[],flags:{
@@ -467,11 +467,11 @@ const itemNames={
   memo:"Maintenance Memo",
   form:"Transtemporal Archive Authorisation Form",
   spoon:"Municipal Spoon", spring:"Broken Toy Spring",
-  dossier:"Scarlet Empress's Dossier"
+  dossier:"Scarlet Empress's Dossier",book:"MAD DOGS AND ENGLISHMEN"
 }
 ;
 const itemAliases={
-  "admin pass":"pass",
+  "admin pass":"pass", "mad dogs and englishmen":"book", "small book":"book",
   "admin section access pass":"pass",
   "dimensionally transcendental handbag":"handbag",
   "dimensionally transcendent handbag":"handbag",
@@ -596,6 +596,7 @@ function out(text,cls=""){
 const say=out,
 has=i=>state.inventory.includes(i);
 function display(i){
+if(i==="book")return "A small book with a pink cover, featuring a picture of a white poodle holding a ray gun. The title reads MAD DOGS AND ENGLISHMEN.";
 if(i==="weight")return state.flags.counterweightRepaired?"Working Brass Counterweight":"Broken Brass Counterweight";
 
   return i==="filofax"&&state.flags.filofaxSpent?"Ordinary Filofax":i==="pin"&&state.flags.pinFiled?"Filed Brass Pin":itemNames[i]||i;
@@ -653,6 +654,7 @@ function describe(){
 // These descriptions are separate from room scenery descriptions.
 // -----------------------------------------------------------------------------
 function itemDescription(i){
+if(i==="book")return "A small book with a pink cover, featuring a picture of a white poodle holding a ray gun. The title reads MAD DOGS AND ENGLISHMEN.";
 if(i==="weight")return state.flags.counterweightRepaired?"A working brass counterweight.":"A broken brass counterweight with a sliver of blue ceramic tile embedded in it.";
 
   return ({
@@ -744,6 +746,7 @@ function move(d){
     say("The palace guard blocks your way. The gate requires the authentic Wax Directorate Seal.");
     return;
   }
+  if(state.location==="boulevard"&&dest!=="boulevard")state.flags.returnCountdownActive=false;
   state.location=dest;
   state.moves++;
   if(dest==="square"){
@@ -763,7 +766,9 @@ function move(d){
 // five contents. The Admin Section Access Pass cannot be taken from the kiosk.
 // -----------------------------------------------------------------------------
 function take(s){
-if(state.location==="customs"&&keyOf(s)==="weight"&&!has("weight")){say("The customs seller stops you. That's an official Transtemporal Administration measuring mechanism. It's not just there for any random passer-by to take away.");return;}
+  if(state.location==="repairShop"&&/^(?:the )?(?:repairmans |repairman s )?pie$/.test(norm(s))){say("The repairman pulls his hand - and his pie - back and glares at you.");return;}
+if(state.location==="customs"&&keyOf(s)==="weight"&&!has("weight")&&state.flags.counterweightReturned&&!state.flags.crateWeighed){state.flags.counterweightReturned=false;give("weight");return;}
+  if(state.location==="customs"&&keyOf(s)==="weight"&&!has("weight")){say("The customs seller stops you. That's an official Transtemporal Administration measuring mechanism. It's not just there for any random passer-by to take away.");return;}
 
   const k=keyOf(s),
   l=state.location;
@@ -882,7 +887,7 @@ function openObject(s){
 function showItem(s,target){
 if(state.location==="customs"&&keyOf(s)==="pass"&&/seller|customs|merchant/.test(norm(target))){
   if(!has("pass")){say("You do not have an Admin Section Access Pass.");return;}
-  if(!state.flags.counterweightIssued){state.flags.counterweightIssued=true;give("weight");say("'My apologies, I didn't realise you were with the Weights and Measures Department,' says the customs seller. 'It's been broken for a while. If you could fix it and bring it back I'd be very grateful.'");return;}
+  if(!state.flags.counterweightIssued){state.flags.counterweightIssued=true;say("'My apologies, I didn't realise you were with the Weights and Measures Department,' says the customs seller. 'I wonder if you could take a look at this counterweight? It's been broken for a while. If you could fix it and bring it back I'd be very grateful.'");if(!has("weight"))state.inventory.push("weight");updateStatus();return;}
   if(state.flags.counterweightReturned){say("The seller nods at the pass. 'Yeah, you showed me that before. Thanks for fixing that counterweight, by the way.'");return;}
   if(has("weight")){say("The seller nods at the pass. 'Yeah, you showed me that before.'");return;}
   say("The seller nods at the pass. 'Yeah, you showed me that before. Any luck with that counterweight, by the way?'");return;
@@ -964,7 +969,7 @@ if(state.location==="repairShop"&&/repairman|repairer|shopkeeper/.test(norm(targ
     if(i==="photo"){distractClerk(true);return;}
     state.flags.clerkOffers=(state.flags.clerkOffers||0)+1;
     if(i==="coins")say("The clerk sniffs disparagingly. 'There's not enough here to buy a skinny latte.'");
-    else if(i==="cd")say("The clerk puts Pet Sounds into his battered CD player, but the scratched disc sticks on the opening notes of 'Wouldn't It Be Nice'. He gives the CD back.");
+    else if(i==="cd"){remove("cd");say("The clerk puts Pet Sounds into his battered CD player, but the scratched disc sticks on the opening notes of 'Wouldn't It Be Nice'. Irritated, he ejects the CD and throws it into the bin.");}
     else say("The clerk dismisses your offer without looking up from his paperwork.");
     if(state.flags.clerkOffers>=3&&!state.flags.clerkDistracted&&has("photo"))distractClerk();
     return;
@@ -1172,6 +1177,8 @@ function operate(verb,s){
 function talk(s){
   const t=norm(s),
   l=state.location;
+  if(["boulevard","prisonCell","workshop"].includes(l)&&/iris|wildthyme/.test(t)){say("Iris: 'I never liked it here. It makes me feel all icky. What do you think we should do, lovey?'");return;}
+  if(["boulevard","prisonCell","workshop"].includes(l)&&/panda/.test(t)){say("Panda hiccups. He seems a little tipsy. There is no indication where he found any booze.");return;}
     if(l==="bus"&&/iris|wildthyme/.test(t)){
       if(state.flags.pinTooWide&&!state.flags.pinFiled){state.flags.metIris=true;say("Iris: That's from one of those Faction Paradox toys, isn't it? Those buggers dropped them all over the place a few centuries back - or is it forward? I always forget. You'll need to get your hands on one of their tools to file that down.");return;}
       if(!state.flags.metIris){state.flags.metIris=true;say("Iris: I've been summoned back to my homeworld, the Clockworks, chuck, by a call so powerful even I can't resist it. I ran away many regenerations ago, but something has gone terribly wrong with time, and it's my duty to put it right. Come on, darling. We'd better find out what's happened.");}
@@ -1201,7 +1208,7 @@ function talk(s){
       state.flags.clerkSpoken=true;
       if(state.flags.clerkTalked){say("The clerk says nothing, merely tapping the noticeboard with one finger.");return;}
       state.flags.clerkTalked=true;
-      say("Ministry Clerk: All information concerning the current temporal irregularity has been transferred to the appropriate dossier in the Transtemporal Archive under restricted classification.");
+      say("Ministry Clerk: All information concerning the current temporal irregularity has been transferred to the appropriate dossier in the Transtemporal Archive under restricted classification. You'll need to fill in this form.");
       return;
     }
   if(l==="palaceGate"&&/guard/.test(t)){
@@ -1317,12 +1324,15 @@ function boulevardEvent(c){
  }
  if(l==="boulevard"){
   if(/^(?:examine|x|look at) (?:the )?(?:man|contact|resistance contact)$/.test(c)){say(f.noelHelp?"A non descript sort of man, except for the heavy black cloak and the skull mask of a lemming covering his face.":"Nobody is beneath the street light.");return true;}
-  if(/^(?:talk|speak) to (?:the )?(?:man|contact|resistance contact)$/.test(c)){if(!f.noelHelp)say("Nobody is beneath the street light.");else if(!f.contactRevealed){f.contactRevealed=true;f.guardTurns=0;say("The man reveals that he is a Resistance Contact. A noise along the street is immediately identified as an approaching squad of Faction Guards!");}else say("The Resistance Contact looks towards the approaching guards.");return true;}
+  if(/^(?:talk|speak) to (?:the )?(?:man|contact|resistance contact)$/.test(c)){if(!f.noelHelp)say("There's no man here to speak to!");else if(!f.contactRevealed){f.contactRevealed=true;f.guardTurns=0;say("The man reveals that he is a Resistance Contact. A noise along the street is immediately identified as an approaching squad of Faction Guards!");}else if(f.guardsGone){
+    if(!f.bookGiven){f.bookGiven=true;f.returnCountdownActive=true;f.returnTurns=0;if(!has("book"))state.inventory.push("book");updateStatus();say("Resistance Contact: 'Here, take this - but you best leave now because the guards won't be fooled for long.'\nHe gives you a small book with a pink cover and a picture of a white poodle holding a ray gun. Its title is MAD DOGS AND ENGLISHMEN.");}
+    else say("The Resistance Contact urges you to leave immediately.");
+  }else say("The Resistance Contact looks towards the approaching guards.");return true;}
   if(/^(?:take|get) (?:the )?(?:black )?cloak$/.test(c)){if(f.contactRevealed){f.hasCloak=true;say("You take the black cloak.");}else say("There is no cloak to take.");return true;}
   if(/^(?:take|get) (?:the )?(?:lemming (?:skull )?)?mask$/.test(c)){if(f.contactRevealed){f.hasMask=true;say("You take the lemming skull mask.");}else say("There is no mask to take.");return true;}
   if(/^(?:wear|put on) (?:the )?(?:black )?cloak$/.test(c)){if(f.hasCloak){f.wearsCloak=true;say("You wear the black cloak.");}else say("You have no cloak.");return true;}
   if(/^(?:wear|put on) (?:the )?(?:lemming (?:skull )?)?mask$/.test(c)){if(f.hasMask){f.wearsMask=true;say("You wear the lemming skull mask.");}else say("You have no mask.");return true;}
-  if(/^(?:talk|speak) to (?:the )?(?:guards|faction guards)$/.test(c)){if(!f.guardsArrived)say("The guards are still approaching.");else if(f.wearsCloak&&f.wearsMask){say("Player: 'I'm just taking this lot to Holding. Iris Wildthyme and Panda would you believe? And this one is some kind of spy from the Great Houses.' Guard: 'Godfather Valentine will be pleased with you! He's wanted that Panda back for ages!' The guards leave. Normal play resumes.");f.guardsGone=true;f.guardsArrived=false;}else{say("Guard: 'Hold it right there! I don't know who you lot are, but I know you're not supposed to be out in the road like this. I reckon we better stick you in a holding cell and see what Godfather Valentine has to say about it.'");state.location="holdingCell";describe();}return true;}
+  if(/^(?:talk|speak) to (?:the )?(?:guards|faction guards)$/.test(c)){if(!f.guardsArrived)say("The guards are still approaching.");else if(f.wearsCloak&&f.wearsMask){say(state.player+": 'I'm just taking this lot to Holding. Iris Wildthyme and Panda would you believe? And this one is some kind of spy from the Great Houses.'\nGuard: 'Godfather Valentine will be pleased with you! He's wanted that Panda back for ages!'\nThe guards leave.");f.guardsGone=true;f.guardsArrived=false;}else{say("Guard: 'Hold it right there! I don't know who you lot are, but I know you're not supposed to be out in the road like this. I reckon we better stick you in a holding cell and see what Godfather Valentine has to say about it.'");state.location="holdingCell";describe();}return true;}
  }
  if(l==="workshop"){
   if(/^(?:take|get) (?:an? |the )?(?:oil can|oil cans)$/.test(c)){if(f.oilTaken)say("Several oil cans remain, but you've already taken one.");else{f.oilTaken=true;state.inventory.push("oilCan");say("You take one oil can, leaving several behind.");}return true;}
@@ -1335,9 +1345,20 @@ function command(raw){
   if(!text)return;
   out("> "+text,"command");
   const c=norm(text);
+  if(c==="restart"){const name=state.player;Object.assign(state,defaults());state.player=name;$("transcript").replaceChildren();say("The adventure begins again. Iris gives you a familiar smile.");describe();updateStatus();return;}
+  if(c==="die"||c==="kill myself"){say("You mean kill yourself? Or the German word for 'the'? Is this a Simpsons' reference? In any case, you can't do that!");return;}
+  if(["kill iris","kill panda","kill noel"].includes(c)){say("Be sensible. They're on our side!");return;}
+  if(state.flags.returnCountdownActive&&state.location==="boulevard"){
+    state.flags.returnTurns=(state.flags.returnTurns||0)+1;
+    if(state.flags.returnTurns>=3){state.flags.returnCountdownActive=false;state.location="holdingCell";say("The Faction Guards return and arrest Iris, Panda and you, regardless of the disguise.");describe();updateStatus();return;}
+  }
+  if(c==="wait"){
+    if(state.flags.contactRevealed&&!state.flags.guardsGone&&state.location==="boulevard"&&!state.flags.guardsArrived){state.flags.guardTurns=(state.flags.guardTurns||0)+1;if(state.flags.guardTurns>=5){state.flags.guardsArrived=true;say("A squad of Faction Guards surrounds Iris, Panda and you!");}}
+    say("Time passes.");return;
+  }
   if(state.flags.contactRevealed&&!state.flags.guardsGone&&state.location==="boulevard"&&!state.flags.guardsArrived){state.flags.guardTurns=(state.flags.guardTurns||0)+1;if(state.flags.guardTurns>=5){state.flags.guardsArrived=true;say("A squad of Faction Guards surrounds Iris, Panda and you!");}}
   if(boulevardEvent(c))return;
-  if(state.location==="boulevard"&&state.flags.guardsArrived&&!state.flags.guardsGone&&/^(?:n|s|e|w|north|south|east|west|go |drive |board )/.test(c)){say("The guards block your path. Speak to them.");return;}
+  if(state.location==="boulevard"&&state.flags.guardsArrived&&!state.flags.guardsGone&&/^(?:n|s|e|w|north|south|east|west|go |drive |board )/.test(c)){say("The guards block your path.");return;}
 
   if(has("weight")&&!state.flags.counterweightRepaired&&/^(?:fix|repair|mend|remove|extract|pry|prise|pull|knock|chip|scrape|cut|loosen|free|clean|break|hammer|hit|smash|use|take out)\b/.test(c)&&/(?:counterweight|weight|ceramic|tile|sliver)/.test(c)&&!(state.location==="customs"&&/scale/.test(c))){say("the sliver of tile is wedged tight");return;}
 
@@ -1407,7 +1428,7 @@ function command(raw){
   if((m=text.match(/^(?:fill|complete)\s+(?:in\s+)?(?:the\s+)?form$/i))){
     if(!has("form"))say("You need an application form from the clerk first.");
     else if(!state.flags.ministryReferenceFound)say("You still need to discover the departmental reference MA-317 on the ink blotter.");
-    else say("The form needs a writing implement. Try USE PEN ON FORM.");
+    else say("The form needs a writing implement.");
     return;
   }
   if((m=text.match(/^(?:take|get|pick up)\s+(.+)$/i))){
