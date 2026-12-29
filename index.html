@@ -170,45 +170,29 @@ input:focus-visible{
 </head>
 <body>
 <div class="shell">
-<header class="masthead"><h1>IRIS WILDTHYME</h1><p>THE PARADOX OF THE MISSING AFTERNOON — v1.4.0</p></header>
+<header class="masthead"><h1>IRIS WILDTHYME</h1><p>THE PARADOX OF THE MISSING AFTERNOON — v1.4.2</p></header>
 
 
 <section id="startPanel" class="panel"><form id="startForm"><label for="playerName">What's your name, lovey?</label><input id="playerName" type="text" maxlength="32" autocomplete="nickname" required placeholder="Your name"><button type="submit">START ADVENTURE</button><p id="startError" role="alert"></p></form></section>
 
 
 <section id="gamePanel" class="panel" hidden><div id="transcript" role="log" aria-live="polite" aria-relevant="additions"></div><div class="status"><span id="location">Location: The Number 22</span><span id="inventoryStatus">Inventory: empty</span></div><div class="inputrow"><input id="commandInput" autocomplete="off" aria-label="Enter a command" placeholder="What would you like to do?"><button type="button" id="enterButton">ENTER</button></div><div class="controls"><button type="button" data-command="LOOK">LOOK</button><button type="button" data-command="INVENTORY">INVENTORY</button><button type="button" data-command="HELP">HELP</button><button type="button" data-command="HINT">HINT</button><button type="button" data-command="SAVE">SAVE</button><button type="button" data-command="RESTORE">RESTORE</button></div></section>
-<!-- Developer testing controls are absent from normal play unless ?admin=1 is present. -->
-<section id="adminPanel" class="panel" hidden style="margin-top:14px">
-  <h2>ADMIN COMMAND TESTER</h2>
-  <p>One command per line. Use Run All or Step. Potential failures are flagged for review.</p>
-  <label for="adminCommands">Commands to execute</label>
-  <textarea id="adminCommands" rows="11" spellcheck="false" style="display:block;width:100%;background:#090704;color:#ffd27a;border:1px solid #704719;font:inherit;padding:.6rem"></textarea>
-  <div class="controls">
-    <button type="button" id="adminRun">Run All</button>
-    <button type="button" id="adminStep">Step</button>
-    <button type="button" id="adminStop">Stop</button>
-    <button type="button" id="adminReset">Reset Game</button>
-    <button type="button" id="adminExport">Export Log</button>
-  </div>
-  <label><input type="checkbox" id="adminStopOnError" checked> Stop on likely failure</label>
-  <p id="adminProgress" role="status"></p>
-  <pre id="adminResults" style="white-space:pre-wrap;max-height:300px;overflow:auto"></pre>
-</section>
 </div>
 
 <!-- Game logic: rooms, parser, inventory, puzzles, persistence and UI. -->
+<section id="adminPanel" class="panel" hidden style="margin-top:1rem;padding:1rem;border:2px solid #caa75b"><h2>Developer Command Tester</h2><p>One command per line. Use Run All or Step. This panel is visible only with ?admin=1 (not secure authentication).</p><textarea id="adminCommands" rows="11" style="width:100%;box-sizing:border-box;background:#111;color:#f6e9c9;padding:.7rem;font:inherit" aria-label="Commands to test"></textarea><div class="controls"><button type="button" id="adminRun">Run All</button><button type="button" id="adminStep">Step</button><button type="button" id="adminStop">Stop</button><button type="button" id="adminReset">Reset Game</button><button type="button" id="adminExport">Export Log</button></div><label><input type="checkbox" id="adminStopOnError" checked> Stop on possible error</label><p id="adminProgress" aria-live="polite">Ready.</p><pre id="adminResults" style="white-space:pre-wrap;max-height:20rem;overflow:auto"></pre></section>
 <script>
 "use strict";
 // -----------------------------------------------------------------------------
 // 1. Persistent state and DOM helpers
-// v1.4.0 uses a separate save key so older puzzle states cannot bypass new dependencies.
+// v1.4.2 uses a separate save key so older puzzle states cannot bypass new dependencies.
 // defaults() creates the starting location, empty inventory and puzzle flags.
 // -----------------------------------------------------------------------------
-const SAVE_KEY="SilverLevelTestProject_v139_save",
+const SAVE_KEY="SilverLevelTestProject_v142_save",
 $=id=>document.getElementById(id);
 const defaults=()=>({
   player:"traveller",location:"bus",inventory:[],flags:{
-    metIris:false,metPanda:false,identityKnown:false,passIssued:false,filofaxSpent:false,permitDrafted:false,permitStamped:false,sealFound:false,crateWeighed:false,archiveOpen:false,clockRepaired:false,signalA:false,signalB:false,signalC:false,dossierTaken:false,truthKnown:false,telescopeFixed:false,orreryAligned:false,coordinates:false,ending:false,documentInserted:false,sealRead:false,squareVisits:0,panicExplained:false,clerkSpoken:false,clerkTalked:false,clerkOffers:0,clerkDistracted:false,ministryReferenceFound:false,pinFiled:false,pinTooWide:false
+    busDestination:"clockworks",metIris:false,metPanda:false,identityKnown:false,passIssued:false,filofaxSpent:false,permitDrafted:false,permitStamped:false,sealFound:false,crateWeighed:false,archiveOpen:false,clockRepaired:false,signalA:false,signalB:false,signalC:false,dossierTaken:false,truthKnown:false,telescopeFixed:false,orreryAligned:false,coordinates:false,ending:false,documentInserted:false,sealRead:false,squareVisits:0,panicExplained:false,clerkSpoken:false,clerkTalked:false,clerkOffers:0,clerkDistracted:false,ministryReferenceFound:false,pinFiled:false,pinTooWide:false
   }
   ,objects:{
     bazaar:{
@@ -240,13 +224,13 @@ const state=defaults();
 const rooms={
   bus:{
     name:"The Number 22",
-    desc:"The Number 22 is parked in a place that geography has politely declined to identify. Its dashboard clock reads 3:17 beneath a brass certification plaque. Iris Wildthyme occupies the driver's seat. Panda, a two-foot living panda toy in a cravat, sits beside her. A dimensionally transcendental handbag rests on the luggage rack above the seats. Beyond the windscreen, the sky is the colour of an old bruise.",
+    desc:"The Number 22 is parked in a place that geography has politely declined to identify. A dashboard carries a panel of illuminated buttons marked NEARBY DESTINATIONS, beside a clock reading 3:17 and a brass certification plaque. Iris Wildthyme occupies the driver's seat. Panda, a two-foot living panda toy in a cravat, sits beside her. A dimensionally transcendental handbag rests on the luggage rack above the seats. Beyond the windscreen, the sky is the colour of an old bruise.",
     exits:{
       north:"square"
     }
     ,
     objects:{
-      dashboard:"The dashboard is a museum of questionable switches. Its clock is stopped at 3:17. A brass plaque reads: 'THIS VEHICLE IS TRANSTEMPORALLY CERTIFIED. PLEASE DO NOT FEED THE PARADOX.'",
+      dashboard:"NEARBY DESTINATIONS: The Clockworks; The Boulevard; Pussyworld; Hyspero. A panel of illuminated buttons controls the Number 22. The clock reads 3:17. The plaque certifies the vehicle as transtemporal.",
       clock:"The dashboard clock is stopped at precisely 3:17. Its minute hand trembles.",
       plaque:"The brass plaque certifies the bus as transtemporal. Someone has scratched beneath it: 'CERTIFICATION EXPIRES WHENEVER.'",
       windscreen:"Beyond the windscreen, the sky is the colour of an old bruise and has the vague shape of a municipal filing cabinet.",
@@ -276,7 +260,7 @@ const rooms={
   },
   // Future expansion: deliberately disconnected from the adventure map.
   // No puzzles or exits have been assigned to this placeholder.
-  outskirts:{name:"Clockworks Outskirts",desc:"A far rougher area of town. Run-down buildings line the unpaved street. Most of the buildings are boarded up but one still stands open, with a sign above the door reading 'Repairs'. Central Square is east and the repair shop is north.",exits:{east:"square",north:"repairShop"},objects:{sign:"A sign reads Repairs."}},
+  outskirts:{name:"Clockworks Outskirts",desc:"A far rougher area of town. Run-down buildings line the unpaved street. Most of the buildings are boarded up but one still stands open, with a sign above the door reading 'Repairs'. Central Square is east and the repair shop north.",exits:{east:"square",north:"repairShop"},objects:{sign:"A sign reads Repairs."}},
   repairShop:{name:"The Repair Shop",desc:"A cramped, cluttered shop, lined on each side by long shelves on which sit a variety of dust-covered objects of no particular interest. Behind a serving counter at the far end sits a hugely corpulent repairman, chewing on a pie and looking at you carefully.",exits:{south:"outskirts"},objects:{repairman:"A corpulent repairman chewing pie.",counter:"A serving counter.",shelves:"Dust-covered objects.",hammer:"A heavy hammer."}},
   registryGate:{
     name:"Admin Section Courtyard",
@@ -288,13 +272,13 @@ const rooms={
     name:"The Bazaar",
     desc:"The Clockworks Bazaar is a narrow maze of stalls selling obsolete futures, counterfeit memories and household goods of uncertain provenance. A basket of discarded toys sits under a stall. The customs storehouse is east, while Central Square lies south.",
     exits:{south:"square",east:"customs"},
-    objects:{basket:"The basket holds three broken toys: a clockwork dancing cat, a tin astronaut and a wooden mechanical duck. All have seen better centuries.",stalls:"The stalls sell obsolete futures and household goods of dubious provenance.","discarded toys":"A basket of three broken toys. Examine the basket for details.","clockwork cat":"The cat's broken movement contains a removable brass pivot rod.","clockwork toy":"A battered clockwork dancing cat with a removable brass pivot rod.","tin astronaut":"A dented tin astronaut with a broken spring visible through a gap in its casing. Its helmet contains nothing useful except disappointment.",astronaut:"A tin astronaut with a snapped spring and an inflated opinion of the space programme.","wooden duck":"A wooden mechanical duck with one wheel missing. It quacks only in the subjunctive.",duck:"The wooden duck's beak opens but produces no sound. Panda considers it a major conceptual achievement.","pivot rod":"A brass pivot rod set into the clockwork cat's damaged mechanism.",spring:"A broken steel spring curls out of the tin astronaut. It looks unlikely to wind anything again."}
+    objects:{basket:"The basket holds three broken toys: a clockwork dancing cat, a tin astronaut and a wooden mechanical duck. All have seen better centuries.",stalls:"The stalls sell obsolete futures and household goods of dubious provenance.","discarded toys":"A basket of three broken toys. Examine the basket for details.","clockwork cat":"A clockwork dancing cat. Unexpectedly, the cat's face is made entirely of bone and seems more like a mask than a full skull.","clockwork toy":"A clockwork dancing cat. Unexpectedly, the cat's face is made entirely of bone and seems more like a mask than a full skull.","tin astronaut":"A dented tin astronaut with a broken spring visible through a gap in its casing. Its helmet contains nothing useful except disappointment.",astronaut:"A tin astronaut with a snapped spring and an inflated opinion of the space programme.","wooden duck":"A wooden mechanical duck with one wheel missing. It quacks only in the subjunctive.",duck:"The wooden duck's beak opens but produces no sound. Panda considers it a major conceptual achievement.","pivot rod":"A brass pivot rod set into the clockwork cat's damaged mechanism.",spring:"A broken steel spring curls out of the tin astronaut. It looks unlikely to wind anything again."}
   },
   customs:{
     name:"Clockworks Customs Storehouse",
-    desc:"A customs storehouse smells of sealing wax, brass polish and confiscated lunches. A wooden crate marked MUNICIPAL SPOONS sits beside brass weighing scales and their counterweight. Blue ceramic is wedged into the counterweight. A Directorate notice hangs above the crates. The customs seller watches from a desk; the Bazaar is west.",
+    desc:"A customs storehouse smells of sealing wax, brass polish and confiscated lunches. A wooden crate marked MUNICIPAL SPOONS sits beside brass weighing scales and their counterweight. A sliver of blue ceramic tile is wedged into the counterweight. A Directorate notice hangs above the crates. The customs seller watches from a desk; the Bazaar is west.",
     exits:{west:"bazaar"},
-    objects:{crate:"A stout wooden crate marked MUNICIPAL SPOONS bears an inventory label and a smudged wax impression. Its twine is secured pending weight verification.",label:"The label lists 144 municipal spoons and says their weight must be verified against the standard brass measure.",scales:"Two brass pans and a counterweight groove. The counterweight is damaged by blue ceramic. BALANCE BEFORE OPENING is scratched into the base.",counterweight:"A broken brass counterweight containing blue ceramic.","blue ceramic":"A fragment of a broken teacup wedged into the scales.","wax impression":"A blurred wax crest on the crate label, too indistinct to authenticate anything.","wax seal":"Only a smudged impression is visible on the crate label. The genuine seal is not yet visible.",notice:"The Directorate notice shows an official seal: a crowned cat with a crescent notch.",seller:"The customs seller looks like someone who charges customers for breathing.",desk:"A customs desk holding a ledger and a cup of very cold tea.",crates:"A row of impounded crates. The MUNICIPAL SPOONS crate has a weight-verification lock.",pouch:"A velvet pouch embroidered with a crowned cat, containing the genuine seal.","velvet pouch":"A velvet pouch embroidered with the Directorate crest, containing the genuine seal.",spoons:"Numbered municipal spoons, all approved by committee."}
+    objects:{crate:"A stout wooden crate marked MUNICIPAL SPOONS bears an inventory label and a smudged wax impression. Its twine is secured pending weight verification.",label:"The label lists 144 municipal spoons and says their weight must be verified against the standard brass measure.",scales:"Two brass pans and a counterweight groove. A sliver of blue ceramic tile is wedged tightly into the counterweight. BALANCE BEFORE OPENING is scratched into the base.",counterweight:"A broken brass counterweight containing a sliver of blue ceramic tile.","blue ceramic":"A sliver of blue ceramic tile is lodged in the broken counterweight.","wax impression":"A blurred wax crest on the crate label, too indistinct to authenticate anything.","wax seal":"Only a smudged impression is visible on the crate label. The genuine seal is not yet visible.",notice:"The Directorate notice shows an official seal: a crowned cat with a crescent notch.",seller:"The customs seller looks like someone who charges customers for breathing.",desk:"A customs desk holding a ledger and a cup of very cold tea.",crates:"A row of impounded crates. The MUNICIPAL SPOONS crate has a weight-verification lock.",pouch:"A velvet pouch embroidered with a crowned cat, containing the genuine seal.","velvet pouch":"A velvet pouch embroidered with the Directorate crest, containing the genuine seal.",spoons:"Numbered municipal spoons, all approved by committee."}
   },
   ministry:{
     name:"Ministry of Transtemporal Affairs",
@@ -485,6 +469,8 @@ const itemNames={
 }
 ;
 const itemAliases={
+  "admin pass":"pass",
+  "admin section access pass":"pass",
   "dimensionally transcendental handbag":"handbag",
   "dimensionally transcendent handbag":"handbag",
   "bag":"handbag",
@@ -556,6 +542,8 @@ const objectAliases={
   "registry kiosk":"kiosk",
   "registration reader":"reader",
   "luggage rack":"luggage rack",
+  "sliver of blue ceramic tile":"blue ceramic",
+  "blue ceramic tile":"blue ceramic",
   "blue ceramic object":"blue ceramic",
   "ceramic sliver":"blue ceramic",
   "ceramic":"blue ceramic",
@@ -636,7 +624,8 @@ function describe(){
   log.appendChild(heading);
   if(state.location==="bus")say("Current landing: "+(state.flags.busDestination==="pussyworld"?"Pussyworld":"the Clockworks")+". DRIVE TO PUSSYWORLD or DRIVE TO CLOCKWORKS to change worlds; GO NORTH to disembark.");
   // Split room prose at sensible sentence boundaries, retaining authored paragraph breaks.
-  const paragraphs=room.desc.split(/\n\s*\n/).flatMap(p=>{
+  const roomText=(state.location==="customs"&&state.flags.counterweightRepaired)?room.desc.replace("A sliver of blue ceramic tile is wedged into the counterweight.","The repaired counterweight is ready for the scales."):room.desc;
+  const paragraphs=roomText.split(/\n\s*\n/).flatMap(p=>{
     const sentences=p.match(/[^.!?]+[.!?]+(?:[\"']|$)?|[^.!?]+$/g)||[p];
     const chunks=[];
     for(let i=0;i<sentences.length;i+=2)chunks.push(sentences.slice(i,i+2).join(" ").trim());
@@ -658,10 +647,10 @@ function describe(){
 // These descriptions are separate from room scenery descriptions.
 // -----------------------------------------------------------------------------
 function itemDescription(i){
-if(i==="weight")return state.flags.counterweightRepaired?"A working brass counterweight.":"A broken brass counterweight with ceramic embedded in it.";
+if(i==="weight")return state.flags.counterweightRepaired?"A working brass counterweight.":"A broken brass counterweight with a sliver of blue ceramic tile embedded in it.";
 
   return ({
-    handbag:"The handbag is dimensionally transcendental. Its interior seems larger than the bus, which may explain the slight draught. It originally contained a Filofax, a Burt Reynolds photograph, a pink pen, a CD and foreign coins.",filofax:state.flags.filofaxSpent?"An ordinary Filofax now, its psychic talent expended. It contains Iris's handwritten cocktail recipes, telephone numbers for 1970s American television stars and an alarming recipe for gin with custard.":"A slightly battered Psychic Filofax with gilt corners. Its pages seem to rearrange themselves when you look away. Between cocktail recipes and telephone numbers, a blank page waits expectantly.",photo:"A well-thumbed photograph of Burt Reynolds reclining nude on a bearskin rug, from his 1972 Cosmopolitan centrefold. Iris claims to keep it for academic reasons.",pen:"A Pink Gonk ballpoint pen, topped by a fuzzy pink creature with an expression of cheerful idiocy. It writes in violet ink and occasionally underlines the wrong word.",cd:"A CD copy of Pet Sounds by The Beach Boys. Its sleeve has been annotated by Panda: 'An influential work, though lacking sufficient gin.'",coins:"A small assortment of foreign coins: francs, pesetas, drachmas and one currency that appears to have been discontinued before it was invented.",pass:"The Admin Section Access Pass bears the name "+state.player+" and authorises entry to the Clockworks administrative district once scanned by the kiosk attendant.",writ:"The Transtemporal Archive Authorisation grants access to restricted historical records. It lists "+state.player+" and departmental reference MA-317. Authentication: "+(state.flags.permitStamped?"genuine Directorate wax seal affixed.":"still required."),seal:"The authentic Wax Directorate Seal bears a crowned cat and a tiny crescent notch.",weight:"A tarnished brass counterweight with a groove to fit the Bazaar scales.",pin:state.flags.pinFiled?"The toy pivot rod has been carefully filed down to a narrower diameter. Its surface is freshly scored and smooth enough to fit a small escapement.":"A brass pivot rod salvaged from a broken clockwork cat. Its ends are polished from years of turning inside the toy.",lens:"A 40 mm replacement telescope lens, wrapped in tissue.",memo:"Maintenance memo: a true minute, a registered hour and a witness mark are required to release the Archive dossier.",form:"A Transtemporal Archive Authorisation application with a blank departmental reference field. You must discover the reference and use a pen to complete it before obtaining authentication with a genuine Directorate seal.",file:"A coarse metal file with a wooden handle, used for shaping prison cell lock fittings.",spoon:"A municipal spoon, stamped with a serial number. Its curvature has been approved by committee.",spring:"A broken spring from the tin astronaut. It has lost its tension and seems of little practical use.",dossier:"The Empress dossier reveals the Directorate tried to preserve its rule by imprisoning an afternoon at Hyspero. The Observatory's last-light alignment is ROTATION, DECLINATION, PENUMBRA; the restored lens reveals the calibration. The afternoon must be released, not destroyed."
+    handbag:"The handbag is dimensionally transcendental. Its interior seems larger than the bus, which may explain the slight draught. It originally contained a Filofax, a Burt Reynolds photograph, a pink pen, a CD and foreign coins.",filofax:state.flags.filofaxSpent?"An ordinary Filofax now, its psychic talent expended. It contains Iris's handwritten cocktail recipes, telephone numbers for 1970s American television stars and an alarming recipe for gin with custard.":"A slightly battered Psychic Filofax with gilt corners. Its pages seem to rearrange themselves when you look away. Between cocktail recipes and telephone numbers, a blank page waits expectantly.",photo:"A well-thumbed photograph of Burt Reynolds reclining nude on a bearskin rug, from his 1972 Cosmopolitan centrefold. Iris claims to keep it for academic reasons.",pen:"A Pink Gonk ballpoint pen, topped by a fuzzy pink creature with an expression of cheerful idiocy. It writes in violet ink and occasionally underlines the wrong word.",cd:"A CD copy of Pet Sounds by The Beach Boys. Its sleeve has been annotated by Panda: 'An influential work, though lacking sufficient gin.'",coins:"A small assortment of foreign coins: francs, pesetas, drachmas and one currency that appears to have been discontinued before it was invented.",pass:"The Admin Section Access Pass bears the name "+state.player+" and authorises entry to the Clockworks administrative district once scanned by the kiosk attendant.",writ:"The Transtemporal Archive Authorisation grants access to restricted historical records. It lists "+state.player+" and departmental reference MA-317. Authentication: "+(state.flags.permitStamped?"genuine Directorate wax seal affixed.":"still required."),seal:"The authentic Wax Directorate Seal bears a crowned cat and a tiny crescent notch.",weight:"A tarnished brass counterweight with a groove to fit the Bazaar scales.",pin:state.flags.pinFiled?"The toy pivot rod has been carefully filed down to a narrower diameter. Its surface is freshly scored and smooth enough to fit a small escapement.":"A brass pivot rod salvaged from a broken clockwork cat. Its ends are polished from years of turning inside the toy.",lens:"A 40 mm replacement telescope lens, wrapped in tissue.",memo:"Maintenance memo: a true minute, a registered hour and a witness mark are required to release the Archive dossier.",form:"A Transtemporal Archive Authorisation application. Complete the applicant details and departmental reference MA-317 in ink, then have the document authenticated with a genuine Directorate seal.",file:"A coarse metal file with a wooden handle, used for shaping prison cell lock fittings.",spoon:"A municipal spoon, stamped with a serial number. Its curvature has been approved by committee.",spring:"A broken spring from the tin astronaut. It has lost its tension and seems of little practical use.",dossier:"The Empress dossier reveals the Directorate tried to preserve its rule by imprisoning an afternoon at Hyspero. The Observatory's last-light alignment is ROTATION, DECLINATION, PENUMBRA; the restored lens reveals the calibration. The afternoon must be released, not destroyed."
   }
   )[i]||"An object of uncertain significance.";
 }
@@ -671,6 +660,10 @@ if(i==="weight")return state.flags.counterweightRepaired?"A working brass counte
 // Movement enforces the Archive door and Palace seal dependencies.
 // -----------------------------------------------------------------------------
 function examine(s){
+if(state.location==="bus"&&/^(?:dashboard|panel|buttons|destination buttons|nearby destinations)$/.test(norm(s))){say(rooms.bus.objects.dashboard);return;}
+
+if(state.location==="bazaar"&&state.flags.pinTaken&&["clockwork cat","clockwork toy"].includes(keyOf(s))){say("A clockwork dancing cat. Unexpectedly, the cat's face is made entirely of bone and seems more like a mask than a full skull.");return;}
+
   const k=keyOf(s),
   r=rooms[state.location];
   if(has(k)||state.placements[state.location]?.includes(k)){say(itemDescription(k));return;}
@@ -764,7 +757,7 @@ function move(d){
 // five contents. The Admin Section Access Pass cannot be taken from the kiosk.
 // -----------------------------------------------------------------------------
 function take(s){
-if(state.location==="customs"&&keyOf(s)==="weight"&&!has("weight")){say("The customs seller stops you. 'That's an official Transtemporal Administration measuring mechanism. It's not just there for any random passer-by to take away.'");return;}
+if(state.location==="customs"&&keyOf(s)==="weight"&&!has("weight")){say("The customs seller stops you. That's an official Transtemporal Administration measuring mechanism. It's not just there for any random passer-by to take away.");return;}
 
   const k=keyOf(s),
   l=state.location;
@@ -805,6 +798,7 @@ if(state.location==="customs"&&keyOf(s)==="weight"&&!has("weight")){say("The cus
   }
   if(k==="pin"&&l==="bazaar"){
     if(!state.flags.catExamined){say("You cannot see any loose brass pin. Examine the basket and its toys first.");return;}
+    state.flags.pinTaken=true;
     say("You remove the thick brass pivot rod from the broken clockwork cat.");
     give("pin");return;
   }
@@ -880,7 +874,13 @@ function openObject(s){
 // the Psychic Filofax into an Ordinary Filofax without removing it.
 // -----------------------------------------------------------------------------
 function showItem(s,target){
-if(state.location==="customs"&&keyOf(s)==="pass"&&/seller|customs|merchant/.test(norm(target))){if(!has("pass")){say("You do not have an Admin Section Access Pass.");return;}if(!state.flags.counterweightIssued){give("weight");state.flags.counterweightIssued=true;say("'My apologies, I didn't realise you were with the Weights and Measures Department,' says the customs seller, handing you the broken counterweight. 'It's been broken for a while. If you could fix it and bring it back I'd be very grateful.'");return;}say("The seller nods at your pass.");return;}
+if(state.location==="customs"&&keyOf(s)==="pass"&&/seller|customs|merchant/.test(norm(target))){
+  if(!has("pass")){say("You do not have an Admin Section Access Pass.");return;}
+  if(!state.flags.counterweightIssued){state.flags.counterweightIssued=true;give("weight");say("'My apologies, I didn't realise you were with the Weights and Measures Department,' says the customs seller. 'It's been broken for a while. If you could fix it and bring it back I'd be very grateful.'");return;}
+  if(state.flags.counterweightReturned){say("The seller nods at the pass. 'Yeah, you showed me that before. Thanks for fixing that counterweight, by the way.'");return;}
+  if(has("weight")){say("The seller nods at the pass. 'Yeah, you showed me that before.'");return;}
+  say("The seller nods at the pass. 'Yeah, you showed me that before. Any luck with that counterweight, by the way?'");return;
+}
 
   const i=keyOf(s),
   t=norm(target);
@@ -931,18 +931,31 @@ function dropItem(s){
   say("Dropped: "+display(k)+".");
 }
 // The attendant must personally scan the pass, rather than the player using the kiosk.
-function distractClerk(){
+function distractClerk(deliberate=false){
   if(!has("photo")){say("The Burt Reynolds photograph is not among your possessions.");return;}
   remove("photo");state.flags.clerkDistracted=true;
-  say("The Burt Reynolds photograph slips from Iris's handbag. The clerk snatches it up. 'Oooh, hunky!' He is far too distracted to guard the blotter.");
+  say(deliberate?"You hand the Burt Reynolds photograph directly to the Ministry clerk. He takes it eagerly, stares at it and exclaims, 'Oooh, hunky!' Thoroughly distracted by the photograph, he forgets all about guarding the ink blotter.":"The Burt Reynolds photograph slips from Iris's handbag. The clerk snatches it up. 'Oooh, hunky!' He is far too distracted to guard the blotter.");
 }
 function giveTo(s,target){
-if(state.location==="repairShop"&&/repairman|repairer|shopkeeper/.test(norm(target))){const item=keyOf(s);if(!has(item)){say("You aren't carrying that.");return;}if(item==="weight"){say(state.flags.counterweightRepaired?"'It's fixed,' says the repairman, handing it back.":"The repairman shrugs. 'It's broken.' He hands it back.");return;}if(item==="coins"){if(!has("weight")){say("The repairman asks what you want repaired.");return;}if(state.flags.counterweightRepaired){say("'Already fixed it,' says the repairman.");return;}remove("coins");state.flags.counterweightRepaired=true;say("The repairman takes the coins, suddenly interested. He takes the counterweight back and uses a hammer to knock the ceramic out. He gives you the working counterweight.");return;}say("The repairman is unimpressed.");return;}
+if(state.location==="customs"&&/seller|customs|merchant/.test(norm(target))&&keyOf(s)==="weight"){
+ if(!has("weight")){say("You aren't carrying that.");return;}
+ if(!state.flags.counterweightRepaired){say("The seller refuses to accept the broken counterweight. 'It still needs fixing.'");return;}
+ remove("weight");state.flags.counterweightReturned=true;state.flags.counterweightIssued=true;
+ say("The seller gratefully accepts the repaired counterweight. 'Thank you. Weights and Measures will be delighted.'");return;
+}
+if(state.location==="repairShop"&&/repairman|repairer|shopkeeper/.test(norm(target))){
+ const item=keyOf(s);if(!has(item)){say("You aren't carrying that.");return;}
+ if(item==="pin"){say("I've not got the tools for such delicate work. It's a bit of a paradox, I know, a repairman without the tools to do delicate repairs.");return;}
+ if(item==="weight"){say(state.flags.counterweightRepaired?"'It's fixed,' says the repairman, handing it back.":"The repairman shrugs. 'It's broken.' He hands it back.");return;}
+ if(item==="coins"){if(!has("weight")){say("The repairman asks what you want repaired.");return;}if(state.flags.counterweightRepaired){say("'Already fixed it,' says the repairman.");return;}
+ remove("coins");state.flags.counterweightRepaired=true;say("The repairman takes the coins, suddenly interested. He takes the counterweight back and uses a hammer to knock the sliver of blue ceramic tile out. He gives you the working counterweight.");return;}
+ say("The repairman is unimpressed.");return;
+}
 
   if(state.location==="ministry"&&/clerk|receptionist/.test(norm(target))){
     const i=keyOf(s);
     if(!has(i)){say("You aren't carrying that.");return;}
-    if(i==="photo"){distractClerk();return;}
+    if(i==="photo"){distractClerk(true);return;}
     state.flags.clerkOffers=(state.flags.clerkOffers||0)+1;
     if(i==="coins")say("The clerk sniffs disparagingly. 'There's not enough here to buy a skinny latte.'");
     else if(i==="cd")say("The clerk puts Pet Sounds into his battered CD player, but the scratched disc sticks on the opening notes of 'Wouldn't It Be Nice'. He gives the CD back.");
@@ -961,8 +974,8 @@ if(state.location==="repairShop"&&/repairman|repairer|shopkeeper/.test(norm(targ
   showItem(s,target);
 }
 function completeMinistryForm(){
-  // Only the Ministry clerk can issue the authorisation.
-  if(state.location!=="ministry"){say("The completed application must be submitted at the Ministry. Return to the clerk to obtain authorisation.");return;}
+if(state.location!=="ministry"){say("Return to the Ministry clerk to obtain authorisation.");return;}
+
   if(!has("form")){say("You need an application form from the clerk before you can complete it.");return;}
   if(!state.flags.ministryReferenceFound){say("You do not yet know the departmental reference. Examine the Ministry ink blotter after distracting the clerk.");return;}
   if(!has("pen")){say("You need something to write with. The Ministry no longer supplies pens.");return;}
@@ -985,11 +998,11 @@ function useItem(s,target){
     return;
   }
   if(i==="weight"&&state.location==="customs"&&/scale|counterweight|mechanism/.test(t)){
-    if(!state.flags.counterweightRepaired){say("The counterweight is broken. It needs repairing first.");return;}
+    if(!state.flags.counterweightRepaired){say("the sliver of tile is wedged tight");return;}
     state.objects.bazaar.scaleFixed=true;
     state.flags.crateWeighed=true;
-    remove("weight");
-    say("You clear the sliver of blue ceramic, seat the brass counterweight and balance the scales. A green verification flag rises. The crate's weight is now officially correct.");
+    // Keep the repaired counterweight until the player returns it to the customs seller.
+    say("You seat the repaired brass counterweight in the scales and balance the mechanism. A green verification flag rises. The crate's weight is now officially correct.");
     return;
   }
   if(i==="pass"&&state.location==="kiosk"&&/kiosk|registry|reader|attendant|gate/.test(t)){
@@ -1154,7 +1167,7 @@ function talk(s){
   const t=norm(s),
   l=state.location;
     if(l==="bus"&&/iris|wildthyme/.test(t)){
-      if(state.flags.pinTooWide&&!state.flags.pinFiled){state.flags.metIris=true;say("Iris: Need a metal file, darling? The Boulevard has a workshop for maintaining its prison cells. It is a secret Faction Paradox prison at the end of the universe and the arse end of time. Don't ask how I know. DRIVE TO BOULEVARD when we are aboard the bus.");return;}
+      if(state.flags.pinTooWide&&!state.flags.pinFiled){state.flags.metIris=true;say("Iris: That's from one of those Faction Paradox toys, isn't it? Those buggers dropped them all over the place a few centuries back - or is it forward? I always forget. You'll need to get your hands on one of their tools to file that down.");return;}
       if(!state.flags.metIris){state.flags.metIris=true;say("Iris: I've been summoned back to my homeworld, the Clockworks, chuck, by a call so powerful even I can't resist it. I ran away many regenerations ago, but something has gone terribly wrong with time, and it's my duty to put it right. Come on, darling. We'd better find out what's happened.");}
       else say("Iris: One mystery at a time, darling. The clocks are stopped, the paperwork is multiplying, and I haven't even had lunch.");
       return;
@@ -1217,7 +1230,7 @@ function hint(){
   if(l==="kiosk"&&!state.flags.passIssued)a=["The attendant seems very particular about identification. What could establish your civic details?","Perhaps something among Iris's possessions could tell the attendant precisely who you are.","Examine the handbag's contents. SHOW FILOFAX TO ATTENDANT will establish your identity."];
   else if(l==="kiosk"&&!state.flags.identityKnown)a=["Your access pass has been issued, but the gate is still closed.","The attendant must scan your pass before allowing you through the gate.","GIVE PASS TO ATTENDANT, then GO EAST."];
   else a=({
-    square:["The eastern side of the square is worth exploring.","The registration kiosk is a separate location to the east.","GO EAST to visit the kiosk and its attendant."],bazaar:["Discarded objects sometimes contain reusable parts.","Examine the basket of broken toys and compare what you find.","EXAMINE BASKET, then EXAMINE CAT and EXAMINE PIVOT ROD."],bus:["Iris travels with more luggage than seems plausible.","Examine the luggage rack and the handbag resting on it.","TAKE HANDBAG; examine each of its contents."],customs:["The customs crate's label mentions a verified weight.","The blue ceramic jams the scales; the brass counterweight belongs in the mechanism.","TAKE COUNTERWEIGHT; USE COUNTERWEIGHT ON SCALES; OPEN CRATE; TAKE SEAL."],ministry:["The clerk knows where the temporal disturbance records are held. His noticeboard explains Archive access. The blotter is closely guarded.","Have the access pass scanned; examine the blotter for the Ministry reference. The clock has a vacant pivot. Perhaps a metalworker could adjust a substitute part. Iris may know somewhere.","TALK TO CLERK; TAKE FORM; GIVE PHOTO TO CLERK; EXAMINE BLOTTER; USE PEN ON FORM; USE SEAL ON AUTHORISATION. File the toy pin before repairing the clock."],archiveDoor:["Read the Archive Entry Requirements notice and inspect the security panel.","Read the memo; restore the Ministry clock and present an authenticated writ and genuine seal.","USE AUTHORISATION ON SLOT; USE SEAL ON READER; PRESS MINUTE, PRESS HOUR and PRESS WITNESS; then GO NORTH."],archive:["The indexing machine controls the restricted cabinet.","All three signals must be lit before the release lever works.","PULL LEVER, then TAKE DOSSIER."],palaceGate:["The gate's recess matches the seal from the Clockworks customs storehouse.","The guard requires the genuine Directorate insignia.","Carry the Wax Directorate Seal, DRIVE TO PUSSYWORLD aboard the bus, then GO NORTH to the palace."],greatHall:["The rulers know more than they are saying.","Evidence from the Archive will make their conversation less evasive.","Take the dossier, then TALK TO EMPRESS or TALK TO MOGUL."],royalObservatory:["The last light and the orrery matter. Examine the cabinet.","Repair the telescope with the 40 mm lens; consult the dossier and Palace testimony.","TAKE LENS; USE LENS ON TELESCOPE; PUSH RINGS after discussing the dossier with a ruler."],boulevard:["Someone under the broken lamp knows the Bazaar.","Speak to the Resistance Contact about the seal.","TALK TO CONTACT, then investigate the customs storehouse on the Clockworks."],hyspero:["The missing afternoon is here, but it needs a decision.","Examine the preserved structure and the afternoon itself.","The afternoon is released by arriving with the correct coordinates; the ending describes the restoration."]
+    square:["The eastern side of the square is worth exploring.","The registration kiosk is a separate location to the east.","GO EAST to visit the kiosk and its attendant."],bazaar:["Discarded objects sometimes contain reusable parts.","Examine the basket of broken toys and compare what you find.","EXAMINE BASKET, then EXAMINE CAT and EXAMINE PIVOT ROD."],bus:["Iris travels with more luggage than seems plausible.","Examine the luggage rack and the handbag resting on it.","TAKE HANDBAG; examine each of its contents."],customs:["The customs crate's label mentions a verified weight.","A sliver of blue ceramic tile is wedged into the counterweight. Have it repaired before balancing the scales.","TAKE COUNTERWEIGHT; USE COUNTERWEIGHT ON SCALES; OPEN CRATE; TAKE SEAL."],ministry:["The clerk knows where the temporal disturbance records are held. His noticeboard explains Archive access. The blotter is closely guarded.","Have the access pass scanned; examine the blotter for the Ministry reference. The clock has a vacant pivot. Perhaps a metalworker could adjust a substitute part. Iris may know somewhere.","TALK TO CLERK; TAKE FORM; GIVE PHOTO TO CLERK; EXAMINE BLOTTER; USE PEN ON FORM; USE SEAL ON AUTHORISATION. File the toy pin before repairing the clock."],archiveDoor:["Read the Archive Entry Requirements notice and inspect the security panel.","Read the memo; restore the Ministry clock and present an authenticated writ and genuine seal.","USE AUTHORISATION ON SLOT; USE SEAL ON READER; PRESS MINUTE, PRESS HOUR and PRESS WITNESS; then GO NORTH."],archive:["The indexing machine controls the restricted cabinet.","All three signals must be lit before the release lever works.","PULL LEVER, then TAKE DOSSIER."],palaceGate:["The gate's recess matches the seal from the Clockworks customs storehouse.","The guard requires the genuine Directorate insignia.","Carry the Wax Directorate Seal, DRIVE TO PUSSYWORLD aboard the bus, then GO NORTH to the palace."],greatHall:["The rulers know more than they are saying.","Evidence from the Archive will make their conversation less evasive.","Take the dossier, then TALK TO EMPRESS or TALK TO MOGUL."],royalObservatory:["The last light and the orrery matter. Examine the cabinet.","Repair the telescope with the 40 mm lens; consult the dossier and Palace testimony.","TAKE LENS; USE LENS ON TELESCOPE; PUSH RINGS after discussing the dossier with a ruler."],boulevard:["Someone under the broken lamp knows the Bazaar.","Speak to the Resistance Contact about the seal.","TALK TO CONTACT, then investigate the customs storehouse on the Clockworks."],hyspero:["The missing afternoon is here, but it needs a decision.","Examine the preserved structure and the afternoon itself.","The afternoon is released by arriving with the correct coordinates; the ending describes the restoration."]
   }
   )[l]||["Examine everything.","Talk to the people nearby.","Try sensible combinations of objects and mechanisms."];
   const key="hint_"+l+(l==="kiosk"?(state.flags.passIssued?"_registered":"_identity"):"");
@@ -1289,6 +1302,8 @@ function command(raw){
   if(!text)return;
   out("> "+text,"command");
   const c=norm(text);
+  if(has("weight")&&!state.flags.counterweightRepaired&&/^(?:fix|repair|mend|remove|extract|pry|prise|pull|knock|chip|scrape|cut|loosen|free|clean|break|hammer|hit|smash|use|take out)\b/.test(c)&&/(?:counterweight|weight|ceramic|tile|sliver)/.test(c)&&!(state.location==="customs"&&/scale/.test(c))){say("the sliver of tile is wedged tight");return;}
+
   if(["look","l"].includes(c)){
     describe();
     return;
@@ -1393,6 +1408,8 @@ function command(raw){
       say("You need to be aboard the Number 22 before driving it.");
       return;
     }
+    if(m[1].includes("pussyworld")&&state.flags.busDestination==="pussyworld"){say("It's not really worth driving the bus when you can just step outside, now is it?");return;}
+    if(m[1].includes("clockworks")&&state.flags.busDestination==="clockworks"){say("It's not really worth driving the bus when you can just step outside, now is it?");return;}
     if(m[1].includes("pussyworld")){state.flags.busDestination="pussyworld";say("Iris: Pussyworld it is, darling. We have arrived. GO NORTH to disembark.");return;}
     if(m[1].includes("clockworks")){state.flags.busDestination="clockworks";say("Iris: Back to the Clockworks, darling. They still haven't learnt to loosen up. GO NORTH to disembark.");return;}
     if(m[1].includes("boulevard")){state.location="boulevard";describe();updateStatus();return;}
@@ -1439,7 +1456,8 @@ function submit(){
 }
 $("startForm").addEventListener("submit",e=>{
   e.preventDefault();const name=$("playerName").value.trim().replace(/\s+/g," ").slice(0,32);if(!name){
-    $("startError").textContent="Iris needs something to call you, darling.";$("playerName").focus();return;
+    $("startError").textContent="Iris needs something to call you, darling.";
+$("playerName").focus();return;
   }
   start(name);
 }
@@ -1453,75 +1471,42 @@ document.querySelectorAll("[data-command]").forEach(b=>b.addEventListener("click
   command(b.dataset.command);updateStatus();
 }
 ));
-$("playerName").focus();
 
-// -----------------------------------------------------------------------------
-// 17. Optional admin command tester (not an authentication mechanism)
-// Enabled only when the page URL includes ?admin=1. Normal players do not see it.
-// Commands use the exact same parser and state as manual gameplay.
-// -----------------------------------------------------------------------------
-(function initialiseAdminTester(){
-  if(new URLSearchParams(window.location.search).get('admin')!=='1')return;
-  const panel=$('adminPanel'), area=$('adminCommands'), results=$('adminResults');
-  const progress=$('adminProgress');
-  panel.hidden=false;
-  let queue=[],index=0,stopRequested=false,running=false,records=[];
-  function prepare(){
-    const parsed=area.value.split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&!x.startsWith('#'));
-    if(JSON.stringify(parsed)!==JSON.stringify(queue)){
-      queue=parsed;index=0;records=[];results.textContent='';
-    }
-    return queue.length>0;
-  }
-  // Heuristic only. Narrative refusals and expected puzzle failures can be intentional.
-  function possibleFailure(text){
-    return /(?:you can't|you cannot|you don't|you do not|not authorised|not carrying|not yet|remains shut|refuses|doesn't|cannot|need to|need a|unknown|no useful|i don't understand|too wide|bars the gate|stops you)/i.test(text);
-  }
-  function runOne(){
-    if(index>=queue.length)return false;
-    const text=queue[index++];
-    const log=$('transcript');
-    const previous=log.children.length;
-    let exception='';
-    try{command(text);updateStatus();}catch(error){exception=String(error.message||error);}
-    const response=Array.from(log.children).slice(previous).map(p=>p.textContent).filter(x=>!x.startsWith('> ')).join(' | ');
-    const flagged=!!exception||( $('adminStopOnError').checked&&possibleFailure(response));
-    records.push((flagged?'[REVIEW] ':'')+index+'. '+text+'\n'+(exception||response)+'\nLocation: '+rooms[state.location].name);
-    results.textContent=records.join('\n\n');
-    progress.textContent=index+' / '+queue.length+(flagged?' | Paused for review':'');
-    if(flagged)stopRequested=true;
-    return !flagged;
-  }
-  $('adminRun').addEventListener('click',async()=>{
-    if(running||!prepare())return;
-    running=true;stopRequested=false;
-    while(index<queue.length&&!stopRequested){
-      runOne();
-      await new Promise(resolve=>setTimeout(resolve,0));
-    }
-    running=false;
-  });
-  $('adminStep').addEventListener('click',()=>{
-    if(running||!prepare())return;
-    stopRequested=false;runOne();
-  });
-  $('adminStop').addEventListener('click',()=>{
-    stopRequested=true;progress.textContent='Stopped after '+index+' / '+queue.length;
-  });
-  $('adminReset').addEventListener('click',()=>{
-    if(running){stopRequested=true;progress.textContent='Stopping. Press Reset again once stopped.';return;}
-    const name=state.player;
-    Object.assign(state,defaults());state.player=name;
-    $('startPanel').hidden=true;$('gamePanel').hidden=false;
-    $('transcript').replaceChildren();describe();updateStatus();
-    queue=[];index=0;records=[];results.textContent='';
-    progress.textContent='Fresh game ready.';
-  });
-  $('adminExport').addEventListener('click',()=>{
-    const blob=new Blob([records.join('\n\n')],{type:'text/plain;charset=utf-8'});
-    const url=URL.createObjectURL(blob),link=document.createElement('a');
-    link.href=url;link.download='Silver_Level_Test_Project_v1_4_0_test_log.txt';link.click();
-    setTimeout(()=>URL.revokeObjectURL(url),1000);
-  });
-})();
+// Developer-only batch command tester. The URL flag is not authentication.
+const adminEnabled=new URLSearchParams(window.location.search).get("admin")==="1";
+const adminPanel=$("adminPanel");
+adminPanel.hidden=!adminEnabled;
+let adminQueue=[],adminIndex=0,adminStopped=false,adminHistory=[];
+function adminPrepare(){
+  const lines=$("adminCommands").value.split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&!x.startsWith("#"));
+  if(adminIndex>=adminQueue.length||adminQueue.join("\n")!==lines.join("\n")){adminQueue=lines;adminIndex=0;adminHistory=[];$("adminResults").textContent="";}
+  if($("gamePanel").hidden)start("Admin Tester");
+}
+function adminExecuteOne(){
+  if(adminStopped||adminIndex>=adminQueue.length)return false;
+  const cmd=adminQueue[adminIndex++],log=$("transcript"),before=log.children.length;
+  const prevLocation=state.location,prevInventory=state.inventory.slice();
+  command(cmd);updateStatus();
+  const output=Array.from(log.children).slice(before).map(n=>n.textContent).filter(Boolean).join(" | ");
+  const record=`${adminIndex}. ${cmd}\n   ${output||"(transcript refreshed)"}\n   Location: ${rooms[state.location].name}; Inventory: ${state.inventory.map(display).join(", ")||"empty"}`;
+  adminHistory.push(record);$("adminResults").textContent=adminHistory.join("\n\n");
+  const failed=/(?:you can't|you cannot|you do not|you aren't|not yet|need to|must|refuses|stops you|don't understand|doesn't work|not really worth|wedged tight|not carrying|already)/i.test(output);
+  $("adminProgress").textContent=`${adminIndex} of ${adminQueue.length} commands completed${failed?" (possible error)":""}.`;
+  if(failed&&$("adminStopOnError").checked){adminStopped=true;return false;}
+  return adminIndex<adminQueue.length;
+}
+$("adminRun").addEventListener("click",()=>{adminPrepare();adminStopped=false;while(adminExecuteOne()){};});
+$("adminStep").addEventListener("click",()=>{adminPrepare();adminStopped=false;adminExecuteOne();});
+$("adminStop").addEventListener("click",()=>{adminStopped=true;$("adminProgress").textContent="Stopped.";});
+$("adminReset").addEventListener("click",()=>{
+  Object.assign(state,defaults());adminQueue=[];adminIndex=0;adminStopped=false;adminHistory=[];
+  $("transcript").replaceChildren();$("adminResults").textContent="";$("adminProgress").textContent="Reset to start of adventure.";
+  $("startPanel").hidden=false;$("gamePanel").hidden=true;updateStatus();
+});
+$("adminExport").addEventListener("click",()=>{
+  const blob=new Blob([adminHistory.join("\n\n")||"No test commands executed."],{type:"text/plain;charset=utf-8"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="iris-admin-test-log.txt";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+
+$("playerName").focus();
 </script></body></html>
