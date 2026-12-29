@@ -170,7 +170,7 @@ input:focus-visible{
 </head>
 <body>
 <div class="shell">
-<header class="masthead"><h1>IRIS WILDTHYME</h1><p>THE PARADOX OF THE MISSING AFTERNOON — v1.4.2</p></header>
+<header class="masthead"><h1>IRIS WILDTHYME</h1><p>THE PARADOX OF THE MISSING AFTERNOON — v1.5</p></header>
 
 
 <section id="startPanel" class="panel"><form id="startForm"><label for="playerName">What's your name, lovey?</label><input id="playerName" type="text" maxlength="32" autocomplete="nickname" required placeholder="Your name"><button type="submit">START ADVENTURE</button><p id="startError" role="alert"></p></form></section>
@@ -185,7 +185,7 @@ input:focus-visible{
 "use strict";
 // -----------------------------------------------------------------------------
 // 1. Persistent state and DOM helpers
-// v1.4.2 uses a separate save key so older puzzle states cannot bypass new dependencies.
+// v1.5 uses a separate save key so older puzzle states cannot bypass new dependencies.
 // defaults() creates the starting location, empty inventory and puzzle flags.
 // -----------------------------------------------------------------------------
 const SAVE_KEY="SilverLevelTestProject_v142_save",
@@ -230,7 +230,7 @@ const rooms={
     }
     ,
     objects:{
-      dashboard:"NEARBY DESTINATIONS: The Clockworks; The Boulevard; Pussyworld; Hyspero. A panel of illuminated buttons controls the Number 22. The clock reads 3:17. The plaque certifies the vehicle as transtemporal.",
+      dashboard:"NEARBY DESTINATIONS:\n• The Clockworks\n• The Boulevard\n• Pussyworld\n• Hyspero. A panel of illuminated buttons controls the Number 22. The clock reads 3:17. The plaque certifies the vehicle as transtemporal.",
       clock:"The dashboard clock is stopped at precisely 3:17. Its minute hand trembles.",
       plaque:"The brass plaque certifies the bus as transtemporal. Someone has scratched beneath it: 'CERTIFICATION EXPIRES WHENEVER.'",
       windscreen:"Beyond the windscreen, the sky is the colour of an old bruise and has the vague shape of a municipal filing cabinet.",
@@ -406,9 +406,9 @@ const rooms={
   ,
   boulevard:{
     name:"The Boulevard Prison",
-    desc:"The Boulevard is a secret Faction Paradox prison at the end of the universe and the arse end of time, masquerading as an avenue of shuttered shops, boarded-up buildings and never-open cafés. The time-travelling voodoo cult imprisons its own dangerous members here. A broken streetlamp flickers above a Resistance Contact. A Faction Paradox notice is pasted to a wall. A prison maintenance workshop lies north; the Number 22 waits south.",
+    desc:"The Boulevard is a secret Faction Paradox prison at the end of the universe and the arse end of time, masquerading as an avenue of shuttered shops, boarded-up buildings and never-open cafés. The time-travelling voodoo cult imprisons its own dangerous members here. A broken streetlamp flickers beside the prison road. A Faction Paradox notice is pasted to a wall. A prison maintenance workshop lies north; the Number 22 waits south.",
     exits:{
-      north:"workshop",south:"bus"
+      north:"workshop",south:"bus",east:"prisonCell"
     }
     ,
     objects:{
@@ -422,11 +422,13 @@ const rooms={
     }
   }
   ,
+  prisonCell:{name:"The Prison Cell",desc:"A prison cell, but not as you might expect. Rather than a small grey square, this is a gorgeous, if overly fussy, drawing room, with too much furniture and a ghastly mural of Grimsby on the wall. A slim, debonair man sits in a smoking jacket, velvet trousers and maroon leather slippers. He is smoking a cigarette in a long holder and smiles as you enter. Good afternoon, he says, politely. My name is Noel Coward and I must say I'm delighted to have some civilised company. Those fellows with the skulls on their heads are quite, quite tiresome. On a table by his side sits THE PINKING SHEARS.",exits:{west:"boulevard"},objects:{noel:"Noel Coward smokes in a long holder.","pinking shears":"Pinking shears, scissors with saw-toothed blades designed to cut fabric in a zigzag pattern. Iris appears to recognise them.",mural:"A ghastly mural of Grimsby."}},
+  holdingCell:{name:"The Holding Cell",desc:"A plain grey square of a room with a bench along one wall, a high barred window, and massive great metal door, now locked.",exits:{},objects:{bench:"A plain bench.",window:"High and barred.",door:"A massive locked metal door."}},
   workshop:{
     name:"Boulevard Prison Maintenance Workshop",
-    desc:"A cramped workshop serves Faction Paradox's prison cells. A tool rack hangs above a scarred workbench. A metal file lies among screwdrivers, oil cans and spare lock parts. The prison avenue is south.",
+    desc:"A cramped workshop serves Faction Paradox's prison cells. An empty tool rack hangs above a scarred workbench. A metal file lies among screwdrivers, oil cans and spare lock parts. The prison avenue is south.",
     exits:{south:"boulevard"},
-    objects:{"tool rack":"A rack of tools used to maintain the prison cell locks.",workbench:"A scarred bench covered in filings and maintenance notes.","metal file":"A coarse steel file for smoothing and narrowing metal parts, especially the prison cell lock fittings.",file:"A steel file with a worn wooden handle.",screwdrivers:"Several screwdrivers, none suitable for precision filing.","oil cans":"Oil cans marked PROPERTY OF FACTION PARADOX.","lock parts":"Spare prison cell lock parts, sorted by size.","maintenance notes":"The notes mention filing down replacement metal fittings to fit ageing cell locks.",cells:"The cells are maintained from this workshop; their locks are notoriously temperamental."}
+    objects:{"tool rack":"An empty tool rack, bolted in place and far too heavy to take.",workbench:"A scarred workbench covered in filings and maintenance notes, far too heavy to move.","metal file":"A coarse steel file for smoothing and narrowing metal parts, especially the prison cell lock fittings.",file:"A steel file with a worn wooden handle.",screwdrivers:"Several screwdrivers, none suitable for precision filing.","oil cans":"Several oil cans marked PROPERTY OF FACTION PARADOX. One is small enough to carry.","lock parts":"Broken and filthy spare lock parts, not worth taking.","maintenance notes":"The notes mention filing down replacement metal fittings to fit ageing cell locks.",cells:"The cells are maintained from this workshop; their locks are notoriously temperamental."}
   },
   hyspero:{
     name:"Hyspero — Penumbra of Galaxy's Ultimate Portion",
@@ -622,9 +624,10 @@ function describe(){
   heading.className="line room-heading";
   heading.textContent=room.name.toUpperCase();
   log.appendChild(heading);
-  if(state.location==="bus")say("Current landing: "+(state.flags.busDestination==="pussyworld"?"Pussyworld":"the Clockworks")+". DRIVE TO PUSSYWORLD or DRIVE TO CLOCKWORKS to change worlds; GO NORTH to disembark.");
+  if(state.location==="bus")say("Current landing: "+(state.flags.busDestination==="pussyworld"?"Pussyworld":state.flags.busDestination==="boulevard"?"the Boulevard":"the Clockworks")+". GO NORTH to disembark.");
   // Split room prose at sensible sentence boundaries, retaining authored paragraph breaks.
   const roomText=(state.location==="customs"&&state.flags.counterweightRepaired)?room.desc.replace("A sliver of blue ceramic tile is wedged into the counterweight.","The repaired counterweight is ready for the scales."):room.desc;
+  if(state.location==="boulevard"&&state.flags.noelHelp)say(state.flags.contactRevealed?"The Resistance Contact stands beneath the street light.":"A man stands beneath the street light.");
   const paragraphs=roomText.split(/\n\s*\n/).flatMap(p=>{
     const sentences=p.match(/[^.!?]+[.!?]+(?:[\"']|$)?|[^.!?]+$/g)||[p];
     const chunks=[];
@@ -725,7 +728,7 @@ function revealPanic(){
 }
 function move(d){
   if(state.location==="kiosk"&&d==="east"&&!state.flags.identityKnown){say(state.flags.passIssued?"The attendant stops you. 'Your pass has been issued, but it has not been scanned. GIVE PASS TO ATTENDANT first.'":"The attendant bars the gate. An issued and scanned pass is required.");return;}
-  const dest=(state.location==="bus"&&d==="north"&&state.flags.busDestination==="pussyworld")?"pussyworld":rooms[state.location].exits[d];
+  const dest=(state.location==="bus"&&d==="north"&&state.flags.busDestination==="pussyworld")?"pussyworld":(state.location==="bus"&&d==="north"&&state.flags.busDestination==="boulevard")?"boulevard":rooms[state.location].exits[d];
   if(!dest){
     say("You can't go that way.");
     return;
@@ -1297,11 +1300,38 @@ function restore(){
 // Routes recognised command variations to their gameplay handlers.
 // Keep the order of patterns from specific to general.
 // -----------------------------------------------------------------------------
+function boulevardEvent(c){
+ const f=state.flags,l=state.location;
+ if(l==="prisonCell"){
+  if(/^(?:examine|x|look at|take|get) (?:noel'?s? )?(?:smoking jacket|jacket|velvet trousers|trousers|slippers|shoes|clothing|clothes|coat)$/.test(c)){say("Now then, dear boy, I think that's rather personal, don't you? At least offer to buy me dinner first.");return true;}
+  if(/^(?:take|get|pick up) (?:the )?pinking shears$/.test(c)){say("Iris slaps your hand. 'Those can be dangerous if you don't know what you're doing'.");return true;}
+  if(/^(?:talk|speak) to (?:noel|noel coward)$/.test(c)){f.noelQuestion=true;say("I'd recognise you anywhere, Iris! And young Panda! Is this your latest ... ahem ... travelling companion? Have you come to rescue me from this dreadfully middle-class hellhole, little newbie?");return true;}
+  if(f.noelQuestion&&/^(yes|no)$/.test(c)){f.noelQuestion=false;if(c==="no")say("In that case, do excuse me. One of the guards left a copy of Archbishop Robert Runcie's collected speeches for me to read, and even that level of dullness compares favourably to this tedious discourse.");else{f.noelHelp=true;say("Well, that's very kind of you, but Marlene promised to pop in for tea later, so it's not really convenient. Also, opening my cell door will have alerted those terribly gauche Godfathers to your presence, so you'd best scarper. He reaches for his pinking shears and snips them in the air. 'There you go, I've cut a tiny hole outside. With some luck, one of the Resistance will notice and help you escape.'");}return true;}
+ }
+ if(l==="boulevard"){
+  if(/^(?:examine|x|look at) (?:the )?(?:man|contact|resistance contact)$/.test(c)){say(f.noelHelp?"A non descript sort of man, except for the heavy black cloak and the skull mask of a lemming covering his face.":"Nobody is beneath the street light.");return true;}
+  if(/^(?:talk|speak) to (?:the )?(?:man|contact|resistance contact)$/.test(c)){if(!f.noelHelp)say("Nobody is beneath the street light.");else if(!f.contactRevealed){f.contactRevealed=true;f.guardTurns=0;say("The man reveals that he is a Resistance Contact. A noise along the street is immediately identified as an approaching squad of Faction Guards!");}else say("The Resistance Contact looks towards the approaching guards.");return true;}
+  if(/^(?:take|get) (?:the )?(?:black )?cloak$/.test(c)){if(f.contactRevealed){f.hasCloak=true;say("You take the black cloak.");}else say("There is no cloak to take.");return true;}
+  if(/^(?:take|get) (?:the )?(?:lemming (?:skull )?)?mask$/.test(c)){if(f.contactRevealed){f.hasMask=true;say("You take the lemming skull mask.");}else say("There is no mask to take.");return true;}
+  if(/^(?:wear|put on) (?:the )?(?:black )?cloak$/.test(c)){if(f.hasCloak){f.wearsCloak=true;say("You wear the black cloak.");}else say("You have no cloak.");return true;}
+  if(/^(?:wear|put on) (?:the )?(?:lemming (?:skull )?)?mask$/.test(c)){if(f.hasMask){f.wearsMask=true;say("You wear the lemming skull mask.");}else say("You have no mask.");return true;}
+  if(/^(?:talk|speak) to (?:the )?(?:guards|faction guards)$/.test(c)){if(!f.guardsArrived)say("The guards are still approaching.");else if(f.wearsCloak&&f.wearsMask){say("Player: 'I'm just taking this lot to Holding. Iris Wildthyme and Panda would you believe? And this one is some kind of spy from the Great Houses.' Guard: 'Godfather Valentine will be pleased with you! He's wanted that Panda back for ages!' The guards leave. Normal play resumes.");f.guardsGone=true;f.guardsArrived=false;}else{say("Guard: 'Hold it right there! I don't know who you lot are, but I know you're not supposed to be out in the road like this. I reckon we better stick you in a holding cell and see what Godfather Valentine has to say about it.'");state.location="holdingCell";describe();}return true;}
+ }
+ if(l==="workshop"){
+  if(/^(?:take|get) (?:an? |the )?(?:oil can|oil cans)$/.test(c)){if(f.oilTaken)say("Several oil cans remain, but you've already taken one.");else{f.oilTaken=true;state.inventory.push("oilCan");say("You take one oil can, leaving several behind.");}return true;}
+  if(/^(?:take|get) (?:the )?(?:tool rack|empty tool rack|workbench|bench|spare lock parts|lock parts)$/.test(c)){say(/lock parts/.test(c)?"The spare lock parts are broken and filthy.":"It's too heavy to take.");return true;}
+ }
+ return false;
+}
 function command(raw){
   const text=String(raw).trim();
   if(!text)return;
   out("> "+text,"command");
   const c=norm(text);
+  if(state.flags.contactRevealed&&!state.flags.guardsGone&&state.location==="boulevard"&&!state.flags.guardsArrived){state.flags.guardTurns=(state.flags.guardTurns||0)+1;if(state.flags.guardTurns>=5){state.flags.guardsArrived=true;say("A squad of Faction Guards surrounds Iris, Panda and you!");}}
+  if(boulevardEvent(c))return;
+  if(state.location==="boulevard"&&state.flags.guardsArrived&&!state.flags.guardsGone&&/^(?:n|s|e|w|north|south|east|west|go |drive |board )/.test(c)){say("The guards block your path. Speak to them.");return;}
+
   if(has("weight")&&!state.flags.counterweightRepaired&&/^(?:fix|repair|mend|remove|extract|pry|prise|pull|knock|chip|scrape|cut|loosen|free|clean|break|hammer|hit|smash|use|take out)\b/.test(c)&&/(?:counterweight|weight|ceramic|tile|sliver)/.test(c)&&!(state.location==="customs"&&/scale/.test(c))){say("the sliver of tile is wedged tight");return;}
 
   if(["look","l"].includes(c)){
@@ -1412,7 +1442,7 @@ function command(raw){
     if(m[1].includes("clockworks")&&state.flags.busDestination==="clockworks"){say("It's not really worth driving the bus when you can just step outside, now is it?");return;}
     if(m[1].includes("pussyworld")){state.flags.busDestination="pussyworld";say("Iris: Pussyworld it is, darling. We have arrived. GO NORTH to disembark.");return;}
     if(m[1].includes("clockworks")){state.flags.busDestination="clockworks";say("Iris: Back to the Clockworks, darling. They still haven't learnt to loosen up. GO NORTH to disembark.");return;}
-    if(m[1].includes("boulevard")){state.location="boulevard";describe();updateStatus();return;}
+    if(m[1].includes("boulevard")){state.flags.busDestination="boulevard";state.location="boulevard";describe();updateStatus();return;}
     if(m[1].includes("hyspero")){
       if(state.flags.coordinates){
         state.location="hyspero";
