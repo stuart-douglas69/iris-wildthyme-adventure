@@ -170,7 +170,7 @@ input:focus-visible{
 </head>
 <body>
 <div class="shell">
-<header class="masthead"><h1>IRIS WILDTHYME</h1><p>THE PARADOX OF THE MISSING AFTERNOON — v1.5</p></header>
+<header class="masthead"><h1>IRIS WILDTHYME</h1><p>THE PARADOX OF THE MISSING AFTERNOON — v1.5.1</p></header>
 
 
 <section id="startPanel" class="panel"><form id="startForm"><label for="playerName">What's your name, lovey?</label><input id="playerName" type="text" maxlength="32" autocomplete="nickname" required placeholder="Your name"><button type="submit">START ADVENTURE</button><p id="startError" role="alert"></p></form></section>
@@ -185,10 +185,10 @@ input:focus-visible{
 "use strict";
 // -----------------------------------------------------------------------------
 // 1. Persistent state and DOM helpers
-// v1.5 uses a separate save key so older puzzle states cannot bypass new dependencies.
+// v1.5.1 uses a separate save key so older puzzle states cannot bypass new dependencies.
 // defaults() creates the starting location, empty inventory and puzzle flags.
 // -----------------------------------------------------------------------------
-const SAVE_KEY="SilverLevelTestProject_v142_save",
+const SAVE_KEY="SilverLevelTestProject_v151_save",
 $=id=>document.getElementById(id);
 const defaults=()=>({
   player:"traveller",location:"bus",inventory:[],flags:{
@@ -422,7 +422,7 @@ const rooms={
     }
   }
   ,
-  prisonCell:{name:"The Prison Cell",desc:"A prison cell, but not as you might expect. Rather than a small grey square, this is a gorgeous, if overly fussy, drawing room, with too much furniture and a ghastly mural of Grimsby on the wall. A slim, debonair man sits in a smoking jacket, velvet trousers and maroon leather slippers. He is smoking a cigarette in a long holder and smiles as you enter. Good afternoon, he says, politely. My name is Noel Coward and I must say I'm delighted to have some civilised company. Those fellows with the skulls on their heads are quite, quite tiresome. On a table by his side sits THE PINKING SHEARS.",exits:{west:"boulevard"},objects:{noel:"Noel Coward smokes in a long holder.","pinking shears":"Pinking shears, scissors with saw-toothed blades designed to cut fabric in a zigzag pattern. Iris appears to recognise them.",mural:"A ghastly mural of Grimsby."}},
+  prisonCell:{name:"The Prison Cell",desc:"A gorgeous, if overly fussy, drawing room, with too much furniture and a ghastly mural of Grimsby on the wall. Noel Coward sits in his smoking jacket, velvet trousers and maroon leather slippers, smoking a cigarette in a long holder. The pinking shears rest on the table beside him.",exits:{west:"boulevard"},objects:{noel:"Noel Coward smokes in a long holder.","pinking shears":"Pinking shears, scissors with saw-toothed blades designed to cut fabric in a zigzag pattern. Iris appears to recognise them.",mural:"A ghastly mural of Grimsby."}},
   holdingCell:{name:"The Holding Cell",desc:"A plain grey square of a room with a bench along one wall, a high barred window, and massive great metal door, now locked.",exits:{},objects:{bench:"A plain bench.",window:"High and barred.",door:"A massive locked metal door."}},
   workshop:{
     name:"Boulevard Prison Maintenance Workshop",
@@ -627,7 +627,10 @@ function describe(){
   if(state.location==="bus")say("Current landing: "+(state.flags.busDestination==="pussyworld"?"Pussyworld":state.flags.busDestination==="boulevard"?"the Boulevard":"the Clockworks")+". GO NORTH to disembark.");
   // Split room prose at sensible sentence boundaries, retaining authored paragraph breaks.
   const roomText=(state.location==="customs"&&state.flags.counterweightRepaired)?room.desc.replace("A sliver of blue ceramic tile is wedged into the counterweight.","The repaired counterweight is ready for the scales."):room.desc;
-  if(state.location==="boulevard"&&state.flags.noelHelp)say(state.flags.contactRevealed?"The Resistance Contact stands beneath the street light.":"A man stands beneath the street light.");
+  if(state.location==="boulevard"&&state.flags.noelHelp){
+      // Appears after Noel's YES, including on subsequent LOOK commands.
+      say(state.flags.contactRevealed?"The Resistance Contact stands beneath the street light.":"A man stands beneath the street light.");
+    }
   const paragraphs=roomText.split(/\n\s*\n/).flatMap(p=>{
     const sentences=p.match(/[^.!?]+[.!?]+(?:[\"']|$)?|[^.!?]+$/g)||[p];
     const chunks=[];
@@ -1189,7 +1192,7 @@ function talk(s){
     say(state.flags.crateWeighed?"Seller: The scales are satisfied. The crate may now be opened. I shall deny knowledge of its contents.":"Seller: Municipal spoons, Directorate property. Balance the scales and I can open the crate. The blue ceramic has been a nuisance for weeks.");
     return;
   }
-  if(l==="boulevard"&&/contact|resistance/.test(t)){
+  if(l==="boulevard"&&state.flags.contactRevealed&&/contact|resistance/.test(t)){
     say(state.flags.sealFound?"Contact: You found the seal. Customs officials trust scales more than people.":"Contact: A Directorate seal was impounded in the Clockworks customs storehouse, in a crate marked MUNICIPAL SPOONS. The Seller insists the weight be verified. The counterweight mechanism is notoriously temperamental.");
     return;
   }
@@ -1304,9 +1307,13 @@ function boulevardEvent(c){
  const f=state.flags,l=state.location;
  if(l==="prisonCell"){
   if(/^(?:examine|x|look at|take|get) (?:noel'?s? )?(?:smoking jacket|jacket|velvet trousers|trousers|slippers|shoes|clothing|clothes|coat)$/.test(c)){say("Now then, dear boy, I think that's rather personal, don't you? At least offer to buy me dinner first.");return true;}
-  if(/^(?:take|get|pick up) (?:the )?pinking shears$/.test(c)){say("Iris slaps your hand. 'Those can be dangerous if you don't know what you're doing'.");return true;}
-  if(/^(?:talk|speak) to (?:noel|noel coward)$/.test(c)){f.noelQuestion=true;say("I'd recognise you anywhere, Iris! And young Panda! Is this your latest ... ahem ... travelling companion? Have you come to rescue me from this dreadfully middle-class hellhole, little newbie?");return true;}
-  if(f.noelQuestion&&/^(yes|no)$/.test(c)){f.noelQuestion=false;if(c==="no")say("In that case, do excuse me. One of the guards left a copy of Archbishop Robert Runcie's collected speeches for me to read, and even that level of dullness compares favourably to this tedious discourse.");else{f.noelHelp=true;say("Well, that's very kind of you, but Marlene promised to pop in for tea later, so it's not really convenient. Also, opening my cell door will have alerted those terribly gauche Godfathers to your presence, so you'd best scarper. He reaches for his pinking shears and snips them in the air. 'There you go, I've cut a tiny hole outside. With some luck, one of the Resistance will notice and help you escape.'");}return true;}
+  if(/^(?:take|get|pick up) (?:the )?(?:pinking )?shears$/.test(c)){say("Iris slaps your hand. 'Those can be dangerous if you don't know what you're doing'.");return true;}
+  if(/^(?:talk|speak) to (?:noel|noel coward)$/.test(c)){
+    f.noelQuestion=true;
+    say(f.noelDeclined?"Oh, you again! Have you decided you want to rescue me yet?":"I'd recognise you anywhere, Iris! And young Panda! Is this your latest ... ahem ... travelling companion? Have you come to rescue me from this dreadfully middle-class hellhole, little newbie?");
+    return true;
+  }
+  if(f.noelQuestion&&/^(yes|no)$/.test(c)){f.noelQuestion=false;if(c==="no"){f.noelDeclined=true;say("In that case, do excuse me. One of the guards left a copy of Archbishop Robert Runcie's collected speeches for me to read, and even that level of dullness compares favourably to this tedious discourse.");}else{f.noelDeclined=false;f.noelHelp=true;say("Well, that's very kind of you, but Marlene promised to pop in for tea later, so it's not really convenient. Also, opening my cell door will have alerted those terribly gauche Godfathers to your presence, so you'd best scarper.\n\nHe reaches for his pinking shears and snips them in the air. 'There you go, I've cut a tiny hole outside. With some luck, one of the Resistance will notice and help you escape.'");}return true;}
  }
  if(l==="boulevard"){
   if(/^(?:examine|x|look at) (?:the )?(?:man|contact|resistance contact)$/.test(c)){say(f.noelHelp?"A non descript sort of man, except for the heavy black cloak and the skull mask of a lemming covering his face.":"Nobody is beneath the street light.");return true;}
