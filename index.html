@@ -170,7 +170,7 @@ input:focus-visible{
 </head>
 <body>
 <div class="shell">
-<header class="masthead"><h1>IRIS WILDTHYME</h1><p>THE PARADOX OF THE MISSING AFTERNOON — v1.5.4</p></header>
+<header class="masthead"><h1>IRIS WILDTHYME</h1><p>THE PARADOX OF THE MISSING AFTERNOON — v1.5.5</p></header>
 
 
 <section id="startPanel" class="panel"><form id="startForm"><label for="playerName">What's your name, lovey?</label><input id="playerName" type="text" maxlength="32" autocomplete="nickname" required placeholder="Your name"><button type="submit">START ADVENTURE</button><p id="startError" role="alert"></p></form></section>
@@ -185,10 +185,10 @@ input:focus-visible{
 "use strict";
 // -----------------------------------------------------------------------------
 // 1. Persistent state and DOM helpers
-// v1.5.4 uses a separate save key so older puzzle states cannot bypass new dependencies.
+// v1.5.5 uses a separate save key so older puzzle states cannot bypass new dependencies.
 // defaults() creates the starting location, empty inventory and puzzle flags.
 // -----------------------------------------------------------------------------
-const SAVE_KEY="SilverLevelTestProject_v153_save",
+const SAVE_KEY="SilverLevelTestProject_v155_save",
 $=id=>document.getElementById(id);
 const defaults=()=>({
   player:"traveller",location:"bus",inventory:[],flags:{
@@ -312,7 +312,7 @@ const rooms={
       slot:"The slot accepts a folded official authorisation. 'DO NOT INSERT PERSONAL CORRESPONDENCE, FOOD OR SMALL ANIMALS.'",
       reader:"An old wax-seal reader, retained as part of the security installation. It is no longer required for access.",
       panel:"An obsolete clockwork panel. Its old controls are no longer connected to the Archive door.",
-      notice:"ARCHIVE ENTRY REQUIREMENTS\n\n• Insert a completed, authenticated Transtemporal Archive Authorisation into the document slot.","archive entry requirements":"ARCHIVE ENTRY REQUIREMENTS\n\n• Insert a completed, authenticated Transtemporal Archive Authorisation into the document slot.",memo:"Maintenance memo: The Ministry clock stopped at 3:17 and requires a replacement escapement pin. The Archive now uses document authorisation alone.",
+      notice:"ARCHIVE ENTRY REQUIREMENTS\n\n• Insert a completed, authenticated Transtemporal Archive Authorisation into the document slot.\nNo eating. No drinking. No smoking.","archive entry requirements":"ARCHIVE ENTRY REQUIREMENTS\n\n• Insert a completed, authenticated Transtemporal Archive Authorisation into the document slot.",memo:"Maintenance memo: The Ministry clock stopped at 3:17 and requires a replacement escapement pin. The Archive now uses document authorisation alone.",
       signals:"The former signal controls are disconnected.",
       "reset control":"An obsolete reset control with no current function."
     }
@@ -320,7 +320,7 @@ const rooms={
   ,
   archive:{
     name:"The Transtemporal Archive",
-    desc:"Filing cabinets stretch into catalogued darkness. Strange shapes gibber and moan in the far distance, where filing cabinets have been metamorphosed by leaking time energy into something altogether stranger.\n\nNearby, someone has left an accounting machine has a metal lever sitting on a desk. Also on the desk are a picture in a frame, a plate of what was once food, now so covered in mould that it has spawned entire miniature Empires, which have risen, had their time in the (metaphorical) sun and then fallen away into dust.\n\nBy the door, a hand-written sign reading RESTRICTED DOSSIERS hangs from a locked cabinet.",
+    desc:"Wide glass windows are set into the ceiling, through which the sun shines down. Filing cabinets stretch into catalogued darkness. Strange shapes gibber and moan in the far distance, where filing cabinets have been metamorphosed by leaking time energy into something altogether stranger.\n\nNearby, someone has left an accounting machine has a metal lever sitting on a desk. Also on the desk are a picture in a frame, a plate of what was once food, now so covered in mould that it has spawned entire miniature Empires, which have risen, had their time in the (metaphorical) sun and then fallen away into dust.\n\nBy the door, a hand-written sign reading RESTRICTED DOSSIERS hangs from a locked cabinet.",
     exits:{
       south:"archiveDoor"
     }
@@ -328,7 +328,7 @@ const rooms={
     objects:{
       machine:"An old accounting machine with a metal lever. It has no connection to the cabinets.",
       lamps:"The old signal lamps are disconnected and no longer used.",
-      cabinet:"A cabinet with a hand-written RESTRICTED DOSSIERS sign. Its door can be opened.",
+      cabinet:"A cabinet with a hand-written RESTRICTED DOSSIERS sign. Its door is locked.",
       lever:"A metal lever on the accounting machine.",
       dust:"Archive dust is measured in geological epochs.",
       "filing cabinets":"The cabinets contain correspondence about events that have not yet been authorised to occur."
@@ -423,10 +423,15 @@ const rooms={
   }
   ,
   prisonCell:{name:"The Prison Cell",desc:"A gorgeous, if overly fussy, drawing room, with too much furniture and a ghastly mural of Grimsby on the wall. Noel Coward sits in his smoking jacket, velvet trousers and maroon leather slippers, smoking a cigarette in a long holder. The pinking shears rest on the table beside him.",exits:{west:"boulevard"},objects:{noel:"Noel Coward smokes in a long holder.","pinking shears":"Pinking shears, scissors with saw-toothed blades designed to cut fabric in a zigzag pattern. Iris appears to recognise them.",mural:"A ghastly mural of Grimsby.",paperclip:"Some sheets of paper at Noel's side are held together with a paperclip.",papers:"The paper contains random jottings for Noel's new play, THE PRISON DIARIES."}},
-  holdingCell:{name:"The Holding Cell",desc:"A plain grey square of a room with a bench along one wall, a high barred window, and massive great metal door, now locked.",exits:{},objects:{bench:"A plain bench.",window:"High and barred.",door:"A massive locked metal door."}},
+  corridor:{name:"Corridor",desc:"A long grey corridor that stretches into infinity in both directions. This appears to be the back of the cells. Approximately every twenty feet there is a door, though one without lock or handle.",exits:{south:"holdingCell",east:"easternCorridors",west:"westernCorridors"},objects:{}},
+  easternCorridors:{name:"Eastern Corridors",desc:"The corridor stretches for longer than an infinity of sperm whales nose to tail.",exits:{west:"corridor"},objects:{}},
+  westernCorridors:{name:"Western Corridors",desc:"The corridor stretches like bubble gum in the seventies. Stickily.",exits:{east:"corridor",north:"controlCentre"},objects:{}},
+  controlCentre:{name:"Boulevard Control Centre",desc:"If you were expecting something full of skulls and black drapes, like a teenage Goth's bedroom, you weren't far off the mark. Imagine that, but add in lots of futuristic looking gizmos, widgets and doo-dahs, plus a faint smell of blood in the air. A black-clad figure - GODFATHER VALENTINE - stands with his back to you, gazing at a long screen, on which a multitude of locations are shown, each in their own little square. You recognise Noel in his room, still smoking.",exits:{south:"westernCorridors",east:"cupboard"},objects:{valentine:"Godfather Valentine watches the surveillance screen.",screen:"A surveillance screen shows many cells, including Noel's room."}},
+  cupboard:{name:"Cupboard",desc:"A small utility closet. Even time travelling, skull wearing voodoo cultists need somewhere to keep the mops.",exits:{west:"controlCentre"},objects:{mop:"The mop is a tatty one with a wooden handle.",bucket:"The bucket is made of tin and looks like its recently been polished, it's so shiny.",bleach:"The bottle of bleach is half full. The lid is jammed on and it cannot be opened."}},
+  holdingCell:{name:"The Holding Cell",desc:"A plain grey square of a room with a bench along one wall, a high barred window, and massive great metal door, now locked.",exits:{north:"corridor"},objects:{bench:"A plain bench.",window:"High and barred.",door:"A massive locked metal door."}},
   workshop:{
     name:"Boulevard Prison Maintenance Workshop",
-    desc:"A cramped workshop serves Faction Paradox's prison cells. An empty tool rack hangs above a scarred workbench. A metal file lies among screwdrivers, oil cans and spare lock parts. The prison avenue is south.",
+    desc:"A cramped workshop serves Faction Paradox's prison cells. An empty tool rack hangs above a scarred workbench. An advanced metal working gizmo lies among screwdrivers, oil cans and spare lock parts. The prison avenue is south.",
     exits:{south:"boulevard"},
     objects:{glue:"A small bottle of glue, only half full.","tool rack":"An empty tool rack, bolted in place and far too heavy to take.",workbench:"A scarred workbench covered in filings and maintenance notes, far too heavy to move.","metal file":"A coarse steel file for smoothing and narrowing metal parts, especially the prison cell lock fittings.",file:"A steel file with a worn wooden handle.",screwdrivers:"Several screwdrivers, none suitable for precision filing.","oil cans":"Several oil cans marked PROPERTY OF FACTION PARADOX. One is small enough to carry.","lock parts":"Broken and filthy spare lock parts, not worth taking.","maintenance notes":"The notes mention filing down replacement metal fittings to fit ageing cell locks.",cells:"The cells are maintained from this workshop; their locks are notoriously temperamental."}
   },
@@ -462,12 +467,12 @@ const itemNames={
   writ:"Transtemporal Archive Authorisation",
   seal:"Wax Directorate Seal",
   weight:"Brass Counterweight",
-  pin:"Toy Brass Pivot Pin",file:"Metal File",
+  pin:"Toy Brass Pivot Pin",file:"Advanced Metal Working Gizmo",
   lens:"Replacement Telescope Lens",
   memo:"Maintenance Memo",
   form:"Transtemporal Archive Authorisation Form",
   spoon:"Municipal Spoon", spring:"Broken Toy Spring",
-  dossier:"Dossier",spectacles:"Pair of Spectacles",glue:"Bottle of Glue",paperclip:"Paperclip",papers:"Sheets of Paper",book:"MAD DOGS AND ENGLISHMEN"
+  dossier:"Dossier",accountingPaper:"A ream of accounting paper",gin:"Bottle of Gin",mop:"Mop",bucket:"Bucket",bleach:"Bottle of Bleach",spectacles:"Pair of Spectacles",glue:"Bottle of Glue",paperclip:"Paperclip",papers:"Several sheets of paper",book:"MAD DOGS AND ENGLISHMEN"
 }
 ;
 const itemAliases={
@@ -514,7 +519,7 @@ const itemAliases={
   "municipal spoon":"spoon", "broken spring":"spring", "astronaut spring":"spring",
   "scarlet empress dossier":"dossier",
   "empress dossier":"dossier",
-  "dossier":"dossier", "spectacles":"spectacles", "pair of spectacles":"spectacles", "glue":"glue", "bottle of glue":"glue", "paperclip":"paperclip", "paper clip":"paperclip", "papers":"papers", "paper":"papers", "sheets of paper":"papers"
+  "dossier":"dossier", "spectacles":"spectacles", "pair of spectacles":"spectacles", "glue":"glue", "bottle of glue":"glue", "paperclip":"paperclip", "paper clip":"paperclip", "papers":"papers", "paper":"papers", "sheets of paper":"papers", "sheets":"papers", "several sheets of paper":"papers", "accounting paper":"accountingPaper", "ream of accounting paper":"accountingPaper", "paper from machine":"accountingPaper", "gin":"gin", "bottle of gin":"gin", "mop":"mop", "bucket":"bucket", "bleach":"bleach", "bottle of bleach":"bleach", "gizmo":"file", "advanced metal working gizmo":"file"
 }
 ;
 const objectAliases={
@@ -660,6 +665,13 @@ function describe(){
 // These descriptions are separate from room scenery descriptions.
 // -----------------------------------------------------------------------------
 function itemDescription(i){
+ if(i==="gin")return "The gin claims to be Blue Sapphire, but someone has written 100% Proof across the label in black sharpie.";
+ if(i==="accountingPaper")return state.flags.scorchedAccountingPaper?"A slightly scorched ream of accounting paper.":"A ream of accounting paper from the accounting machine.";
+ if(i==="papers"&&state.flags.scorchedPapers)return "Slightly scorched sheets of paper containing Noel's notes for THE PRISON DIARIES.";
+ if(i==="filofax"&&state.flags.scorchedFilofax)return "A slightly scorched ordinary Filofax.";
+ if(i==="mop")return "The mop is a tatty one with a wooden handle.";
+ if(i==="bucket")return "The bucket is made of tin and looks like its recently been polished, it's so shiny.";
+ if(i==="bleach")return "The bottle of bleach is half full. The lid is jammed on and it cannot be opened.";
   if(i==="spectacles")return "A pair of spectacles, with metal frames and one lens missing.";
   if(i==="glue")return "A small bottle of glue, only half full.";
   if(i==="paperclip")return "Some sheets of paper at Noel's side are held together with a paperclip.";
@@ -668,7 +680,7 @@ if(i==="book")return "A book with a pink cover.";
 if(i==="weight")return state.flags.counterweightRepaired?"A working brass counterweight.":"A broken brass counterweight with a sliver of blue ceramic tile embedded in it.";
 
   return ({
-    handbag:"The handbag is dimensionally transcendental. Its interior seems larger than the bus, which may explain the slight draught. It originally contained a Filofax, a Burt Reynolds photograph, a pink pen, a CD and foreign coins.",filofax:state.flags.filofaxSpent?"An ordinary Filofax now, its psychic talent expended. It contains Iris's handwritten cocktail recipes, telephone numbers for 1970s American television stars and an alarming recipe for gin with custard.":"A slightly battered Psychic Filofax with gilt corners. Its pages seem to rearrange themselves when you look away. Between cocktail recipes and telephone numbers, a blank page waits expectantly.",photo:"A well-thumbed photograph of Burt Reynolds reclining nude on a bearskin rug, from his 1972 Cosmopolitan centrefold. Iris claims to keep it for academic reasons.",pen:"A Pink Gonk ballpoint pen, topped by a fuzzy pink creature with an expression of cheerful idiocy. It writes in violet ink and occasionally underlines the wrong word.",cd:"A CD copy of Pet Sounds by The Beach Boys. Its sleeve has been annotated by Panda: 'An influential work, though lacking sufficient gin.'",coins:"A small assortment of foreign coins: francs, pesetas, drachmas and one currency that appears to have been discontinued before it was invented.",pass:"The Admin Section Access Pass bears the name "+state.player+" and authorises entry to the Clockworks administrative district once scanned by the kiosk attendant.",writ:"The Transtemporal Archive Authorisation grants access to restricted historical records. It lists "+state.player+" and departmental reference MA-317. Authentication: "+(state.flags.permitStamped?"genuine Directorate wax seal affixed.":"still required."),seal:"The authentic Wax Directorate Seal bears a crowned cat and a tiny crescent notch.",weight:"A tarnished brass counterweight with a groove to fit the Bazaar scales.",pin:state.flags.pinFiled?"The toy pivot rod has been carefully filed down to a narrower diameter. Its surface is freshly scored and smooth enough to fit a small escapement.":"A brass pivot rod salvaged from a broken clockwork cat. Its ends are polished from years of turning inside the toy.",lens:"A 40 mm replacement telescope lens, wrapped in tissue.",memo:"Maintenance memo: a true minute, a registered hour and a witness mark are required to release the Archive dossier.",form:"A Transtemporal Archive Authorisation application.\nThere are blank spaces for the applicant details and for a departmental reference. Once complete, have the document authenticated with a genuine Directorate seal.",file:"A coarse metal file with a wooden handle, used for shaping prison cell lock fittings.",spoon:"A municipal spoon, stamped with a serial number. Its curvature has been approved by committee.",spring:"A broken spring from the tin astronaut. It has lost its tension and seems of little practical use.",dossier:"The Empress dossier reveals the Directorate tried to preserve its rule by imprisoning an afternoon at Hyspero. The Observatory's last-light alignment is ROTATION, DECLINATION, PENUMBRA; the restored lens reveals the calibration. The afternoon must be released, not destroyed."
+    handbag:"The handbag is dimensionally transcendental. Its interior seems larger than the bus, which may explain the slight draught. It originally contained a Filofax, a Burt Reynolds photograph, a pink pen, a CD, foreign coins and a bottle of gin.",filofax:state.flags.filofaxSpent?"An ordinary Filofax now, its psychic talent expended. It contains Iris's handwritten cocktail recipes, telephone numbers for 1970s American television stars and an alarming recipe for gin with custard.":"A slightly battered Psychic Filofax with gilt corners. Its pages seem to rearrange themselves when you look away. Between cocktail recipes and telephone numbers, a blank page waits expectantly.",photo:"A well-thumbed photograph of Burt Reynolds reclining nude on a bearskin rug, from his 1972 Cosmopolitan centrefold. Iris claims to keep it for academic reasons.",pen:"A Pink Gonk ballpoint pen, topped by a fuzzy pink creature with an expression of cheerful idiocy. It writes in violet ink and occasionally underlines the wrong word.",cd:"A CD copy of Pet Sounds by The Beach Boys. Its sleeve has been annotated by Panda: 'An influential work, though lacking sufficient gin.'",coins:"A small assortment of foreign coins: francs, pesetas, drachmas and one currency that appears to have been discontinued before it was invented.",pass:"The Admin Section Access Pass bears the name "+state.player+" and authorises entry to the Clockworks administrative district once scanned by the kiosk attendant.",writ:"The Transtemporal Archive Authorisation grants access to restricted historical records. It lists "+state.player+" and departmental reference MA-317. Authentication: "+(state.flags.permitStamped?"genuine Directorate wax seal affixed.":"still required."),seal:"The authentic Wax Directorate Seal bears a crowned cat and a tiny crescent notch.",weight:"A tarnished brass counterweight with a groove to fit the Bazaar scales.",pin:state.flags.pinFiled?"The toy pivot rod has been carefully filed down to a narrower diameter. Its surface is freshly scored and smooth enough to fit a small escapement.":"A brass pivot rod salvaged from a broken clockwork cat. Its ends are polished from years of turning inside the toy.",lens:"A 40 mm replacement telescope lens, wrapped in tissue.",memo:"Maintenance memo: a true minute, a registered hour and a witness mark are required to release the Archive dossier.",form:"A Transtemporal Archive Authorisation application.\nThere are blank spaces for the applicant details and for a departmental reference. Once complete, have the document authenticated with a genuine Directorate seal.",file:"A coarse metal file with a wooden handle, used for shaping prison cell lock fittings.",spoon:"A municipal spoon, stamped with a serial number. Its curvature has been approved by committee.",spring:"A broken spring from the tin astronaut. It has lost its tension and seems of little practical use.",dossier:"The Empress dossier reveals the Directorate tried to preserve its rule by imprisoning an afternoon at Hyspero. The Observatory's last-light alignment is ROTATION, DECLINATION, PENUMBRA; the restored lens reveals the calibration. The afternoon must be released, not destroyed."
   }
   )[i]||"An object of uncertain significance.";
 }
@@ -748,6 +760,17 @@ function revealPanic(){
   say("Iris: All the clocks stopped at 3:17, chuck. That's not natural, even round here. And if anyone knows who's been fiddling with time, it'll be those miserable old paper-pushers at the Ministry of Transtemporal Affairs. Mind you, getting a straight answer out of them is harder than getting Panda to buy a round.");
 }
 function move(d){
+ if(state.location==="bus"&&d==="north"){
+  const dest=state.flags.busDestination;
+  if(dest==="boulevard"&&state.flags.boulevardVisits>=1&&!(state.flags.wearsCloak&&state.flags.wearsMask)){
+   say("Faction Guards recognise the travellers and arrest all three.");state.location="holdingCell";describe();return;
+  }
+  if(dest!=="boulevard"&&(state.flags.wearsCloak||state.flags.wearsMask)){
+   say("Barely had your foot touched the ground when there is a strange VWORPing sound in the air and a man in a suit and bowler hat suddenly appears before you. His body somehow extends and spilts in half and an identical, thought very, very slightly shorter man steps out. He holds his wrist to his mouth and speaks. 'Rogue element apprehended. Biodata indicates no Faction DNA, but fugitive is wearing Faction regalia. Suggest shipping fugitive and accomplices to the Boulevard for further investigation.'");state.location="holdingCell";describe();return;
+  }
+  if(dest==="boulevard")state.flags.boulevardVisits=(state.flags.boulevardVisits||0)+1;
+ }
+ if(state.location==="boulevard"&&d==="south"&&(state.flags.wearsCloak||state.flags.wearsMask))say("Iris: 'Best take that cloak and mask off before we go anywhere else, lovey.'");
   if(state.location==="kiosk"&&d==="east"&&!state.flags.identityKnown){say(state.flags.passIssued?"The attendant stops you. 'Your pass has been issued, but it has not been scanned. GIVE PASS TO ATTENDANT first.'":"The attendant bars the gate. An issued and scanned pass is required.");return;}
   const dest=(state.location==="bus"&&d==="north"&&state.flags.busDestination==="pussyworld")?"pussyworld":(state.location==="bus"&&d==="north"&&state.flags.busDestination==="boulevard")?"boulevard":rooms[state.location].exits[d];
   if(!dest){
@@ -782,7 +805,17 @@ function move(d){
 // five contents. The Admin Section Access Pass cannot be taken from the kiosk.
 // -----------------------------------------------------------------------------
 function take(s){
-  if(state.location==="archive" && keyOf(s)==="dossier" && !has("dossier")){state.flags.dossierTaken=true;give("dossier");return;}
+ const k155=keyOf(s);
+ if(state.location==="cupboard"&&["mop","bucket","bleach"].includes(k155)){
+  if(has(k155)||state.flags["taken_"+k155]){say("You have already taken that.");return;}
+  state.flags["taken_"+k155]=true;give(k155);return;
+ }
+ if(state.location==="archive"&&k155==="accountingPaper"){
+  if(!state.flags.machinePaperReady){say("The machine has not produced any paper.");return;}
+  if(state.flags.machinePaperTaken){say("You have already taken the paper.");return;}
+  state.flags.machinePaperTaken=true;give("accountingPaper");return;
+ }
+  if(state.location==="archive" && keyOf(s)==="dossier" && !has("dossier")){if(!state.flags.archiveCabinetOpen){say("The cabinet is locked.");return;}state.flags.dossierTaken=true;give("dossier");return;}
   const requested=keyOf(s);
   if(state.location==="bazaar" && /^(toy|toys|doll|cat|clockwork cat|clockwork toy|astronaut|tin astronaut|duck|wooden duck)$/.test(norm(s))){say("That would be stealing!");return;}
   if(state.location==="customs" && requested==="crate"){say(state.flags.crateWeighed?"The crate stays in the storehouse. Its contents can be examined.":"'Here! Nothing gets released until it's been weighed!'");return;}
@@ -808,7 +841,7 @@ if(state.location==="customs"&&keyOf(s)==="weight"&&!has("weight")&&state.flags.
   }
   if(k==="handbag"&&l==="bus"){
     give("handbag");
-    ["filofax","photo","pen","cd","coins"].forEach(give);
+    ["filofax","photo","pen","cd","coins","gin"].forEach(give);
     say("The clasp pops open. An entire collection of unlikely possessions tumbles into your inventory. The inside of the handbag appears to continue beyond the visible universe.");
     return;
   }
@@ -893,7 +926,7 @@ function openObject(s){
     return;
   }
   if(k==="cabinet"&&l==="archive"){
-    say(state.flags.dossierTaken?"The cabinet is open. The dossier can be taken.":"The RESTRICTED DOSSIERS cabinet can be opened without operating the accounting machine.");
+    say(state.flags.dossierTaken?"The cabinet is open. The dossier can be taken.":"The RESTRICTED DOSSIERS cabinet is locked.");
     return;
   }
   if(k==="cabinet"&&l==="royalObservatory"){
@@ -984,7 +1017,7 @@ if(state.location==="customs"&&/seller|customs|merchant/.test(norm(target))&&key
 }
 if(state.location==="repairShop"&&/repairman|repairer|shopkeeper/.test(norm(target))){
  const item=keyOf(s);if(!has(item)){say("You aren't carrying that.");return;}
- if(item==="pin"){say("I've not got the tools for such delicate work. It's a bit of a paradox, I know, a repairman without the tools to do delicate repairs.");return;}
+ if(item==="pin"){say("Sorry, I've not got the tools for such specialist work. It's a bit of a paradox, I know, a repairman without the gizmos needed to do delicate repairs.");return;}
  if(item==="weight"){say(state.flags.counterweightRepaired?"'It's fixed,' says the repairman, handing it back.":"The repairman shrugs. 'It's broken.' He hands it back.");return;}
  if(item==="coins"){if(!has("weight")){say("The repairman asks what you want repaired.");return;}if(state.flags.counterweightRepaired){say("'Already fixed it,' says the repairman.");return;}
  remove("coins");state.flags.counterweightRepaired=true;say("The repairman takes the coins, suddenly interested. He takes the counterweight back and uses a hammer to knock the sliver of blue ceramic tile out. He gives you the working counterweight.");return;}
@@ -1041,7 +1074,7 @@ function useItem(s,target){
     state.objects.bazaar.scaleFixed=true;
     state.flags.crateWeighed=true;
     remove("weight"); // The counterweight remains fitted to the scales.
-    say("You seat the repaired brass counterweight in the scales and balance the mechanism. A green verification flag rises. The crate's weight is now officially correct.");
+    say("You seat the repaired brass counterweight in the scales and balance the mechanism. A green verification flag rises. The crate's weight is now officially correct and it may be opened.");
     return;
   }
   if(i==="pass"&&state.location==="kiosk"&&/kiosk|registry|reader|attendant|gate/.test(t)){
@@ -1153,7 +1186,7 @@ function operate(verb,s){
       return;
     }
   }
-  if(l==="archive"&&/lever/.test(t)){say("The accounting machine clatters, but nothing else happens.");return;}
+  if(l==="archive"&&/lever/.test(t)){if(!state.flags.machinePaperReady){state.flags.machinePaperReady=true;say("The accounting machine rattles into life and pushes a ream of paper from its rear.");}else say("The machine has already produced its paper.");return;}
   if(l==="royalObservatory"&&/ring|orrery|rotation|declination|penumbra/.test(t)){
     if(!has("dossier")){
       say("The rings move, but their correct alignment remains obscure. The Empress dossier may hold the answer.");
@@ -1255,9 +1288,7 @@ function hint(){
   state.flags[key]=Math.min(n+1,2);
   say("HINT: "+a[Math.min(n,2)]);
 }
-function help(){
-  say("COMMANDS\nLOOK; EXAMINE / EXAM / LOOK AT / X; READ; TAKE / GET; OPEN; TALK TO; SHOW ITEM TO PERSON; GIVE ITEM TO PERSON; DROP ITEM; FILE PIN; FILL FORM; CLEAR; USE ITEM ON OBJECT; PUT / PLACE ITEM ON OR IN OBJECT; PRESS; PUSH; PULL; GO NORTH/SOUTH/EAST/WEST; INVENTORY; HINT; SAVE; RESTORE.\nShort directions N, S, E, W work. Aboard the Number 22, try DRIVE TO CLOCKWORKS or DRIVE TO PUSSYWORLD. Other routes may exist, but not all are advertised. Examine objects before experimenting. HINT offers three progressively stronger clues.");
-}
+function help(){say("COMMANDS\nLOOK; EXAMINE / EXAM / LOOK AT / X; READ; TAKE / GET; OPEN; TALK TO; SHOW ITEM TO PERSON; GIVE ITEM TO PERSON; DROP ITEM; CLEAR; USE ITEM ON OBJECT; PUT / PLACE ITEM ON OR IN OBJECT; PRESS; PUSH; PULL; GO NORTH/SOUTH/EAST/WEST; INVENTORY; HINT; SAVE; RESTORE.\nShort directions N, S, E, W work.\nAboard the Number 22, check for possible destinations. Other routes may exist, but not all are advertised. Examine objects before experimenting. HINT offers three progressively stronger clues.");}
 // -----------------------------------------------------------------------------
 // 14. Save and restore using browser localStorage
 // Restore merges older saved flags with current defaults where possible.
@@ -1350,6 +1381,36 @@ function command(raw){
   if(!text)return;
   out("> "+text,"command");
   const c=norm(text);
+ if(state.location==="archive"){
+  if(/^(?:take|rip|get) (?:the )?(?:paper from (?:the )?machine|ream from (?:the )?machine|accounting paper)$/.test(c)){take("accounting paper");return;}
+  const pm=c.match(/^(?:put|place|add|use) (.+?) (?:on|in|to) (?:the )?(?:pile|paper pile|floor)$/);
+  if(pm){const k=(/^(?:paper|ream|accounting paper|paper from machine)$/.test(pm[1])?"accountingPaper":keyOf(pm[1]));
+   if(k==="book"){say("Iris: 'No chance we're burning that! It's a classic!'");return;}
+   if(!["accountingPaper","filofax","papers"].includes(k)){say("That won't help build the pile.");return;}
+   if(!has(k)){say("You aren't carrying that.");return;}
+   if(k==="filofax"&&!state.flags.filofaxSpent){say("The Psychic Filofax cannot be used as ordinary paper.");return;}
+   const pile=state.flags.firePile||(state.flags.firePile=[]);
+   if(!pile.includes(k)){pile.push(k);remove(k);}
+   say("You add "+display(k)+" to the paper pile.");return;
+  }
+  if(/^(?:use (?:the )?(?:spectacles|glasses|lens) on (?:the )?(?:paper|pile|paper pile)|light (?:the )?(?:paper|pile)|start (?:a )?fire)$/.test(c)){
+   if(!has("spectacles")){say("You need the remaining spectacle lens to focus sunlight.");return;}
+   const pile=state.flags.firePile||[];
+   if(pile.length!==3){say("the paper flickers into flame briefly then fizzles out");
+    for(const k of pile){state.flags["scorched"+(k==="accountingPaper"?"AccountingPaper":k==="filofax"?"Filofax":"Papers")]=true;give(k);}
+    state.flags.firePile=[];return;
+   }
+   state.flags.firePile=[];state.flags.archiveCabinetOpen=true;
+   say("The lens focuses sunlight on the paper. Flames leap up and the sprinklers burst into life.\nAn attendant rushes in and opens the cabinet. He asks Iris to take the dossier to safety while he rescues the other documents, then leaves the room.");return;
+  }
+ }
+ if(state.location==="cupboard"&&/^open (?:the )?(?:bleach|bottle of bleach)$/.test(c)){say("The lid is jammed on and it cannot be opened.");return;}
+ if(/^(?:remove|take off) (?:the )?(?:cloak|mask|black cloak|lemming skull mask)$/.test(c)){
+  const mask=/mask/.test(c),flag=mask?"wearsMask":"wearsCloak";
+  if(!state.flags[flag]){say("You aren't wearing that.");return;}
+  state.flags[flag]=false;say("You remove the "+(mask?"mask":"cloak")+" and return it to your inventory.");return;
+ }
+
   if(/^ask (?:the )?clerk about (?:the )?directorate seal$/.test(c)){
     if(state.location==="ministry" && (has("form")||has("writ"))){say("The clerk looks up from the Burt Reynolds' photograph. 'I had the Seal here other day, but I'm buggered if I know where it's got to. Probably been nicked when that lazy swine on the back shift was working. The seals are made of clocktonium, you see, and there's a thriving market off-planet in that.'");}else say("The clerk cannot answer that here.");return;
   }
@@ -1381,7 +1442,7 @@ function command(raw){
     return;
   }
   if(["inventory","i","inv"].includes(c)){
-    say(state.inventory.length?"You are carrying: "+state.inventory.map(display).join(", ")+".":"You are carrying nothing.");
+    say("INVENTORY\n"+(state.inventory.filter(i=>!(i==="cloak"&&state.flags.wearsCloak)&&!(i==="mask"&&state.flags.wearsMask)).map(i=>display(i)+(state.flags["scorched"+(i==="accountingPaper"?"AccountingPaper":i==="filofax"?"Filofax":i==="papers"?"Papers":"unused")]?" (slightly scorched)":"")).join(", ")||"Nothing")+"\n\nWEARING\nJeans, Trainers and a T-Shirt with a picture of the actress June Ritchie on it."+(state.flags.wearsCloak?"\nBlack cloak.":"")+(state.flags.wearsMask?"\nLemming skull mask.":""));
     return;
   }
   if(["help","?"].includes(c)){
@@ -1407,6 +1468,7 @@ function command(raw){
   }
   if(c==="board number 22"||c==="board bus"||c==="get on bus"){
     if(["square","boulevard"].includes(state.location)){
+      if(state.location==="boulevard"&&(state.flags.wearsCloak||state.flags.wearsMask))say("Iris: 'Best take that cloak and mask off before we go anywhere else, lovey.'");
       state.location="bus";
       describe();
       updateStatus();
@@ -1485,7 +1547,7 @@ function command(raw){
     if(m[1].includes("pussyworld") && !(state.flags.dossierTaken&&state.flags.dossierRead)){say("Pussyworld is locked. You must obtain and read the dossier first.");return;}
     if(m[1].includes("pussyworld")){state.flags.busDestination="pussyworld";say("Iris: Pussyworld it is, darling. We have arrived. GO NORTH to disembark.");return;}
     if(m[1].includes("clockworks")){state.flags.busDestination="clockworks";say("Iris: Back to the Clockworks, darling. They still haven't learnt to loosen up. GO NORTH to disembark.");return;}
-    if(m[1].includes("boulevard")){state.flags.busDestination="boulevard";state.location="boulevard";describe();updateStatus();return;}
+    if(m[1].includes("boulevard")){if(state.flags.boulevardVisits>=1&&!(state.flags.wearsCloak&&state.flags.wearsMask)){state.location="holdingCell";say("Faction Guards recognise Iris and Panda and arrest all three travellers.");describe();return;}state.flags.busDestination="boulevard";state.location="boulevard";state.flags.boulevardVisits=(state.flags.boulevardVisits||0)+1;describe();updateStatus();return;}
     if(m[1].includes("hyspero")){
       if(state.flags.coordinates){
         state.location="hyspero";
