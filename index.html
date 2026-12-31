@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Iris Wildthyme: The Adventure of the Missing Afternoon</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Iris Wildthyme: The Paradox of the Missing Afternoon</title>
 
 <!-- Visual theme: amber terminal, responsive layout and start form. -->
 <style>
@@ -170,8 +170,7 @@ input:focus-visible{
 </head>
 <body>
 <div class="shell">
-  
-<header class="masthead"><h1>IRIS WILDTHYME</h1><p>ONE OF OUR AFTERNOONS IS MISSING — v1.5.5</p></header>
+<header class="masthead"><h1>IRIS WILDTHYME</h1><p>THE PARADOX OF THE MISSING AFTERNOON — v1.5.7</p></header>
 
 
 <section id="startPanel" class="panel"><form id="startForm"><label for="playerName">What's your name, lovey?</label><input id="playerName" type="text" maxlength="32" autocomplete="nickname" required placeholder="Your name"><button type="submit">START ADVENTURE</button><p id="startError" role="alert"></p></form></section>
@@ -186,7 +185,7 @@ input:focus-visible{
 "use strict";
 // -----------------------------------------------------------------------------
 // 1. Persistent state and DOM helpers
-// v1.5.5 uses a separate save key so older puzzle states cannot bypass new dependencies.
+// v1.5.7 uses a separate save key so older puzzle states cannot bypass new dependencies.
 // defaults() creates the starting location, empty inventory and puzzle flags.
 // -----------------------------------------------------------------------------
 const SAVE_KEY="SilverLevelTestProject_v155_save",
@@ -277,9 +276,9 @@ const rooms={
   },
   customs:{
     name:"Clockworks Customs Storehouse",
-    desc:"A customs storehouse smells of sealing wax, brass polish and confiscated lunches. A wooden crate marked MUNICIPAL SPOONS sits beside brass weighing scales and their counterweight. A sliver of blue ceramic tile is wedged into the counterweight. A Directorate notice hangs above the crates. The customs seller watches from a desk; the Bazaar is west.",
+    desc:"A customs storehouse smells of sealing wax, brass polish and confiscated lunches. A wooden crate marked MUNICIPAL SPOONS sits beside brass weighing scales and their counterweight. A sliver of blue ceramic tile is wedged into the counterweight. A Directorate notice hangs above the crates. The Customs Official watches from a desk; the Bazaar is west.",
     exits:{west:"bazaar"},
-    objects:{crate:"A stout wooden crate marked MUNICIPAL SPOONS bears an inventory label and a smudged wax impression. Its twine is secured pending weight verification.",label:"The label lists 144 municipal spoons and says their weight must be verified against the standard brass measure.",scales:"Two brass pans and a counterweight groove. A sliver of blue ceramic tile is wedged tightly into the counterweight. BALANCE BEFORE OPENING is scratched into the base.",counterweight:"A broken brass counterweight containing a sliver of blue ceramic tile.","blue ceramic":"A sliver of blue ceramic tile is lodged in the broken counterweight.","wax impression":"A blurred wax crest on the crate label, too indistinct to authenticate anything.","wax seal":"Only a smudged impression is visible on the crate label. The genuine seal is not yet visible.",notice:"The Directorate notice shows an official seal: a crowned cat with a crescent notch.",seller:"The customs seller looks like someone who charges customers for breathing.",desk:"A customs desk holding a ledger and a cup of very cold tea.",crates:"A row of impounded crates. The MUNICIPAL SPOONS crate has a weight-verification lock.",pouch:"A velvet pouch embroidered with a crowned cat, containing the genuine seal.","velvet pouch":"A velvet pouch embroidered with the Directorate crest, containing the genuine seal.",spoons:"Numbered municipal spoons, all approved by committee."}
+    objects:{crate:"A stout wooden crate marked MUNICIPAL SPOONS bears an inventory label and a smudged wax impression. Its twine is secured pending weight verification.",label:"The label lists 144 municipal spoons and says their weight must be verified against the standard brass measure.",scales:"Two brass pans and a counterweight groove. A sliver of blue ceramic tile is wedged tightly into the counterweight. BALANCE BEFORE OPENING is scratched into the base.",counterweight:"A broken brass counterweight containing a sliver of blue ceramic tile.","blue ceramic":"A sliver of blue ceramic tile is lodged in the broken counterweight.","wax impression":"A blurred wax crest on the crate label, too indistinct to authenticate anything.","wax seal":"Only a smudged impression is visible on the crate label. The genuine seal is not yet visible.",notice:"The Directorate notice shows an official seal: a crowned cat with a crescent notch.",seller:"The Customs Official looks like someone who charges customers for breathing.",desk:"A customs desk holding a ledger and a cup of very cold tea.",crates:"A row of impounded crates. The MUNICIPAL SPOONS crate has a weight-verification lock.",pouch:"A velvet pouch embroidered with a crowned cat, containing the genuine seal.","velvet pouch":"A velvet pouch embroidered with the Directorate crest, containing the genuine seal.",spoons:"Numbered municipal spoons, all approved by committee."}
   },
   ministry:{
     name:"Ministry of Transtemporal Affairs",
@@ -321,7 +320,7 @@ const rooms={
   ,
   archive:{
     name:"The Transtemporal Archive",
-    desc:"Wide glass windows are set into the ceiling, through which the sun shines down. Filing cabinets stretch into catalogued darkness. Strange shapes gibber and moan in the far distance, where filing cabinets have been metamorphosed by leaking time energy into something altogether stranger.\n\nNearby, someone has left an accounting machine has a metal lever sitting on a desk. Also on the desk are a picture in a frame, a plate of what was once food, now so covered in mould that it has spawned entire miniature Empires, which have risen, had their time in the (metaphorical) sun and then fallen away into dust.\n\nBy the door, a hand-written sign reading RESTRICTED DOSSIERS hangs from a locked cabinet.",
+    desc:"Wide glass windows are set into the ceiling, through which the sun shines down. Filing cabinets stretch into catalogued darkness. Strange shapes gibber and moan in the far distance, where filing cabinets have been metamorphosed by leaking time energy into something altogether stranger.\n\nNearby, someone has left an accounting machine with a metal lever sitting on a desk. Also on the desk are a picture in a frame, and a plate of what was once food, now so covered in mould that it has spawned entire miniature Empires, which have risen, had their time in the sun and then fallen away into dust.\n\nBy the door, a hand-written sign reading RESTRICTED DOSSIERS hangs from a locked cabinet.",
     exits:{
       south:"archiveDoor"
     }
@@ -331,6 +330,9 @@ const rooms={
       lamps:"The old signal lamps are disconnected and no longer used.",
       cabinet:"A cabinet with a hand-written RESTRICTED DOSSIERS sign. Its door is locked.",
       lever:"A metal lever on the accounting machine.",
+      plate:"A mould covered expanse with a tiny chink of china visible in one corner. Closer examination uncovers a tiny civilisation. Sadly, too tiny to be of any further interest to you.",
+      picture:"A photograph of Big Ben. Not a very good one. I'd leave it if I were you.",
+      food:"God alone knows.",
       dust:"Archive dust is measured in geological epochs.",
       "filing cabinets":"The cabinets contain correspondence about events that have not yet been authorised to occur."
     }
@@ -423,7 +425,7 @@ const rooms={
     }
   }
   ,
-  prisonCell:{name:"The Prison Cell",desc:"A gorgeous, if overly fussy, drawing room, with too much furniture and a ghastly mural of Grimsby on the wall. Noel Coward sits in his smoking jacket, velvet trousers and maroon leather slippers, smoking a cigarette in a long holder. The pinking shears rest on the table beside him.",exits:{west:"boulevard"},objects:{noel:"Noel Coward smokes in a long holder.","pinking shears":"Pinking shears, scissors with saw-toothed blades designed to cut fabric in a zigzag pattern. Iris appears to recognise them.",mural:"A ghastly mural of Grimsby.",paperclip:"Some sheets of paper at Noel's side are held together with a paperclip.",papers:"The paper contains random jottings for Noel's new play, THE PRISON DIARIES."}},
+  prisonCell:{name:"The Prison Cell",desc:"A gorgeous, if overly fussy, drawing room, with too much furniture and a ghastly mural of Grimsby on the wall. Noel Coward sits in his smoking jacket, velvet trousers and maroon leather slippers, smoking a cigarette in a long holder. The pinking shears rest on the table beside him. Several sheets of paper lie beside Noel Coward, covered in handwritten notes for his new play. They are held together with a paperclip.",exits:{west:"boulevard"},objects:{noel:"Noel Coward smokes in a long holder.","pinking shears":"Pinking shears, scissors with saw-toothed blades designed to cut fabric in a zigzag pattern. Iris appears to recognise them.",mural:"A ghastly mural of Grimsby.",paperclip:"Some sheets of paper at Noel's side are held together with a paperclip.",papers:"The paper contains random jottings for Noel's new play, THE PRISON DIARIES."}},
   corridor:{name:"Corridor",desc:"A long grey corridor that stretches into infinity in both directions. This appears to be the back of the cells. Approximately every twenty feet there is a door, though one without lock or handle.",exits:{south:"holdingCell",east:"easternCorridors",west:"westernCorridors"},objects:{}},
   easternCorridors:{name:"Eastern Corridors",desc:"The corridor stretches for longer than an infinity of sperm whales nose to tail.",exits:{west:"corridor"},objects:{}},
   westernCorridors:{name:"Western Corridors",desc:"The corridor stretches like bubble gum in the seventies. Stickily.",exits:{east:"corridor",north:"controlCentre"},objects:{}},
@@ -602,6 +604,13 @@ function out(text,cls=""){
 const say=out,
 has=i=>state.inventory.includes(i);
 function display(i){
+ if(["filofax","papers","accountingPaper"].includes(i)){
+  const f=i==="filofax"?"scorchedFilofax":i==="papers"?"scorchedPapers":"scorchedAccountingPaper";
+  const base=i==="filofax"&&state.flags.filofaxSpent?"Ordinary Filofax":itemNames[i]||i;
+  return base+(state.flags[f]?" (singed)":"");
+ }
+
+if(i==="oilCan")return "Oil Can";
 if(i==="book")return "A book with a pink cover.";
 if(i==="weight")return state.flags.counterweightRepaired?"Working Brass Counterweight":"Broken Brass Counterweight";
 
@@ -635,9 +644,15 @@ function describe(){
   // Split room prose at sensible sentence boundaries, retaining authored paragraph breaks.
   let roomText=room.desc;
   if(state.location==="customs"){
-    if(state.flags.crateWeighed)roomText="A customs storehouse smells of sealing wax, brass polish and confiscated lunches. A wooden crate marked MUNICIPAL SPOONS sits beside brass weighing scales. The repaired counterweight is fitted to the scales.\nA Directorate notice hangs above the crates.\nThe customs seller watches from a desk; the Bazaar is west.";
-    else if(state.flags.counterweightIssued)roomText="A customs storehouse smells of sealing wax, brass polish and confiscated lunches. A wooden crate marked MUNICIPAL SPOONS sits beside brass weighing scales. Their counterweight is missing.\nA Directorate notice hangs above the crates.\nThe customs seller watches from a desk; the Bazaar is west.";
+    if(state.flags.crateWeighed)roomText="A customs storehouse smells of sealing wax, brass polish and confiscated lunches. A wooden crate marked MUNICIPAL SPOONS sits beside brass weighing scales. The repaired counterweight is fitted to the scales.\nA Directorate notice hangs above the crates.\nThe Customs Official watches from a desk; the Bazaar is west.";
+    else if(state.flags.counterweightIssued)roomText="A customs storehouse smells of sealing wax, brass polish and confiscated lunches. A wooden crate marked MUNICIPAL SPOONS sits beside brass weighing scales. Their counterweight is missing.\nA Directorate notice hangs above the crates.\nThe Customs Official watches from a desk; the Bazaar is west.";
   }
+  if(state.location==="bus" && state.flags.handbagTaken)roomText=roomText.replace(/A dimensionally transcendental handbag rests on the luggage rack above the seats\. ?/,"");
+  if(state.location==="prisonCell"){
+    if(state.flags.papersTaken || state.flags.paperclipTaken){roomText=roomText.replace(/ Several sheets of paper lie beside Noel Coward, covered in handwritten notes for his new play\. They are held together with a paperclip\./, state.flags.papersTaken?(state.flags.paperclipTaken?"":" A paperclip lies beside Noel Coward."):(state.flags.paperclipTaken?" Several sheets of paper lie beside Noel Coward, covered in handwritten notes for his new play.":" Several sheets of paper lie beside Noel Coward, covered in handwritten notes for his new play. They are held together with a paperclip."));}
+  }
+  if(state.location==="archive" && state.flags.machinePaperReady && !state.flags.machinePaperTaken)roomText+="\nA ream of accounting paper protrudes from the rear of the accounting machine.";
+  if(state.location==="boulevard" && !roomText.includes("Prison Cell lies to the east"))roomText+="\nA Prison Cell lies to the east.";
   if(state.location==="archiveDoor" && state.flags.archiveOpen)roomText="A heavy door marked TRANSTEMPORAL ARCHIVE is open to the north. Beside it are a document slot and an old seal reader.\nAn ARCHIVE ENTRY REQUIREMENTS notice is pinned beneath glass.";
   if(state.location==="boulevard"&&state.flags.noelHelp){
       // Appears after Noel's YES, including on subsequent LOOK commands.
@@ -677,6 +692,7 @@ function itemDescription(i){
   if(i==="glue")return "A small bottle of glue, only half full.";
   if(i==="paperclip")return "Some sheets of paper at Noel's side are held together with a paperclip.";
   if(i==="papers")return "The paper contains random jottings for Noel's new play, THE PRISON DIARIES.";
+if(i==="oilCan")return "Oil Can";
 if(i==="book")return "A book with a pink cover.";
 if(i==="weight")return state.flags.counterweightRepaired?"A working brass counterweight.":"A broken brass counterweight with a sliver of blue ceramic tile embedded in it.";
 
@@ -828,7 +844,7 @@ function take(s){
   }
   if(state.location==="repairShop"&&/^(?:the )?(?:repairmans |repairman s )?pie$/.test(norm(s))){say("The repairman pulls his hand - and his pie - back and glares at you.");return;}
 if(state.location==="customs"&&keyOf(s)==="weight"&&!has("weight")&&state.flags.counterweightReturned&&!state.flags.crateWeighed){state.flags.counterweightReturned=false;give("weight");return;}
-  if(state.location==="customs"&&keyOf(s)==="weight"&&!has("weight")){say("The customs seller stops you. That's an official Transtemporal Administration measuring mechanism. It's not just there for any random passer-by to take away.");return;}
+  if(state.location==="customs"&&keyOf(s)==="weight"&&!has("weight")){say("The Customs Official stops you. That's an official Transtemporal Administration measuring mechanism. It's not just there for any random passer-by to take away.");return;}
 
   const k=keyOf(s),
   l=state.location;
@@ -923,7 +939,7 @@ function openObject(s){
       return;
     }
     state.objects.bazaar.crateOpen=true;
-    say("The seller breaks the waxed twine. Inside are municipal spoons and a velvet pouch containing the Wax Directorate Seal.\n\n'Dunno how that got in there! Best you take charge of it, eh, what with you being Weights and Measures,' says the customs seller.");
+    say("The seller breaks the waxed twine. Inside are municipal spoons and a velvet pouch containing the Wax Directorate Seal.\n\n'Dunno how that got in there! Best you take charge of it, eh, what with you being Weights and Measures,' says the Customs Official.");
     return;
   }
   if(k==="cabinet"&&l==="archive"){
@@ -948,7 +964,7 @@ function openObject(s){
 function showItem(s,target){
 if(state.location==="customs"&&keyOf(s)==="pass"&&/seller|customs|merchant/.test(norm(target))){
   if(!has("pass")){say("You do not have an Admin Section Access Pass.");return;}
-  if(!state.flags.counterweightIssued){state.flags.counterweightIssued=true;say("'My apologies, I didn't realise you were with the Weights and Measures Department,' says the customs seller. 'I wonder if you could take a look at this counterweight? It's been broken for a while. If you could fix it and bring it back I'd be very grateful.'");
+  if(!state.flags.counterweightIssued){state.flags.counterweightIssued=true;say("'My apologies, I didn't realise you were with the Weights and Measures Department,' says the Customs Official. 'I wonder if you could take a look at this counterweight? It's been broken for a while. If you could fix it and bring it back I'd be very grateful.'");
       say("Taken: Broken Brass Counterweight.");if(!has("weight"))state.inventory.push("weight");updateStatus();return;}
   if(state.flags.counterweightReturned){say("The seller nods at the pass. 'Yeah, you showed me that before. Thanks for fixing that counterweight, by the way.'");return;}
   if(has("weight")){say("The seller nods at the pass. 'Yeah, you showed me that before.'");return;}
@@ -1369,7 +1385,7 @@ function boulevardEvent(c){
   if(/^(?:take|get) (?:the )?(?:lemming (?:skull )?)?mask$/.test(c)){if(f.contactRevealed){f.hasMask=true;say("You take the lemming skull mask.");}else say("There is no mask to take.");return true;}
   if(/^(?:wear|put on) (?:the )?(?:black )?cloak$/.test(c)){if(f.hasCloak){f.wearsCloak=true;say("You wear the black cloak.");}else say("You have no cloak.");return true;}
   if(/^(?:wear|put on) (?:the )?(?:lemming (?:skull )?)?mask$/.test(c)){if(f.hasMask){f.wearsMask=true;say("You wear the lemming skull mask.");}else say("You have no mask.");return true;}
-  if(/^(?:talk|speak) to (?:the )?(?:guards|faction guards)$/.test(c)){if(!f.guardsArrived)say("The guards are still approaching.");else if(f.wearsCloak&&f.wearsMask){say(state.player+": 'I'm just taking this lot to Holding. Iris Wildthyme and Panda would you believe? And this one is some kind of spy from the Great Houses.'\nGuard: 'Godfather Valentine will be pleased with you! He's wanted that Panda back for ages!'\nThe guards leave.");f.guardsGone=true;f.guardsArrived=false;}else{say("Guard: 'Hold it right there! I don't know who you lot are, but I know you're not supposed to be out in the road like this. I reckon we better stick you in a holding cell and see what Godfather Valentine has to say about it.'");state.location="holdingCell";describe();}return true;}
+  if(/^(?:talk|speak) to (?:the )?(?:guard|guards|faction guard|faction guards)$/.test(c)){if(!f.guardsArrived)say("The guards are still approaching.");else if(f.wearsCloak&&f.wearsMask){say(state.player+": 'I'm just taking this lot to Holding. Iris Wildthyme and Panda would you believe? And this one is some kind of spy from the Great Houses.'\nGuard: 'Godfather Valentine will be pleased with you! He's wanted that Panda back for ages!'\nThe guards leave.");f.guardsGone=true;f.guardsArrived=false;}else{say("Guard: 'Hold it right there! I don't know who you lot are, but I know you're not supposed to be out in the road like this. I reckon we better stick you in a holding cell and see what Godfather Valentine has to say about it.'");state.location="holdingCell";describe();}return true;}
  }
  if(l==="workshop"){
   if(/^(?:take|get) (?:an? |the )?(?:oil can|oil cans)$/.test(c)){if(f.oilTaken)say("Several oil cans remain, but you've already taken one.");else{f.oilTaken=true;state.inventory.push("oilCan");say("You take one oil can, leaving several behind.");}return true;}
@@ -1382,7 +1398,14 @@ function command(raw){
   if(!text)return;
   out("> "+text,"command");
   const c=norm(text);
+ if(/^(?:unlock) (?:the )?(?:cabinet|restricted dossiers cabinet|restricted cabinet)$/.test(c)){
+   if(state.location==="archive")say(state.flags.archiveCabinetOpen?"The cabinet is already unlocked.":"You have no means of unlocking it.");
+   else say("There is no cabinet here to unlock.");return;
+ }
+ if(/^unlock(?: |$)/.test(c)){say("You have no means of unlocking it.");return;}
  if(state.location==="archive"){
+  if(/^(?:eat|consume) (?:the )?(?:food|mouldy food|food on (?:the )?plate)$/.test(c)){say("Do you want this adventure to end with your premature demise?");return;}
+  if(/^(?:take|get|remove|pull) (?:the )?(?:hand written )?(?:restricted dossiers )?sign$/.test(c)){say("It is glued on and won't come off.");return;}
   if(/^(?:take|rip|get) (?:the )?(?:paper from (?:the )?machine|ream from (?:the )?machine|accounting paper)$/.test(c)){take("accounting paper");return;}
   const pm=c.match(/^(?:put|place|add|use) (.+?) (?:on|in|to) (?:the )?(?:pile|paper pile|floor)$/);
   if(pm){const k=(/^(?:paper|ream|accounting paper|paper from machine)$/.test(pm[1])?"accountingPaper":keyOf(pm[1]));
@@ -1394,7 +1417,7 @@ function command(raw){
    if(!pile.includes(k)){pile.push(k);remove(k);}
    say("You add "+display(k)+" to the paper pile.");return;
   }
-  if(/^(?:use (?:the )?(?:spectacles|glasses|lens) on (?:the )?(?:paper|pile|paper pile)|light (?:the )?(?:paper|pile)|start (?:a )?fire)$/.test(c)){
+  if(/^(?:focus (?:the )?sun through (?:the )?spectacles|use (?:the )?(?:spectacles|glasses|lens) on (?:the )?(?:paper|pile|paper pile)|light (?:the )?(?:paper|pile)|start (?:a )?fire)$/.test(c)){
    if(!has("spectacles")){say("You need the remaining spectacle lens to focus sunlight.");return;}
    const pile=state.flags.firePile||[];
    if(pile.length!==3){say("the paper flickers into flame briefly then fizzles out");
@@ -1443,7 +1466,7 @@ function command(raw){
     return;
   }
   if(["inventory","i","inv"].includes(c)){
-    say("INVENTORY\n"+(state.inventory.filter(i=>!(i==="cloak"&&state.flags.wearsCloak)&&!(i==="mask"&&state.flags.wearsMask)).map(i=>display(i)+(state.flags["scorched"+(i==="accountingPaper"?"AccountingPaper":i==="filofax"?"Filofax":i==="papers"?"Papers":"unused")]?" (slightly scorched)":"")).join(", ")||"Nothing")+"\n\nWEARING\nJeans, Trainers and a T-Shirt with a picture of the actress June Ritchie on it."+(state.flags.wearsCloak?"\nBlack cloak.":"")+(state.flags.wearsMask?"\nLemming skull mask.":""));
+    say("INVENTORY\n"+(state.inventory.filter(i=>!(i==="cloak"&&state.flags.wearsCloak)&&!(i==="mask"&&state.flags.wearsMask)).map(i=>display(i)).join(", ")||"Nothing")+"\n\nWEARING\nJeans, Trainers and a T-Shirt with a picture of the actress June Ritchie on it."+(state.flags.wearsCloak?"\nBlack cloak.":"")+(state.flags.wearsMask?"\nLemming skull mask.":""));
     return;
   }
   if(["help","?"].includes(c)){
@@ -1547,7 +1570,7 @@ function command(raw){
     if(m[1].includes("clockworks")&&state.flags.busDestination==="clockworks"){say("It's not really worth driving the bus when you can just step outside, now is it?");return;}
     if(m[1].includes("pussyworld") && !(state.flags.dossierTaken&&state.flags.dossierRead)){say("Pussyworld is locked. You must obtain and read the dossier first.");return;}
     if(m[1].includes("pussyworld")){state.flags.busDestination="pussyworld";say("Iris: Pussyworld it is, darling. We have arrived. GO NORTH to disembark.");return;}
-    if(m[1].includes("clockworks")){state.flags.busDestination="clockworks";say("Iris: Back to the Clockworks, darling. They still haven't learnt to loosen up. GO NORTH to disembark.");return;}
+    if(m[1].includes("clockworks")){state.flags.busDestination="clockworks";say("Iris: Back to the Clockworks, darling. They still haven't learnt to loosen up. GO NORTH to disembark.");if(state.flags.wearsCloak||state.flags.wearsMask)say("Iris: 'Best take that cloak and mask off before we go anywhere else, lovey.'");return;}
     if(m[1].includes("boulevard")){if(state.flags.boulevardVisits>=1&&!(state.flags.wearsCloak&&state.flags.wearsMask)){state.location="holdingCell";say("Faction Guards recognise Iris and Panda and arrest all three travellers.");describe();return;}state.flags.busDestination="boulevard";state.location="boulevard";state.flags.boulevardVisits=(state.flags.boulevardVisits||0)+1;describe();updateStatus();return;}
     if(m[1].includes("hyspero")){
       if(state.flags.coordinates){
@@ -1563,7 +1586,7 @@ function command(raw){
     return;
   }
   if(c==="drop all"){
-    say("You decide against littering across the space-time continuum.");
+    say("Now, now, let's not litter.");
     return;
   }
   say("I don't understand that. Try HELP for the available commands.");
