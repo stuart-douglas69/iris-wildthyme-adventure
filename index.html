@@ -170,7 +170,7 @@ input:focus-visible{
 </head>
 <body>
 <div class="shell">
-<header class="masthead"><h1>IRIS WILDTHYME</h1><p>THE PARADOX OF THE MISSING AFTERNOON — v1.5.7</p></header>
+<header class="masthead"><h1>IRIS WILDTHYME</h1><p>THE PARADOX OF THE MISSING AFTERNOON — v1.5.9</p></header>
 
 
 <section id="startPanel" class="panel"><form id="startForm"><label for="playerName">What's your name, lovey?</label><input id="playerName" type="text" maxlength="32" autocomplete="nickname" required placeholder="Your name"><button type="submit">START ADVENTURE</button><p id="startError" role="alert"></p></form></section>
@@ -185,10 +185,10 @@ input:focus-visible{
 "use strict";
 // -----------------------------------------------------------------------------
 // 1. Persistent state and DOM helpers
-// v1.5.7 uses a separate save key so older puzzle states cannot bypass new dependencies.
+// v1.5.9 uses a separate save key so older puzzle states cannot bypass new dependencies.
 // defaults() creates the starting location, empty inventory and puzzle flags.
 // -----------------------------------------------------------------------------
-const SAVE_KEY="SilverLevelTestProject_v155_save",
+const SAVE_KEY="SilverLevelTestProject_v159_save",
 $=id=>document.getElementById(id);
 const defaults=()=>({
   player:"traveller",location:"bus",inventory:[],flags:{
@@ -470,7 +470,7 @@ const itemNames={
   writ:"Transtemporal Archive Authorisation",
   seal:"Wax Directorate Seal",
   weight:"Brass Counterweight",
-  pin:"Toy Brass Pivot Pin",file:"Advanced Metal Working Gizmo",
+  pin:"Brass Pivot Pin",file:"Advanced Metal Working Gizmo",
   lens:"Replacement Telescope Lens",
   memo:"Maintenance Memo",
   form:"Transtemporal Archive Authorisation Form",
@@ -525,6 +525,13 @@ const itemAliases={
   "dossier":"dossier", "spectacles":"spectacles", "pair of spectacles":"spectacles", "glue":"glue", "bottle of glue":"glue", "paperclip":"paperclip", "paper clip":"paperclip", "papers":"papers", "paper":"papers", "sheets of paper":"papers", "sheets":"papers", "several sheets of paper":"papers", "accounting paper":"accountingPaper", "ream of accounting paper":"accountingPaper", "paper from machine":"accountingPaper", "gin":"gin", "bottle of gin":"gin", "mop":"mop", "bucket":"bucket", "bleach":"bleach", "bottle of bleach":"bleach", "gizmo":"file", "advanced metal working gizmo":"file"
 }
 ;
+// All names for the ream resolve to the same carried object.
+Object.assign(itemAliases,{
+ "ream":"accountingPaper", "ream of paper":"accountingPaper",
+ "ream of accounting paper":"accountingPaper", "a ream of accounting paper":"accountingPaper",
+ "accounting paper":"accountingPaper", "paper from machine":"accountingPaper",
+ "paper from the machine":"accountingPaper"
+});
 const objectAliases={
   "notice board":"noticeboard", "board":"noticeboard", "archive entry requirements":"noticeboard", "requirements":"noticeboard", "in tray":"in-tray", "ink blotter":"blotter", "ministry blotter":"blotter", "paving":"paving stones",
   "wall clock":"clock",
@@ -603,6 +610,22 @@ function out(text,cls=""){
 }
 const say=out,
 has=i=>state.inventory.includes(i);
+const ARCHIVE_PAPERS=["accountingPaper","filofax","papers"];
+function archiveFloor(){
+ const ground=state.placements.archive||(state.placements.archive=[]);
+ if(state.flags.firePile?.length){
+  for(const item of state.flags.firePile){if(!ground.includes(item))ground.push(item);}
+  state.flags.firePile=[];
+ }
+ return ground;
+}
+function archivePaperItems(){return ARCHIVE_PAPERS.filter(k=>archiveFloor().includes(k));}
+function archivePileComplete(){return archivePaperItems().length===3;}
+function syncArchiveReam(){
+ if(state.flags.machinePaperReady&&!state.flags.machinePaperTaken)
+  rooms.archive.objects["accounting paper"]="A ream of accounting paper protrudes from the rear of the accounting machine.";
+ else delete rooms.archive.objects["accounting paper"];
+}
 function display(i){
  if(["filofax","papers","accountingPaper"].includes(i)){
   const f=i==="filofax"?"scorchedFilofax":i==="papers"?"scorchedPapers":"scorchedAccountingPaper";
@@ -651,6 +674,10 @@ function describe(){
   if(state.location==="prisonCell"){
     if(state.flags.papersTaken || state.flags.paperclipTaken){roomText=roomText.replace(/ Several sheets of paper lie beside Noel Coward, covered in handwritten notes for his new play\. They are held together with a paperclip\./, state.flags.papersTaken?(state.flags.paperclipTaken?"":" A paperclip lies beside Noel Coward."):(state.flags.paperclipTaken?" Several sheets of paper lie beside Noel Coward, covered in handwritten notes for his new play.":" Several sheets of paper lie beside Noel Coward, covered in handwritten notes for his new play. They are held together with a paperclip."));}
   }
+  if(state.location==="archive"){
+    if(state.flags.machinePaperReady && !state.flags.machinePaperTaken)rooms.archive.objects["accounting paper"]="A ream of accounting paper protrudes from the rear of the accounting machine.";
+    else delete rooms.archive.objects["accounting paper"];
+  }
   if(state.location==="archive" && state.flags.machinePaperReady && !state.flags.machinePaperTaken)roomText+="\nA ream of accounting paper protrudes from the rear of the accounting machine.";
   if(state.location==="boulevard" && !roomText.includes("Prison Cell lies to the east"))roomText+="\nA Prison Cell lies to the east.";
   if(state.location==="archiveDoor" && state.flags.archiveOpen)roomText="A heavy door marked TRANSTEMPORAL ARCHIVE is open to the north. Beside it are a document slot and an old seal reader.\nAn ARCHIVE ENTRY REQUIREMENTS notice is pinned beneath glass.";
@@ -666,7 +693,14 @@ function describe(){
     return chunks;
   });
   for(const paragraph of paragraphs)if(paragraph)say(paragraph);
-  if(state.placements[state.location]?.length)say("On the ground: "+state.placements[state.location].map(display).join(", ")+".");
+  if(state.location==="archive"){
+    const ground=archiveFloor();
+    if(archivePileComplete()){
+      say("A pile of different sorts of paper");
+      const others=ground.filter(k=>!ARCHIVE_PAPERS.includes(k));
+      if(others.length)say("On the ground: "+others.map(display).join(", ")+".");
+    }else if(ground.length)say("On the ground: "+ground.map(display).join(", ")+".");
+  }else if(state.placements[state.location]?.length)say("On the ground: "+state.placements[state.location].map(display).join(", ")+".");
   if(state.location==="square"&&state.flags.squareArrivalMessage){
     say(state.flags.squareArrivalMessage);state.flags.squareArrivalMessage="";
   }
@@ -707,6 +741,14 @@ if(i==="weight")return state.flags.counterweightRepaired?"A working brass counte
 // Movement enforces the Archive door and Palace seal dependencies.
 // -----------------------------------------------------------------------------
 function examine(s){
+ if(state.location==="archive" && /^(?:pile|paper pile|pile of paper|pile of different sorts of paper)$/.test(norm(s))){
+   say(archivePileComplete()?"A pile of different sorts of paper":archivePaperItems().length?"There are only "+archivePaperItems().length+" paper sources on the ground.":"There is no paper pile here.");return;
+ }
+
+ if(state.location==="archive" && /^(?:ream|ream of paper|ream of accounting paper|accounting paper|paper from machine|paper from the machine)$/.test(norm(s))){
+  say(state.flags.machinePaperTaken?"You have already taken the ream of accounting paper.":state.flags.machinePaperReady?"A ream of accounting paper protrudes from the rear of the accounting machine.":"The machine has not produced any paper.");return;
+ }
+
   if(state.location==="bazaar" && /^(?:cat|clockwork cat|clockwork toy)$/.test(norm(s)) && state.flags.basketExamined){state.flags.catExamined=true;say("A clockwork dancing cat. Unexpectedly, the cat's face is made entirely of bone and seems more like a mask than a full skull."+(state.flags.pinTaken?"":" The mechanism is broken and a brass pivot rod is sticking out of the back of the toy."));return;}
   if(state.location==="bus" && /^(panel|dashboard|destination panel|control panel)$/.test(norm(s))){
     say("NEARBY DESTINATIONS:\n• The Clockworks - AVAILABLE\n• The Boulevard - AVAILABLE\n• Pussyworld - "+(state.flags.dossierTaken&&state.flags.dossierRead?"AVAILABLE":"LOCKED")+"\n• Hyspero - "+(state.flags.coordinates?"AVAILABLE":"LOCKED")+"\n\nA panel of illuminated buttons controls the Number 22. The clock reads 3:17. The plaque certifies the vehicle as transtemporal.");return;
@@ -822,15 +864,22 @@ function move(d){
 // five contents. The Admin Section Access Pass cannot be taken from the kiosk.
 // -----------------------------------------------------------------------------
 function take(s){
- const k155=keyOf(s);
+ if(state.location==="archive"&&keyOf(s)==="plate"){say("Urgh! I'm not touching that!");return;}
+ const groundKey=keyOf(s);
+ const ground=state.placements[state.location]||[];
+ if(ground.includes(groundKey)){
+   state.placements[state.location]=ground.filter(k=>k!==groundKey);
+   give(groundKey);return;
+ }
+ const k155=state.location==="archive" && /^(?:ream|ream of paper|ream of accounting paper|accounting paper|paper from machine|paper from the machine)$/.test(norm(s))?"accountingPaper":keyOf(s);
  if(state.location==="cupboard"&&["mop","bucket","bleach"].includes(k155)){
   if(has(k155)||state.flags["taken_"+k155]){say("You have already taken that.");return;}
   state.flags["taken_"+k155]=true;give(k155);return;
  }
  if(state.location==="archive"&&k155==="accountingPaper"){
   if(!state.flags.machinePaperReady){say("The machine has not produced any paper.");return;}
-  if(state.flags.machinePaperTaken){say("You have already taken the paper.");return;}
-  state.flags.machinePaperTaken=true;give("accountingPaper");return;
+  if(state.flags.machinePaperTaken){say("The ream has already been removed from the machine.");return;}
+  state.flags.machinePaperTaken=true;delete rooms.archive.objects["accounting paper"];give("accountingPaper");return;
  }
   if(state.location==="archive" && keyOf(s)==="dossier" && !has("dossier")){if(!state.flags.archiveCabinetOpen){say("The cabinet is locked.");return;}state.flags.dossierTaken=true;give("dossier");return;}
   const requested=keyOf(s);
@@ -1203,7 +1252,7 @@ function operate(verb,s){
       return;
     }
   }
-  if(l==="archive"&&/lever/.test(t)){if(!state.flags.machinePaperReady){state.flags.machinePaperReady=true;say("The accounting machine rattles into life and pushes a ream of paper from its rear.");}else say("The machine has already produced its paper.");return;}
+  if(l==="archive"&&/lever/.test(t)){if(!state.flags.machinePaperReady){state.flags.machinePaperReady=true;syncArchiveReam();say("The accounting machine rattles into life and pushes a ream of paper from its rear.");}else say("The machine has already produced its paper.");return;}
   if(l==="royalObservatory"&&/ring|orrery|rotation|declination|penumbra/.test(t)){
     if(!has("dossier")){
       say("The rings move, but their correct alignment remains obscure. The Empress dossier may hold the answer.");
@@ -1398,32 +1447,43 @@ function command(raw){
   if(!text)return;
   out("> "+text,"command");
   const c=norm(text);
+  // TEMPORARY TESTING COMMAND: REMOVE BEFORE FINAL RELEASE.
+  if(c==="35tylers"){
+    state.location="bus";state.flags.busDestination="clockworks";
+    say("The Number 22 is now parked at the Clockworks.");
+    describe();updateStatus();return;
+  }
  if(/^(?:unlock) (?:the )?(?:cabinet|restricted dossiers cabinet|restricted cabinet)$/.test(c)){
    if(state.location==="archive")say(state.flags.archiveCabinetOpen?"The cabinet is already unlocked.":"You have no means of unlocking it.");
    else say("There is no cabinet here to unlock.");return;
  }
  if(/^unlock(?: |$)/.test(c)){say("You have no means of unlocking it.");return;}
  if(state.location==="archive"){
+  if(/^(?:take|get|pick up) (?:the )?plate$/.test(c)){say("Urgh! I'm not touching that!");return;}
   if(/^(?:eat|consume) (?:the )?(?:food|mouldy food|food on (?:the )?plate)$/.test(c)){say("Do you want this adventure to end with your premature demise?");return;}
   if(/^(?:take|get|remove|pull) (?:the )?(?:hand written )?(?:restricted dossiers )?sign$/.test(c)){say("It is glued on and won't come off.");return;}
   if(/^(?:take|rip|get) (?:the )?(?:paper from (?:the )?machine|ream from (?:the )?machine|accounting paper)$/.test(c)){take("accounting paper");return;}
   const pm=c.match(/^(?:put|place|add|use) (.+?) (?:on|in|to) (?:the )?(?:pile|paper pile|floor)$/);
-  if(pm){const k=(/^(?:paper|ream|accounting paper|paper from machine)$/.test(pm[1])?"accountingPaper":keyOf(pm[1]));
+  if(pm){
+   const k=keyOf(pm[1]);
    if(k==="book"){say("Iris: 'No chance we're burning that! It's a classic!'");return;}
-   if(!["accountingPaper","filofax","papers"].includes(k)){say("That won't help build the pile.");return;}
+   if(!ARCHIVE_PAPERS.includes(k)){say("That won't help build the pile.");return;}
    if(!has(k)){say("You aren't carrying that.");return;}
    if(k==="filofax"&&!state.flags.filofaxSpent){say("The Psychic Filofax cannot be used as ordinary paper.");return;}
-   const pile=state.flags.firePile||(state.flags.firePile=[]);
-   if(!pile.includes(k)){pile.push(k);remove(k);}
-   say("You add "+display(k)+" to the paper pile.");return;
+   remove(k);const ground=archiveFloor();if(!ground.includes(k))ground.push(k);
+   say("You place "+display(k)+" on the Archive floor.");return;
   }
-  if(/^(?:focus (?:the )?sun through (?:the )?spectacles|use (?:the )?(?:spectacles|glasses|lens) on (?:the )?(?:paper|pile|paper pile)|light (?:the )?(?:paper|pile)|start (?:a )?fire)$/.test(c)){
+  if(/^(?:focus (?:the )?sun through (?:the )?spectacles|use (?:the )?(?:spectacles|glasses|lens) on (?:the )?(?:paper|pile|paper pile)|use (?:the )?spectacles to light (?:the )?pile|light (?:the )?(?:paper|pile)|start (?:a )?fire)$/.test(c)){
    if(!has("spectacles")){say("You need the remaining spectacle lens to focus sunlight.");return;}
-   const pile=state.flags.firePile||[];
-   if(pile.length!==3){say("the paper flickers into flame briefly then fizzles out");
-    for(const k of pile){state.flags["scorched"+(k==="accountingPaper"?"AccountingPaper":k==="filofax"?"Filofax":"Papers")]=true;give(k);}
-    state.flags.firePile=[];return;
+   if(state.flags.archiveCabinetOpen){say("The cabinet is already unlocked.");return;}
+   const papers=archivePaperItems();
+   if(!papers.length){say("There is nothing suitable on the floor to ignite.");return;}
+   if(papers.length<3){
+    say("the paper flickers into flame briefly then fizzles out");
+    for(const k of papers)state.flags["scorched"+(k==="accountingPaper"?"AccountingPaper":k==="filofax"?"Filofax":"Papers")]=true;
+    return;
    }
+   state.placements.archive=archiveFloor().filter(k=>!ARCHIVE_PAPERS.includes(k));
    state.flags.firePile=[];state.flags.archiveCabinetOpen=true;
    say("The lens focuses sunlight on the paper. Flames leap up and the sprinklers burst into life.\nAn attendant rushes in and opens the cabinet. He asks Iris to take the dossier to safety while he rescues the other documents, then leaves the room.");return;
   }
